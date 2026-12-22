@@ -1,0 +1,23 @@
+{
+  "siteName": "MeshZero",
+  "taglineZh": "遊戲與 Blender 專用 100% CC0 免費 3D 資產搜尋 × AI 3D 補缺指南",
+  "taglineEn": "100% CC0 3D Asset Search for Indie Games & Blender × AI 3D Tool Guide",
+  "baseUrl": "https://YOUR_GITHUB_USERNAME.github.io/meshzero",
+  "defaultLang": "zh",
+  "sources": {
+    "polyhaven": {
+      "models": true,
+      "textures": false,
+      "hdris": false
+    }
+  },
+  "newsletter": {
+    "provider": "buttondown",
+    "formAction": "",
+    "placeholderZh": "輸入 Email，每週五領精選 CC0 遊戲素材包",
+    "placeholderEn": "Enter email for weekly curated CC0 game asset packs"
+  },
+  "seo": {
+    "maxDetailPages": 600
+  }
+}

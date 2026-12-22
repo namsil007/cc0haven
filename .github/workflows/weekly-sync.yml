@@ -1,0 +1,65 @@
+name: Weekly CC0 Asset Sync & Deploy
+
+on:
+  schedule:
+    # Runs every Monday at 03:00 UTC (11:00 Taiwan Time)
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync CC0 3D assets from public APIs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: npm run sync
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Commit updated catalog if changed
+        run: |
+          git config user.name "MeshZero Bot"
+          git config user.email "bot@meshzero.local"
+          git add data/catalog.json data/zh_translations_cache.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No new assets found this week."
+          else
+            git commit -m "chore: weekly CC0 3D asset catalog sync"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: sync-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

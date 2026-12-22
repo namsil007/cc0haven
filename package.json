@@ -1,0 +1,16 @@
+{
+  "name": "meshzero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual CC0 3D asset aggregator for indie games & Blender with AI 3D workflow comparison.",
+  "scripts": {
+    "sync": "node scripts/sync_assets.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "all": "node scripts/sync_assets.mjs && node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
