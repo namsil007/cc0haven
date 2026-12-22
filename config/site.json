@@ -3,7 +3,7 @@
   "taglineZh": "免登入直載！遊戲與 Blender 專用 CC0 免費 3D 資產庫 × AI 3D 補缺指南",
   "taglineEn": "Zero-Login CC0 3D Asset Library for Indie Games & Blender × AI 3D Guide",
   "baseUrl": "https://namsil007.github.io/cc0haven",
-  "defaultLang": "zh",
+  "defaultLang": "en",
   "sources": {
     "polyhaven": {
       "models": true,
