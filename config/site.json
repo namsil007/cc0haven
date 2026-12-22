@@ -9,6 +9,10 @@
       "models": true,
       "textures": false,
       "hdris": false
+    },
+    "threedscans": {
+      "enabled": true,
+      "maxItems": 200
     }
   },
   "newsletter": {

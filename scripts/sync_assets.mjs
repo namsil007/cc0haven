@@ -1,6 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchPolyHavenItems } from './sources/polyhaven.mjs';
+import { fetchThreeDScansItems } from './sources/threedscans.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -9,25 +11,13 @@ const SITE_CONFIG_PATH = path.join(ROOT, 'config/site.json');
 const CURATED_PATH = path.join(ROOT, 'data/curated_packs.json');
 const DICT_PATH = path.join(ROOT, 'data/zh_dictionary.json');
 const CACHE_PATH = path.join(ROOT, 'data/zh_translations_cache.json');
+const TDS_MEDIA_CACHE_PATH = path.join(ROOT, 'data/threedscans_media_cache.json');
+const TDS_ITEMS_CACHE_PATH = path.join(ROOT, 'data/threedscans_items_cache.json');
 const CATALOG_PATH = path.join(ROOT, 'data/catalog.json');
 
-const POLYHAVEN_HEADERS = {
+const REQUEST_HEADERS = {
   'User-Agent': 'CC0Haven-Catalog/1.0 (https://github.com/namsil007/cc0haven)'
 };
-
-function slugify(id) {
-  return String(id)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
-function classifyPolyTier(polycount) {
-  if (!polycount || typeof polycount !== 'number') return 'mid';
-  if (polycount <= 3000) return 'low';
-  if (polycount <= 20000) return 'mid';
-  return 'high';
-}
 
 function translateTokens(text, dict) {
   const words = String(text || '')
@@ -67,28 +57,18 @@ function translateTagList(tags, dict) {
 function buildFallbackZh(item, dict) {
   const nameHint = translateTokens(item.nameEn, dict);
   const catHint = translateTagList(item.categories || [], dict)[0] || (item.type === 'texture' ? 'PBR 材質' : item.type === 'hdri' ? 'HDRI 光照' : '3D 模型');
-  const nameZh = nameHint ? `${nameHint}（${item.nameEn}）` : `${catHint}：${item.nameEn}`;
+  const nameZh = item.customNameZh || (nameHint ? `${nameHint}（${item.nameEn}）` : `${catHint}：${item.nameEn}`);
 
   const polyTxt = item.polycount ? `約 ${item.polycount.toLocaleString()} 面，` : '';
   const resTxt = item.maxRes ? `最高支援 ${item.maxRes} 貼圖，` : '';
-  const descZh = `100% CC0 公眾領域可商用免費資產（免署名）。${polyTxt}${resTxt}適用於 Blender、Unity、Godot、Unreal 場景與遊戲開發。`;
+  const descZh = item.customDescZh || `100% CC0 公眾領域可商用免費資產（免署名）。${polyTxt}${resTxt}適用於 Blender、Unity、Godot、Unreal 場景與遊戲開發。`;
 
   return {
     nameZh,
     descZh,
     categoryZh: catHint,
-    tagsZh: [...new Set([catHint, ...translateTagList(item.tagsEn, dict), 'CC0', 'Blender'])].slice(0, 8)
+    tagsZh: [...new Set([catHint, ...(item.extraTagsZh || []), ...translateTagList(item.tagsEn, dict), 'CC0', 'Blender'])].slice(0, 10)
   };
-}
-
-async function fetchPolyHavenByType(apiType) {
-  const url = `https://api.polyhaven.com/assets?t=${apiType}`;
-  console.log(`[sync] Fetching ${url} ...`);
-  const res = await fetch(url, { headers: POLYHAVEN_HEADERS });
-  if (!res.ok) {
-    throw new Error(`Poly Haven API returned ${res.status} for t=${apiType}`);
-  }
-  return res.json();
 }
 
 async function optionalLlmTranslateBatch(itemsToTranslate) {
@@ -161,54 +141,17 @@ async function main() {
   const dict = await readJsonSafe(DICT_PATH, { categories: {}, words: {} });
   const cache = await readJsonSafe(CACHE_PATH, {});
 
-  const phConfig = site?.sources?.polyhaven || { models: true, textures: false, hdris: false };
-  const typesToFetch = [];
-  if (phConfig.models) typesToFetch.push({ apiType: 'models', mappedType: 'model', formats: ['GLTF', 'FBX', 'BLEND'], engines: ['Blender', 'Unity', 'Unreal', 'Godot'] });
-  if (phConfig.textures) typesToFetch.push({ apiType: 'textures', mappedType: 'texture', formats: ['4K/8K PNG', 'EXR', 'BLEND'], engines: ['Blender', 'Unity', 'Unreal', 'Godot'] });
-  if (phConfig.hdris) typesToFetch.push({ apiType: 'hdris', mappedType: 'hdri', formats: ['EXR', 'HDR'], engines: ['Blender', 'Unity', 'Unreal', 'Godot'] });
+  // Run modular API sources independently (errors in one source won't break others)
+  const [phItems, tdsItems] = await Promise.all([
+    fetchPolyHavenItems(site?.sources?.polyhaven, { headers: REQUEST_HEADERS }),
+    fetchThreeDScansItems(site?.sources?.threedscans, {
+      headers: REQUEST_HEADERS,
+      mediaCachePath: TDS_MEDIA_CACHE_PATH,
+      itemsCachePath: TDS_ITEMS_CACHE_PATH
+    })
+  ]);
 
-  const fetchedItems = [];
-
-  for (const cfg of typesToFetch) {
-    try {
-      const rawMap = await fetchPolyHavenByType(cfg.apiType);
-      const entries = Object.entries(rawMap);
-      console.log(`[sync] Received ${entries.length} Poly Haven ${cfg.apiType}`);
-
-      for (const [phId, meta] of entries) {
-        const id = `ph-${slugify(phId)}`;
-        const maxResVal = Array.isArray(meta.max_resolution) ? `${Math.round(meta.max_resolution[0] / 1024)}K` : '';
-        const tagsEn = Array.isArray(meta.tags) ? meta.tags.map((t) => String(t).toLowerCase()) : [];
-        const categories = Array.isArray(meta.categories) ? meta.categories : [];
-        const baseItem = {
-          id,
-          source: 'Poly Haven',
-          type: cfg.mappedType,
-          nameEn: meta.name || phId,
-          descEn: meta.description || `Free CC0 ${meta.name || phId} 3D asset from Poly Haven.`,
-          license: 'CC0',
-          strictCC0: true,
-          licenseNoteZh: '100% CC0 公眾領域：Poly Haven 全站免費商用、免署名、支援遊戲打包與 Blender 專案。',
-          licenseNoteEn: '100% CC0 Public Domain: Commercial use allowed with no attribution required.',
-          formats: cfg.formats,
-          engines: cfg.engines,
-          polyTier: cfg.mappedType === 'model' ? classifyPolyTier(meta.polycount) : 'na',
-          polycount: typeof meta.polycount === 'number' ? meta.polycount : null,
-          maxRes: maxResVal,
-          categoryEn: meta.category || categories[0] || cfg.mappedType,
-          categories,
-          tagsEn: [...new Set([...categories, ...tagsEn])].slice(0, 10),
-          url: `https://polyhaven.com/a/${phId}`,
-          thumbnailUrl: meta.thumbnail_url || `https://cdn.polyhaven.com/asset_img/thumbs/${phId}.png?width=256&height=256&format=webp`,
-          publishedAt: meta.date_published ? new Date(meta.date_published * 1000).toISOString().slice(0, 10) : '2024-01-01',
-          popularity: typeof meta.download_count === 'number' ? meta.download_count : 0
-        };
-        fetchedItems.push(baseItem);
-      }
-    } catch (err) {
-      console.error(`[sync] Failed to fetch Poly Haven ${cfg.apiType}: ${err.message}`);
-    }
-  }
+  const fetchedItems = [...phItems, ...tdsItems];
 
   // Optional LLM delta translation for uncached items
   const uncached = fetchedItems.filter((item) => !cache[item.id]);
@@ -237,8 +180,8 @@ async function main() {
       descEn: item.descEn,
       license: item.license,
       strictCC0: item.strictCC0,
-      licenseTier: 'cc0',
-      noLogin: true,
+      licenseTier: item.licenseTier || 'cc0',
+      noLogin: item.noLogin !== false,
       licenseNoteZh: item.licenseNoteZh,
       licenseNoteEn: item.licenseNoteEn,
       formats: item.formats,
@@ -252,6 +195,7 @@ async function main() {
       tagsEn: item.tagsEn,
       url: item.url,
       thumbnailUrl: item.thumbnailUrl,
+      fallbackImage: item.fallbackImage || '',
       publishedAt: item.publishedAt,
       popularity: item.popularity
     };
@@ -264,8 +208,12 @@ async function main() {
     fallbackImage: item.fallbackImage || ''
   }));
 
-  // Merge curated packs (prioritized at top by popularity) + fetched items
-  const merged = [...normalizedCurated, ...enrichedFetched].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+  // Deduplicate by id (curated overrides if same id), sort by descending popularity
+  const byId = new Map();
+  for (const item of [...enrichedFetched, ...normalizedCurated]) {
+    byId.set(item.id, item);
+  }
+  const merged = [...byId.values()].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
 
   const sourceCounts = new Map();
   for (const item of merged) {

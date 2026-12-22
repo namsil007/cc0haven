@@ -1286,60 +1286,6 @@
     "popularity": 80000
   },
   {
-    "id": "threedscans-museum-sculptures",
-    "source": "Three D Scans",
-    "type": "model",
-    "nameZh": "Three D Scans — 博物館古典雕像 3D 掃描庫",
-    "nameEn": "Three D Scans (Public Domain Museum Sculptures)",
-    "descZh": "匯集全球博物館經典大理石與青銅雕像高精度 STL 掃描檔，免登入直接下載，非常適合雕刻參考、寫實場景與 3D 列印。",
-    "descEn": "High-detail STL scans of classical museum sculptures worldwide. Direct download with no login—great for lookdev, sculpting ref, and 3D printing.",
-    "license": "CC0",
-    "strictCC0": true,
-    "licenseTier": "cc0",
-    "noLogin": true,
-    "licenseNoteZh": "100% CC0 / 公眾領域：無使用限制，可自由改作、商用與列印；原檔面數極高，遊戲專案請先於 Blender 減面。",
-    "licenseNoteEn": "100% Public Domain / CC0: Unrestricted commercial, remix, and 3D print use. High-poly STL—decimate in Blender for real-time games.",
-    "formats": [
-      "STL"
-    ],
-    "engines": [
-      "Blender",
-      "Unreal",
-      "Unity"
-    ],
-    "polyTier": "high",
-    "polycount": 250000,
-    "categoryZh": "雕像與博物館 / 掃描",
-    "categoryEn": "Sculptures & Museum / Scans",
-    "tagsZh": [
-      "雕像",
-      "博物館",
-      "掃描",
-      "STL",
-      "3D列印",
-      "公眾領域"
-    ],
-    "tagsEn": [
-      "sculpture",
-      "statue",
-      "museum",
-      "scan",
-      "stl",
-      "3d-print"
-    ],
-    "url": "https://threedscans.com/",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_museum_scans.jpg",
-    "visualHint": {
-      "kind": "sphere",
-      "pattern": "concrete",
-      "c1": "#d6d3d1",
-      "c2": "#78716c"
-    },
-    "publishedAt": "2025-02-01",
-    "popularity": 87500
-  },
-  {
     "id": "smithsonian-3d-cc0",
     "source": "Smithsonian 3D",
     "type": "model",
