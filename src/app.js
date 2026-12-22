@@ -3,7 +3,7 @@
   let catalog = [];
   let affiliates = null;
   let siteConfig = null;
-  let lang = document.documentElement.dataset.defaultLang || 'zh';
+  let lang = document.documentElement.dataset.defaultLang || 'en';
   let typeFilter = 'all';
   let catFilter = 'all';
   let sourceFilter = 'all';
