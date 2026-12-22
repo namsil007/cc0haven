@@ -8,105 +8,114 @@
   let catFilter = 'all';
   let sourceFilter = 'all';
   let polyFilter = 'all';
-  let strictCC0 = false;
-  let sortBy = 'popular';
-  let denseGrid = false;
+  let engineFilter = 'all';
+  let licenseFilter = 'all';
+  let favOnly = false;
   let query = '';
   let visibleCount = PAGE_SIZE;
   let selectedId = null;
+  let favorites = new Set(JSON.parse(localStorage.getItem('cc0haven_favs') || '[]'));
 
   const $ = (id) => document.getElementById(id);
 
   const CAT_GROUPS = [
-    { key: 'nature', zh: '自然與植物', en: 'Nature & Plants', match: ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'] },
-    { key: 'furniture', zh: '家具與室內', en: 'Furniture & Interior', match: ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'] },
-    { key: 'props', zh: '場景與生活道具', en: 'Props & Decor', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', '道具', '裝飾', '書籍'] },
-    { key: 'rocks', zh: '岩石與地形', en: 'Rocks & Terrain', match: ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'] },
-    { key: 'architecture', zh: '建築與關卡模組', en: 'Architecture & Kits', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', '建築', '地牢', '城市', '模組化'] }
+    { key: 'nature', zh: '自然與植物', en: '3D Plants & Nature', match: ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'] },
+    { key: 'furniture', zh: '家具與室內', en: 'Furniture', match: ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'] },
+    { key: 'props', zh: '場景道具', en: 'Props', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', '道具', '裝飾', '書籍'] },
+    { key: 'rocks', zh: '岩石與地形', en: 'Rocks & Ground', match: ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'] },
+    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', '建築', '地牢', '城市', '模組化'] }
   ];
 
   const COPY = {
     zh: {
-      searchPh: '搜尋 536 筆免費 3D 資產（中/英皆可：椅子、地牢、角色、chair），或試搜「賽博龐克機甲」...',
-      navLibrary: '資產庫',
-      navAi: 'AI 3D 工具快查',
-      langBtn: 'EN',
-      browse: '瀏覽類型',
-      categories: '主題分類',
-      sources: '精選來源',
-      filters: '篩選條件',
-      allAssets: '全部資產',
-      typeModel: '3D 模型',
-      typeKit: '遊戲套件',
-      typeChar: '角色綁骨',
-      typeTex: 'PBR 材質 (Phase 2)',
-      typeHdri: 'HDRI 光照 (Phase 2)',
-      strictCC0: '只看 100% 真 CC0（免署名）',
-      polyAll: '所有面數',
+      searchPh: (n) => `搜尋 ${n} 筆 3D 資產（椅子、地牢、角色、chair...）`,
+      home: '首頁',
+      models: '3D 模型',
+      kits: '遊戲套件',
+      chars: '角色綁骨',
+      surfacesSoon: 'PBR 材質 (籌備中)',
+      hdriSoon: 'HDRI 光照 (籌備中)',
+      collections: '精選主題',
+      aiTools: 'AI 3D 工具比較',
+      cc0Verified: '100% 真 CC0',
+      favorites: '我的收藏',
+      bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
+      heroDate: '2026 年 12 月 · 100% CC0 公眾領域',
+      heroTitle: '工業場景與 3D 道具 VOL. 1',
+      heroSub: '免署名可商用，為 Blender、Unity、Godot 整理的 536 筆免費 3D 資產。',
+      heroCta: '瀏覽精選資產',
+      col1Date: 'BLENDER 專用 · 900+ 底模',
+      col1Title: '四邊面雕刻底模',
+      col2Date: 'UNITY / GODOT · 低面數',
+      col2Title: '獨立遊戲模組套件',
+      col3Date: 'POLY HAVEN · 8K 掃描',
+      col3Title: '寫實自然與場景道具',
+      allTypes: '全部類型',
+      allPolys: '全部面數',
       polyLow: '低面數 (≤3K 遊戲)',
       polyMid: '中面數 (3K–20K)',
-      polyHigh: '高精細 (>20K Blender)',
-      sortPopular: '熱門度',
-      sortNewest: '最新上架',
-      sortLowPoly: '低面數優先',
-      densityCompact: '緊密檢視',
-      densityNormal: '標準檢視',
-      countFmt: (shown, total) => `顯示 ${shown} / ${total} 筆`,
-      loadMore: (rem) => `載入更多資產（剩餘 ${rem} 筆）`,
-      safeBadge: 'CC0',
-      inspectorTitle: '資產檢視器',
-      downloadSource: '前往原站免費下載 ↗',
-      openSeoPage: '開啟完整資訊頁',
-      aiVariantTitle: '需要不同造型變體？用 AI 30 秒生成',
+      polyHigh: '高精細 (>20K)',
+      allLicenses: '全部授權',
+      onlyCC0: '只看 100% 真 CC0',
+      allEngines: '全部引擎',
+      allSources: '全部來源',
+      latestTitle: '全部資產',
+      countFmt: (s, t) => `顯示 ${s} / ${t} 筆`,
+      loadMore: (r) => `載入更多（還有 ${r} 筆）`,
+      download: '前往原站免費下載 ↗',
+      fullPage: '開啟獨立資訊頁',
+      aiTitle: '需要不同造型變體？用 AI 30 秒生成',
       copyPrompt: '複製 Prompt',
-      copied: '已複製 3D Prompt！',
-      emptyTitle: (q) => `免費 CC0 資產庫找不到「${q}」？改用 AI 30 秒生成`,
-      emptyDesc: '這正是 CC0Vault 的補缺流程：自動為你生成遊戲／Blender 專用英文 3D Prompt，直接貼到下方 AI 工具即可產出：',
-      tryTool: '免費試用 →',
-      newsTitle: '每週五自動整理：新上架 CC0 遊戲／Blender 資產精選',
-      newsBtn: '免費訂閱',
-      newsSaved: '已收到！（正式上線時於 config/site.json 填入 Buttondown/Brevo 表單即可）'
+      copied: '已複製 3D Prompt',
+      emptyTitle: (q) => `免費 CC0 資產庫目前找不到「${q}」`,
+      emptySub: '已自動為你組好適合 Blender / 遊戲引擎的英文 3D Prompt，直接貼到下方 AI 工具即可生成：',
+      tryFree: '免費試用 →',
+      langBtn: 'EN'
     },
     en: {
-      searchPh: 'Search 536 free 3D assets (chair, dungeon, character) or try "cyberpunk mech"...',
-      navLibrary: 'Library',
-      navAi: 'AI 3D Compare',
-      langBtn: '繁中',
-      browse: 'Browse',
-      categories: 'Categories',
-      sources: 'Collections',
-      filters: 'Filters',
-      allAssets: 'All Assets',
-      typeModel: '3D Models',
-      typeKit: 'Game Kits',
-      typeChar: 'Characters',
-      typeTex: 'Surfaces PBR (Soon)',
-      typeHdri: 'HDRIs (Soon)',
-      strictCC0: '100% Strict CC0 Only',
-      polyAll: 'Any Polycount',
+      searchPh: (n) => `Search ${n} assets`,
+      home: 'Home',
+      models: '3D Models',
+      kits: 'Game Kits',
+      chars: 'Characters',
+      surfacesSoon: 'Surfaces (Soon)',
+      hdriSoon: 'HDRIs (Soon)',
+      collections: 'Collections',
+      aiTools: 'AI 3D Tools',
+      cc0Verified: '100% CC0 Free',
+      favorites: 'Favorites',
+      bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
+      heroDate: 'DEC 22, 2026 · 100% CC0',
+      heroTitle: 'WORKSHOP & PROPS VOL. 1',
+      heroSub: '536 commercial-safe CC0 assets curated for Blender, Unity & Godot.',
+      heroCta: 'GO TO COLLECTION',
+      col1Date: 'BLENDER · CLEAN QUADS',
+      col1Title: 'SCULPT BASE MESHES',
+      col2Date: 'UNITY & GODOT · LOW-POLY',
+      col2Title: 'MODULAR GAME KITS',
+      col3Date: 'POLY HAVEN · 8K SCANS',
+      col3Title: 'PHOTOREAL NATURE',
+      allTypes: 'All Types',
+      allPolys: 'All Polycounts',
       polyLow: 'Low-Poly (≤3K)',
       polyMid: 'Mid-Poly (3K–20K)',
       polyHigh: 'High-Detail (>20K)',
-      sortPopular: 'Popular',
-      sortNewest: 'Newest',
-      sortLowPoly: 'Lowest Poly',
-      densityCompact: 'Compact Grid',
-      densityNormal: 'Standard Grid',
-      countFmt: (shown, total) => `${shown} of ${total} assets`,
-      loadMore: (rem) => `Load More (${rem} remaining)`,
-      safeBadge: 'CC0',
-      inspectorTitle: 'Asset Inspector',
-      downloadSource: 'Download Free at Source ↗',
-      openSeoPage: 'Open Full Detail Page',
-      aiVariantTitle: 'Need a custom variant? Generate with AI',
+      allLicenses: 'All Licenses',
+      onlyCC0: '100% Strict CC0 Only',
+      allEngines: 'All Engines',
+      allSources: 'All Sources',
+      latestTitle: 'All Assets',
+      countFmt: (s, t) => `${s} of ${t} assets`,
+      loadMore: (r) => `Load More (${r} remaining)`,
+      download: 'Download Free at Source ↗',
+      fullPage: 'Open Full Page',
+      aiTitle: 'Need a custom variant? Generate with AI',
       copyPrompt: 'Copy Prompt',
-      copied: 'Prompt copied!',
-      emptyTitle: (q) => `No CC0 asset found for "${q}"? Generate one in 30s`,
-      emptyDesc: 'Copy this auto-generated 3D prompt and create your custom mesh with one of the top AI 3D generators:',
-      tryTool: 'Try Free →',
-      newsTitle: 'Weekly Digest: Newly Synced CC0 Game & Blender Assets',
-      newsBtn: 'Subscribe',
-      newsSaved: 'Subscribed! (Set newsletter.formAction in config/site.json to connect Buttondown/Brevo)'
+      copied: 'Prompt copied',
+      emptyTitle: (q) => `No free CC0 asset found for "${q}"`,
+      emptySub: 'Use this auto-crafted 3D prompt to generate a custom mesh in 30 seconds:',
+      tryFree: 'Try Free →',
+      langBtn: '繁中'
     }
   };
 
@@ -121,43 +130,43 @@
     el.textContent = msg;
     el.classList.remove('hidden');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.add('hidden'), 2200);
+    el._t = setTimeout(() => el.classList.add('hidden'), 2000);
   }
 
-  function itemMatchesCatGroup(item, groupKey) {
-    if (groupKey === 'all') return true;
-    const g = CAT_GROUPS.find((x) => x.key === groupKey);
+  function saveFavs() {
+    localStorage.setItem('cc0haven_favs', JSON.stringify([...favorites]));
+    const el = $('navFavCount');
+    if (el) el.textContent = favorites.size;
+  }
+
+  function itemMatchesCat(item, key) {
+    if (key === 'all') return true;
+    const g = CAT_GROUPS.find((x) => x.key === key);
     if (!g) return true;
     const hay = [item.categoryZh, item.categoryEn, ...(item.tagsZh || []), ...(item.tagsEn || []), item.nameEn, item.nameZh].join(' ').toLowerCase();
     return g.match.some((kw) => hay.includes(kw));
   }
 
-  function buildFallbackSvg(item) {
-    const hint = item.visualHint || { c1: '#3c5a72', c2: '#233545', c3: '#68879e' };
-    return `
-      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="rg-${item.id}" cx="50%" cy="42%" r="60%">
-            <stop offset="0%" stop-color="${hint.c1}" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#121417" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="240" height="240" fill="url(#rg-${item.id})"/>
-        <ellipse cx="120" cy="176" rx="58" ry="13" fill="rgba(0,0,0,0.42)"/>
-        <polygon points="120,56 172,85 120,114 68,85" fill="${hint.c1}" opacity="0.95"/>
-        <polygon points="68,85 120,114 120,164 68,135" fill="${hint.c2}" opacity="0.95"/>
-        <polygon points="172,85 120,114 120,164 172,135" fill="${hint.c3}" opacity="0.88"/>
-      </svg>`;
+  function getCuratedFallbackImg(item, basePrefix) {
+    if (item.type === 'kit') return `${basePrefix}images/col_gamekits.jpg`;
+    if (item.type === 'character' || item.source === 'The Base Mesh' || item.source === 'Blender Studio') return `${basePrefix}images/col_blender.jpg`;
+    return `${basePrefix}images/col_nature.jpg`;
+  }
+
+  function isHomeView() {
+    return !query.trim() && typeFilter === 'all' && catFilter === 'all' && sourceFilter === 'all' && polyFilter === 'all' && engineFilter === 'all' && licenseFilter === 'all' && !favOnly;
   }
 
   function getFiltered() {
     const q = query.trim().toLowerCase();
-    const res = catalog.filter((item) => {
+    return catalog.filter((item) => {
+      if (favOnly && !favorites.has(item.id)) return false;
       if (typeFilter !== 'all' && item.type !== typeFilter) return false;
-      if (catFilter !== 'all' && !itemMatchesCatGroup(item, catFilter)) return false;
+      if (catFilter !== 'all' && !itemMatchesCat(item, catFilter)) return false;
       if (sourceFilter !== 'all' && item.source !== sourceFilter) return false;
       if (polyFilter !== 'all' && item.polyTier !== polyFilter) return false;
-      if (strictCC0 && !item.strictCC0) return false;
+      if (engineFilter !== 'all' && !(item.engines || []).includes(engineFilter)) return false;
+      if (licenseFilter === 'cc0' && !item.strictCC0) return false;
       if (!q) return true;
       const hay = [
         item.nameZh, item.nameEn, item.descZh, item.descEn,
@@ -166,159 +175,152 @@
       ].join(' ').toLowerCase();
       return hay.includes(q);
     });
-
-    if (sortBy === 'newest') res.sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
-    else if (sortBy === 'lowpoly') res.sort((a, b) => (a.polycount || 9999999) - (b.polycount || 9999999));
-    else res.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
-    return res;
   }
 
-  function applyStaticCopy() {
+  function applyCopy() {
     const t = COPY[lang];
+    const basePrefix = document.documentElement.dataset.basePrefix || './';
     const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
-    set('navLibrary', t.navLibrary);
-    set('navAi', t.navAi);
+
+    const si = $('searchInput');
+    if (si) si.placeholder = t.searchPh(catalog.length || 536);
+
+    set('lblHome', t.home);
+    set('lblCollections', t.collections);
+    set('lblAiTools', t.aiTools);
+    set('lblCC0Free', t.cc0Verified);
+    set('lblFavs', t.favorites);
     set('btnLang', t.langBtn);
-    set('sideHeadingBrowse', t.browse);
-    set('sideHeadingCats', t.categories);
-    set('sideHeadingSources', t.sources);
-    set('sideHeadingFilters', t.filters);
-    set('strictCC0Text', t.strictCC0);
-    set('newsTitle', t.newsTitle);
-    set('newsBtn', t.newsBtn);
 
-    const search = $('searchInput');
-    if (search) search.placeholder = t.searchPh;
+    set('heroDate', t.heroDate);
+    set('heroTitle', t.heroTitle);
+    set('heroSub', t.heroSub);
+    set('heroCta', t.heroCta);
+    set('col1Date', t.col1Date);
+    set('col1Title', t.col1Title);
+    set('col2Date', t.col2Date);
+    set('col2Title', t.col2Title);
+    set('col3Date', t.col3Date);
+    set('col3Title', t.col3Title);
 
-    const polySel = $('polySelect');
-    if (polySel) {
-      polySel.options[0].textContent = t.polyAll;
-      polySel.options[1].textContent = t.polyLow;
-      polySel.options[2].textContent = t.polyMid;
-      polySel.options[3].textContent = t.polyHigh;
+    const ann = $('announcementText');
+    if (ann) ann.innerHTML = t.bannerHtml.replace('AI_LINK', `${basePrefix}ai-tools/index.html`);
+
+    const selType = $('selType');
+    if (selType) {
+      selType.options[0].textContent = t.allTypes;
+      selType.options[1].textContent = t.models;
+      selType.options[2].textContent = t.kits;
+      selType.options[3].textContent = t.chars;
     }
-
-    const sortSel = $('sortSelect');
-    if (sortSel) {
-      sortSel.options[0].textContent = t.sortPopular;
-      sortSel.options[1].textContent = t.sortNewest;
-      sortSel.options[2].textContent = t.sortLowPoly;
+    const selPoly = $('selPoly');
+    if (selPoly) {
+      selPoly.options[0].textContent = t.allPolys;
+      selPoly.options[1].textContent = t.polyLow;
+      selPoly.options[2].textContent = t.polyMid;
+      selPoly.options[3].textContent = t.polyHigh;
     }
-
-    const densBtn = $('btnDensity');
-    if (densBtn) densBtn.textContent = denseGrid ? t.densityNormal : t.densityCompact;
-
-    const newsEmail = $('newsEmail');
-    if (newsEmail && siteConfig?.newsletter) {
-      newsEmail.placeholder = lang === 'zh' ? siteConfig.newsletter.placeholderZh : siteConfig.newsletter.placeholderEn;
+    const selLic = $('selLicense');
+    if (selLic) {
+      selLic.options[0].textContent = t.allLicenses;
+      selLic.options[1].textContent = t.onlyCC0;
     }
+    const selEng = $('selEngine');
+    if (selEng) selEng.options[0].textContent = t.allEngines;
+    const selSrc = $('selSource');
+    if (selSrc) selSrc.options[0].textContent = t.allSources;
   }
 
   function renderSidebar() {
-    const browseBox = $('sideBrowse');
-    const catsBox = $('sideCategories');
-    const srcBox = $('sideSources');
-    if (!browseBox || !catsBox || !srcBox) return;
-
+    const sub = $('sidebarSubtree');
+    if (!sub) return;
     const t = COPY[lang];
-    const countByType = (tp) => catalog.filter((i) => tp === 'all' || i.type === tp).length;
 
-    const browseItems = [
-      { key: 'all', label: t.allAssets, count: countByType('all'), disabled: false },
-      { key: 'model', label: t.typeModel, count: countByType('model'), disabled: false },
-      { key: 'kit', label: t.typeKit, count: countByType('kit'), disabled: false },
-      { key: 'character', label: t.typeChar, count: countByType('character'), disabled: false },
-      { key: 'texture', label: t.typeTex, count: countByType('texture'), disabled: countByType('texture') === 0 },
-      { key: 'hdri', label: t.typeHdri, count: countByType('hdri'), disabled: countByType('hdri') === 0 }
+    if ($('navHomeCount')) $('navHomeCount').textContent = catalog.length.toLocaleString();
+    if ($('navCC0Count')) $('navCC0Count').textContent = catalog.filter((x) => x.strictCC0).length.toLocaleString();
+    if ($('navFavCount')) $('navFavCount').textContent = favorites.size;
+
+    const entries = [
+      { kind: 'type', key: 'model', label: t.models },
+      { kind: 'type', key: 'kit', label: t.kits },
+      { kind: 'type', key: 'character', label: t.chars },
+      ...CAT_GROUPS.map((g) => ({ kind: 'cat', key: g.key, label: lang === 'zh' ? g.zh : g.en })),
+      { kind: 'soon', key: 'surfaces', label: t.surfacesSoon },
+      { kind: 'soon', key: 'hdri', label: t.hdriSoon }
     ];
 
-    browseBox.innerHTML = '';
-    browseItems.forEach((b) => {
+    sub.innerHTML = '';
+    entries.forEach((e) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `side-item ${typeFilter === b.key && catFilter === 'all' && sourceFilter === 'all' ? 'active' : ''} ${b.disabled ? 'disabled' : ''}`;
-      btn.disabled = b.disabled;
-      btn.innerHTML = `<span>${b.label}</span><span class="side-count">${b.disabled ? 'Soon' : b.count}</span>`;
-      btn.onclick = () => {
-        typeFilter = b.key;
-        catFilter = 'all';
-        sourceFilter = 'all';
-        visibleCount = PAGE_SIZE;
-        $('sidebar')?.classList.remove('open');
-        renderSidebar();
-        renderGrid();
-      };
-      browseBox.appendChild(btn);
+      const isAct = (e.kind === 'type' && typeFilter === e.key) || (e.kind === 'cat' && catFilter === e.key);
+      btn.className = `sub-item ${isAct ? 'active' : ''} ${e.kind === 'soon' ? 'soon' : ''}`;
+      btn.textContent = e.label;
+      if (e.kind !== 'soon') {
+        btn.onclick = () => {
+          favOnly = false;
+          sourceFilter = 'all';
+          if (e.kind === 'type') {
+            typeFilter = typeFilter === e.key ? 'all' : e.key;
+            catFilter = 'all';
+          } else {
+            catFilter = catFilter === e.key ? 'all' : e.key;
+            typeFilter = 'all';
+          }
+          syncSelects();
+          visibleCount = PAGE_SIZE;
+          $('sidebar')?.classList.remove('mobile-open');
+          renderSidebar();
+          renderGallery();
+        };
+      }
+      sub.appendChild(btn);
     });
 
-    catsBox.innerHTML = '';
-    CAT_GROUPS.forEach((g) => {
-      const cnt = catalog.filter((i) => itemMatchesCatGroup(i, g.key)).length;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `side-item ${catFilter === g.key ? 'active' : ''}`;
-      btn.innerHTML = `<span>${lang === 'zh' ? g.zh : g.en}</span><span class="side-count">${cnt}</span>`;
-      btn.onclick = () => {
-        catFilter = catFilter === g.key ? 'all' : g.key;
-        typeFilter = 'all';
-        sourceFilter = 'all';
-        visibleCount = PAGE_SIZE;
-        $('sidebar')?.classList.remove('open');
-        renderSidebar();
-        renderGrid();
-      };
-      catsBox.appendChild(btn);
-    });
-
-    const topSources = ['Poly Haven', 'Kenney', 'Quaternius', 'KayKit', 'The Base Mesh', 'Blender Studio'];
-    srcBox.innerHTML = '';
-    topSources.forEach((src) => {
-      const cnt = catalog.filter((i) => i.source === src).length;
-      if (!cnt) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `side-item ${sourceFilter === src ? 'active' : ''}`;
-      btn.innerHTML = `<span>${src}</span><span class="side-count">${cnt}</span>`;
-      btn.onclick = () => {
-        sourceFilter = sourceFilter === src ? 'all' : src;
-        typeFilter = 'all';
-        catFilter = 'all';
-        visibleCount = PAGE_SIZE;
-        $('sidebar')?.classList.remove('open');
-        renderSidebar();
-        renderGrid();
-      };
-      srcBox.appendChild(btn);
-    });
+    $('navHomeBtn')?.classList.toggle('active', isHomeView());
+    $('navCC0Btn')?.classList.toggle('active', licenseFilter === 'cc0' && !favOnly);
+    $('navFavBtn')?.classList.toggle('active', favOnly);
   }
 
-  function renderGrid() {
+  function syncSelects() {
+    if ($('selType')) $('selType').value = typeFilter;
+    if ($('selPoly')) $('selPoly').value = polyFilter;
+    if ($('selLicense')) $('selLicense').value = licenseFilter;
+    if ($('selEngine')) $('selEngine').value = engineFilter;
+    if ($('selSource')) $('selSource').value = sourceFilter;
+  }
+
+  function renderGallery() {
     const grid = $('assetGrid');
     if (!grid) return;
     const t = COPY[lang];
+    const basePrefix = document.documentElement.dataset.basePrefix || './';
     const items = getFiltered();
     const slice = items.slice(0, visibleCount);
 
-    // Update breadcrumb title
-    let heading = t.allAssets;
-    if (sourceFilter !== 'all') heading = sourceFilter;
+    // Show cinematic Hero + 3 Photographic Collections on Home (just like classic Megascans!)
+    const showShowcase = isHomeView();
+    $('homeShowcase')?.classList.toggle('hidden', !showShowcase);
+    $('btnClearSearch')?.classList.toggle('hidden', !query.trim());
+
+    let heading = t.latestTitle;
+    if (favOnly) heading = t.favorites;
+    else if (sourceFilter !== 'all') heading = sourceFilter;
     else if (catFilter !== 'all') {
       const g = CAT_GROUPS.find((x) => x.key === catFilter);
       heading = g ? (lang === 'zh' ? g.zh : g.en) : heading;
-    } else if (typeFilter === 'model') heading = t.typeModel;
-    else if (typeFilter === 'kit') heading = t.typeKit;
-    else if (typeFilter === 'character') heading = t.typeChar;
+    } else if (typeFilter === 'model') heading = t.models;
+    else if (typeFilter === 'kit') heading = t.kits;
+    else if (typeFilter === 'character') heading = t.chars;
 
-    if ($('viewportTitle')) $('viewportTitle').textContent = heading;
-    if ($('viewportCount')) $('viewportCount').textContent = t.countFmt(slice.length, items.length);
-    if ($('btnClearSearch')) $('btnClearSearch').classList.toggle('hidden', !query.trim());
+    if ($('galleryTitle')) $('galleryTitle').textContent = heading;
+    if ($('galleryCount')) $('galleryCount').textContent = t.countFmt(slice.length, items.length);
 
-    grid.classList.toggle('dense', denseGrid);
     grid.innerHTML = '';
 
     if (items.length === 0) {
       $('loadMoreWrap')?.classList.add('hidden');
-      renderEmptyAiFunnel();
+      renderEmptyAi();
       return;
     }
 
@@ -328,48 +330,51 @@
     slice.forEach((item) => {
       const tile = document.createElement('div');
       tile.className = `asset-tile ${selectedId === item.id ? 'selected' : ''}`;
-      tile.tabIndex = 0;
       const title = lang === 'zh' ? item.nameZh : item.nameEn;
-      const meta = item.polycount ? `${item.polycount.toLocaleString()} tris` : (item.maxRes || (item.formats || [])[0] || '');
-
-      const mediaHtml = item.thumbnailUrl
-        ? `<img src="${item.thumbnailUrl}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%">${buildFallbackSvg(item)}</div>`
-        : buildFallbackSvg(item);
+      const thumbSrc = item.thumbnailUrl || getCuratedFallbackImg(item, basePrefix);
+      const isFaved = favorites.has(item.id);
+      const polyTxt = item.polycount ? `${item.polycount.toLocaleString()} tris` : (item.maxRes || 'CC0');
 
       tile.innerHTML = `
-        ${mediaHtml}
-        <div class="tile-top">
-          <span class="tile-source">${item.source}</span>
-          <span class="tile-lic ${item.strictCC0 ? 'safe' : 'warn'}">${item.strictCC0 ? t.safeBadge : 'Check ⚠'}</span>
-        </div>
-        <div class="tile-bottom">
-          <div class="tile-name">${title}</div>
-          <div class="tile-meta">${(item.formats || []).slice(0, 2).join(' · ')}${meta ? ` · ${meta}` : ''}</div>
+        <img src="${thumbSrc}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
+        <div class="tile-overlay">
+          <div class="tile-top-bar">
+            <span class="${item.strictCC0 ? 'tile-dot-safe' : 'tile-dot-warn'}">${item.strictCC0 ? 'CC0' : 'Check'}</span>
+            <button type="button" class="tile-fav-btn ${isFaved ? 'faved' : ''}" aria-label="Favorite">${isFaved ? '♥' : '♡'}</button>
+          </div>
+          <div>
+            <div class="tile-caption-name">${title}</div>
+            <div class="tile-caption-sub mono">${item.source} · ${polyTxt}</div>
+          </div>
         </div>
       `;
 
-      const select = () => {
+      const favBtn = tile.querySelector('.tile-fav-btn');
+      favBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (favorites.has(item.id)) favorites.delete(item.id);
+        else favorites.add(item.id);
+        saveFavs();
+        favBtn.classList.toggle('faved', favorites.has(item.id));
+        favBtn.textContent = favorites.has(item.id) ? '♥' : '♡';
+        if (favOnly) renderGallery();
+      });
+
+      tile.addEventListener('click', () => {
         selectedId = item.id;
         document.querySelectorAll('.asset-tile.selected').forEach((el) => el.classList.remove('selected'));
         tile.classList.add('selected');
         openInspector(item);
-      };
-      tile.addEventListener('click', select);
-      tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+      });
+
       frag.appendChild(tile);
     });
     grid.appendChild(frag);
 
-    const remaining = items.length - slice.length;
-    const lmWrap = $('loadMoreWrap');
-    const lmBtn = $('btnLoadMore');
-    if (lmWrap && lmBtn) {
-      if (remaining > 0) {
-        lmWrap.classList.remove('hidden');
-        lmBtn.textContent = t.loadMore(remaining);
-      } else {
-        lmWrap.classList.add('hidden');
-      }
+    const rem = items.length - slice.length;
+    if ($('loadMoreWrap') && $('btnLoadMore')) {
+      $('loadMoreWrap').classList.toggle('hidden', rem <= 0);
+      if (rem > 0) $('btnLoadMore').textContent = t.loadMore(rem);
     }
   }
 
@@ -379,83 +384,58 @@
     const t = COPY[lang];
     const basePrefix = document.documentElement.dataset.basePrefix || './';
     const safe = Boolean(item.strictCC0);
+    const thumbSrc = item.thumbnailUrl || getCuratedFallbackImg(item, basePrefix);
     const detailUrl = `${basePrefix}asset/${item.id}/index.html`;
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
-    const mediaHtml = item.thumbnailUrl
-      ? `<img src="${item.thumbnailUrl}" alt="${item.nameEn.replace(/"/g, '&quot;')}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%">${buildFallbackSvg(item)}</div>`
-      : buildFallbackSvg(item);
-
     panel.classList.remove('hidden');
     panel.innerHTML = `
       <div class="inspector-head">
-        <span class="mono" style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">${t.inspectorTitle}</span>
-        <button id="btnCloseInspector" type="button" class="btn" style="padding:3px 8px">✕</button>
+        <span style="font-size:12px;font-weight:700;color:#fff">${item.source}</span>
+        <button id="btnCloseIns" type="button" class="collapse-btn" aria-label="Close">✕</button>
       </div>
       <div class="inspector-preview">
-        ${mediaHtml}
-        <div class="tile-top">
-          <span class="tile-source">${item.source}</span>
-          <span class="tile-lic ${safe ? 'safe' : 'warn'}">${safe ? '100% CC0' : item.license}</span>
-        </div>
+        <img src="${thumbSrc}" alt="${item.nameEn.replace(/"/g, '&quot;')}" />
       </div>
       <div class="inspector-body">
         <div>
-          <h2 style="margin:0 0 4px;font-size:16px;line-height:1.3">${lang === 'zh' ? item.nameZh : item.nameEn}</h2>
-          <div class="mono" style="font-size:11px;color:var(--muted)">${item.nameEn}</div>
-          <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">${lang === 'zh' ? item.descZh : item.descEn}</p>
+          <h2 style="margin:0 0 3px;font-size:16px;font-weight:700;color:#fff">${lang === 'zh' ? item.nameZh : item.nameEn}</h2>
+          <div class="mono" style="font-size:11px;color:#7d7d7d">${item.nameEn}</div>
+          <p style="margin:8px 0 0;font-size:12.5px;color:#a8a8a8">${lang === 'zh' ? item.descZh : item.descEn}</p>
         </div>
 
-        <div class="spec-grid">
-          <div class="spec-cell">
-            <div class="spec-label">Polycount</div>
-            <div class="spec-val mono">${item.polycount ? item.polycount.toLocaleString() : 'Pack / Multi'}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Resolution</div>
-            <div class="spec-val mono">${item.maxRes || 'Stylized / PBR'}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Formats</div>
-            <div class="spec-val mono">${(item.formats || []).slice(0, 3).join(', ')}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Engines</div>
-            <div class="spec-val">${(item.engines || []).slice(0, 3).join(', ')}</div>
-          </div>
+        <div class="meta-table">
+          <div><div class="meta-k">Polycount</div><div class="meta-v mono">${item.polycount ? item.polycount.toLocaleString() : 'Pack'}</div></div>
+          <div><div class="meta-k">Resolution</div><div class="meta-v mono">${item.maxRes || 'Stylized / PBR'}</div></div>
+          <div><div class="meta-k">Formats</div><div class="meta-v mono">${(item.formats || []).slice(0, 3).join(', ')}</div></div>
+          <div><div class="meta-k">Engines</div><div class="meta-v">${(item.engines || []).slice(0, 3).join(', ')}</div></div>
         </div>
 
-        <div class="license-box">
+        <div class="license-strip ${safe ? '' : 'warn'}">
           <div style="font-size:12px;font-weight:700;color:${safe ? 'var(--safe)' : 'var(--warn)'}">
-            ${safe ? 'License Radar: Safe (True CC0)' : 'License Radar: Verify Terms ⚠'}
+            ${safe ? '100% CC0 · Commercial Safe' : `License Notice: ${item.license}`}
           </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px">${lang === 'zh' ? item.licenseNoteZh : item.licenseNoteEn}</div>
-        </div>
-
-        <div class="tag-row">
-          ${(lang === 'zh' ? item.tagsZh : item.tagsEn || []).slice(0, 6).map((tg) => `<span class="tag">#${tg}</span>`).join('')}
+          <div style="font-size:11.5px;color:#9e9e9e;margin-top:3px">${lang === 'zh' ? item.licenseNoteZh : item.licenseNoteEn}</div>
         </div>
 
         <div style="display:flex;flex-direction:column;gap:8px">
-          <a class="btn btn-primary" style="width:100%;padding:10px" href="${item.url}" target="_blank" rel="noopener noreferrer">${t.downloadSource}</a>
-          <a class="btn" style="width:100%" href="${detailUrl}">${t.openSeoPage} →</a>
+          <a class="pill-cta" style="width:100%" href="${item.url}" target="_blank" rel="noopener noreferrer">${t.download}</a>
+          <a class="util-btn" style="display:inline-flex;align-items:center;justify-content:center;width:100%" href="${detailUrl}">${t.fullPage} →</a>
         </div>
 
-        <div style="border-top:1px solid var(--border);padding-top:12px">
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px">${t.aiVariantTitle}</div>
-          <div class="prompt-box" style="margin:0 0 8px">
-            <code class="mono" style="font-size:11px;color:var(--muted);display:block;word-break:break-word">${promptText}</code>
-          </div>
+        <div class="ai-mini-panel">
+          <div style="font-size:12px;font-weight:600;color:#e0e0e0">${t.aiTitle}</div>
+          <code class="prompt-code mono">${promptText}</code>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button id="btnInsCopy" type="button" class="btn">${t.copyPrompt}</button>
-            ${featured.map((tool) => `<a class="btn" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">${tool.name} ↗</a>`).join('')}
+            <button id="btnInsCopy" type="button" class="util-btn">${t.copyPrompt}</button>
+            ${featured.map((tool) => `<a class="util-btn" style="display:inline-flex;align-items:center" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">${tool.name} ↗</a>`).join('')}
           </div>
         </div>
       </div>
     `;
 
-    $('btnCloseInspector')?.addEventListener('click', () => {
+    $('btnCloseIns')?.addEventListener('click', () => {
       panel.classList.add('hidden');
       selectedId = null;
       document.querySelectorAll('.asset-tile.selected').forEach((el) => el.classList.remove('selected'));
@@ -467,7 +447,7 @@
     });
   }
 
-  function renderEmptyAiFunnel() {
+  function renderEmptyAi() {
     const box = $('emptyFunnel');
     if (!box) return;
     const t = COPY[lang];
@@ -477,32 +457,28 @@
 
     box.classList.remove('hidden');
     box.innerHTML = `
-      <h2 style="margin:0 0 6px;font-size:17px">${t.emptyTitle(q)}</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted)">${t.emptyDesc}</p>
-      <div class="prompt-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:11px;color:var(--muted)">
-          <span class="mono">3D PROMPT (BLENDER / GAME READY)</span>
-          <button id="btnCopyEmptyPrompt" type="button" class="btn">${t.copyPrompt}</button>
-        </div>
-        <code class="mono" style="font-size:12px;color:var(--fg);word-break:break-word">${promptText}</code>
+      <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${t.emptyTitle(q)}</h2>
+      <p style="margin:0 0 12px;color:#9e9e9e">${t.emptySub}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111;padding:10px 12px;border-radius:4px">
+        <code class="mono" style="font-size:12px;color:#e0e0e0;word-break:break-word">${promptText}</code>
+        <button id="btnCopyEmpty" type="button" class="util-btn" style="flex-shrink:0">${t.copyPrompt}</button>
       </div>
-      <div class="tool-mini-grid">
+      <div class="tool-grid">
         ${featured.map((tool) => `
-          <a class="tool-mini-card" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">
+          <a class="tool-card" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">
             <div>
               <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
                 <strong>${tool.name}</strong>
-                <span class="mono" style="font-size:11px;color:var(--muted)">${tool.price}</span>
+                <span class="mono" style="font-size:11px;color:#888">${tool.price}</span>
               </div>
-              <div style="font-size:12px;color:var(--muted)">${lang === 'zh' ? tool.badgeZh : tool.badgeEn}</div>
+              <div style="font-size:12px;color:#9a9a9a">${lang === 'zh' ? tool.badgeZh : tool.badgeEn}</div>
             </div>
-            <div style="font-size:12px;font-weight:700;color:var(--accent)">${t.tryTool}</div>
+            <div style="font-size:12px;font-weight:700;color:var(--cyan)">${t.tryFree}</div>
           </a>
         `).join('')}
       </div>
     `;
-
-    $('btnCopyEmptyPrompt')?.addEventListener('click', () => {
+    $('btnCopyEmpty')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(promptText);
       showToast(t.copied);
     });
@@ -524,7 +500,8 @@
         Object.entries(labels).forEach(([k, v]) => {
           const b = document.createElement('button');
           b.type = 'button';
-          b.className = `btn ${useCase === k ? 'btn-primary' : ''}`;
+          b.className = useCase === k ? 'pill-cta' : 'util-btn';
+          b.style.padding = '6px 14px';
           b.textContent = v;
           b.onclick = () => { useCase = k; renderAi(); };
           chips.appendChild(b);
@@ -539,14 +516,14 @@
         <tr>
           <td><strong>${tool.name}</strong></td>
           <td>
-            <div style="font-weight:600;margin-bottom:2px">${lang === 'zh' ? tool.badgeZh : tool.badgeEn}</div>
-            <div style="font-size:12px;color:var(--muted)">${lang === 'zh' ? tool.strengthZh : tool.strengthEn}</div>
+            <div style="font-weight:600;margin-bottom:2px;color:#fff">${lang === 'zh' ? tool.badgeZh : tool.badgeEn}</div>
+            <div style="font-size:12px;color:#9a9a9a">${lang === 'zh' ? tool.strengthZh : tool.strengthEn}</div>
           </td>
-          <td style="font-size:12px;color:var(--muted)">${lang === 'zh' ? tool.freeTierZh : tool.freeTierEn}</td>
+          <td style="font-size:12px;color:#9a9a9a">${lang === 'zh' ? tool.freeTierZh : tool.freeTierEn}</td>
           <td class="mono" style="white-space:nowrap">${tool.price}</td>
-          <td class="mono" style="font-size:11px;color:var(--muted)">${tool.formats.join(' / ')}</td>
+          <td class="mono" style="font-size:11px;color:#8a8a8a">${tool.formats.join(' / ')}</td>
           <td style="white-space:nowrap">
-            <a class="btn btn-primary" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">
+            <a class="pill-cta" style="padding:7px 15px" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">
               ${lang === 'zh' ? '免費試用 →' : 'Try Tool →'}
             </a>
           </td>
@@ -577,19 +554,19 @@
         }
       }
     } catch (err) {
-      console.error('Failed to load site data:', err);
+      console.error('Load error:', err);
     }
 
-    applyStaticCopy();
+    applyCopy();
     renderSidebar();
-    renderGrid();
+    renderGallery();
     initAiToolsPage();
 
     $('btnLang')?.addEventListener('click', () => {
       lang = lang === 'zh' ? 'en' : 'zh';
-      applyStaticCopy();
+      applyCopy();
       renderSidebar();
-      renderGrid();
+      renderGallery();
       if (selectedId) {
         const found = catalog.find((x) => x.id === selectedId);
         if (found) openInspector(found);
@@ -597,81 +574,79 @@
       if (window.__rerenderAi) window.__rerenderAi();
     });
 
-    $('btnMobileMenu')?.addEventListener('click', () => {
-      $('sidebar')?.classList.toggle('open');
+    $('btnCollapseSidebar')?.addEventListener('click', () => {
+      if (window.innerWidth <= 860) $('sidebar')?.classList.remove('mobile-open');
+      else $('sidebar')?.classList.toggle('collapsed');
+    });
+
+    $('btnExpandSidebar')?.addEventListener('click', () => {
+      if (window.innerWidth <= 860) $('sidebar')?.classList.toggle('mobile-open');
+      else $('sidebar')?.classList.remove('collapsed');
+    });
+
+    $('btnCloseBanner')?.addEventListener('click', () => {
+      $('announcementBar')?.classList.add('hidden');
+    });
+
+    const resetToHome = () => {
+      typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all';
+      polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
+      favOnly = false; query = '';
+      if ($('searchInput')) $('searchInput').value = '';
+      syncSelects();
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
+    };
+
+    $('navHomeBtn')?.addEventListener('click', resetToHome);
+    $('navCC0Btn')?.addEventListener('click', () => {
+      favOnly = false;
+      licenseFilter = licenseFilter === 'cc0' ? 'all' : 'cc0';
+      syncSelects();
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
+    });
+    $('navFavBtn')?.addEventListener('click', () => {
+      favOnly = !favOnly;
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
     });
 
     $('searchInput')?.addEventListener('input', (e) => {
       query = e.target.value;
       visibleCount = PAGE_SIZE;
-      renderGrid();
+      renderGallery();
     });
 
     $('btnClearSearch')?.addEventListener('click', () => {
       query = '';
       if ($('searchInput')) $('searchInput').value = '';
-      visibleCount = PAGE_SIZE;
-      renderGrid();
+      renderGallery();
     });
 
-    $('polySelect')?.addEventListener('change', (e) => {
-      polyFilter = e.target.value;
-      visibleCount = PAGE_SIZE;
-      renderGrid();
-    });
+    $('selType')?.addEventListener('change', (e) => { typeFilter = e.target.value; catFilter = 'all'; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
+    $('selPoly')?.addEventListener('change', (e) => { polyFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
+    $('selLicense')?.addEventListener('change', (e) => { licenseFilter = e.target.value; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
+    $('selEngine')?.addEventListener('change', (e) => { engineFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
+    $('selSource')?.addEventListener('change', (e) => { sourceFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
+    $('btnLoadMore')?.addEventListener('click', () => { visibleCount += PAGE_SIZE; renderGallery(); });
 
-    $('sortSelect')?.addEventListener('change', (e) => {
-      sortBy = e.target.value;
-      visibleCount = PAGE_SIZE;
-      renderGrid();
-    });
-
-    $('chkStrictCC0')?.addEventListener('change', (e) => {
-      strictCC0 = e.target.checked;
-      visibleCount = PAGE_SIZE;
-      renderGrid();
-    });
-
-    $('btnDensity')?.addEventListener('click', () => {
-      denseGrid = !denseGrid;
-      applyStaticCopy();
-      renderGrid();
-    });
-
-    $('btnLoadMore')?.addEventListener('click', () => {
-      visibleCount += PAGE_SIZE;
-      renderGrid();
-    });
-
-    document.querySelectorAll('[data-preset]').forEach((el) => {
+    document.querySelectorAll('[data-collection]').forEach((el) => {
       el.addEventListener('click', () => {
-        const preset = el.dataset.preset;
-        typeFilter = 'all';
-        catFilter = 'all';
-        sourceFilter = 'all';
-        polyFilter = 'all';
-        query = '';
-        if ($('searchInput')) $('searchInput').value = '';
-        if (preset === 'kits') typeFilter = 'kit';
-        else if (preset === 'chars') typeFilter = 'character';
-        else if (preset === 'lowpoly') polyFilter = 'low';
-        else if (preset === 'miss') {
-          query = lang === 'zh' ? '賽博龐克機甲' : 'cyberpunk mech';
-          if ($('searchInput')) $('searchInput').value = query;
-        }
-        if ($('polySelect')) $('polySelect').value = polyFilter;
+        const c = el.dataset.collection;
+        typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all'; polyFilter = 'all'; favOnly = false;
+        if (c === 'hero') catFilter = 'props';
+        else if (c === 'blender') typeFilter = 'character';
+        else if (c === 'gamekits') typeFilter = 'kit';
+        else if (c === 'nature') catFilter = 'nature';
+        syncSelects();
         visibleCount = PAGE_SIZE;
         renderSidebar();
-        renderGrid();
+        renderGallery();
       });
-    });
-
-    $('newsletterForm')?.addEventListener('submit', (e) => {
-      if (!siteConfig?.newsletter?.formAction) {
-        e.preventDefault();
-        if ($('newsEmail')) $('newsEmail').value = '';
-        showToast(COPY[lang].newsSaved);
-      }
     });
   }
 

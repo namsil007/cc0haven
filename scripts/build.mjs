@@ -14,33 +14,63 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-function topbarHtml({ basePrefix, activeNav, lang, site, showSearch }) {
+const ICONS = {
+  home: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
+  globe: '<svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  spark: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/></svg>',
+  shield: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
+  heart: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.5C1.5 8.3 3.7 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.3 0 5.5 3.3 4 6.5-2 4.1-9 8.5-9 8.5z"/></svg>',
+  search: '<svg class="pill-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>',
+  caret: '<svg class="select-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
+};
+
+function sidebarHtml(basePrefix, site, lang, isCatalog) {
   const isEn = lang === 'en';
+  const homeHref = `${basePrefix}${isEn ? 'en/' : ''}index.html`;
   return `
-  <header class="topbar">
-    <div class="topbar-left">
-      ${showSearch ? `<button id="btnMobileMenu" type="button" class="btn mobile-menu-btn" aria-label="Menu">☰</button>` : ''}
-      <a class="brand" href="${basePrefix}index.html">
-        <span class="brand-mark">CC0</span>
-        <span>${esc(site.siteName)}</span>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand-row">
+      <a class="brand-link" href="${homeHref}">
+        <span class="brand-square">C0</span>
+        <span class="brand-stack">
+          <span class="brand-top">CC0</span>
+          <span class="brand-bottom">HAVEN</span>
+        </span>
       </a>
+      <button id="btnCollapseSidebar" type="button" class="collapse-btn" aria-label="Collapse sidebar">‹</button>
     </div>
 
-    ${showSearch ? `
-    <div class="topbar-search">
-      <input id="searchInput" class="search-input" type="search" autocomplete="off" placeholder="${isEn ? 'Search 536 free CC0 3D assets...' : '搜尋 536 筆免費 3D 資產...'}" />
-      <button id="btnClearSearch" type="button" class="search-clear hidden" aria-label="Clear">✕</button>
-    </div>` : ''}
+    ${isCatalog ? `
+    <button id="navHomeBtn" type="button" class="nav-row active">
+      <span class="nav-row-left">${ICONS.home}<span id="lblHome">${isEn ? 'Home' : '首頁'}</span></span>
+      <span id="navHomeCount" class="nav-count"></span>
+    </button>
+    <div class="subtree">
+      <div id="sidebarSubtree" class="subtree-inner"></div>
+    </div>` : `
+    <a class="nav-row" href="${homeHref}">
+      <span class="nav-row-left">${ICONS.home}<span>${isEn ? 'Home' : '返回資產庫'}</span></span>
+    </a>`}
 
-    <div class="topbar-right">
-      <a id="navLibrary" class="nav-pill ${activeNav === 'catalog' ? 'active' : ''}" href="${basePrefix}${isEn ? 'en/' : ''}index.html">${isEn ? 'Library' : '資產庫'}</a>
-      <a id="navAi" class="nav-pill ${activeNav === 'ai' ? 'active' : ''}" href="${basePrefix}ai-tools/index.html">${isEn ? 'AI 3D Compare' : 'AI 3D 工具快查'}</a>
-      <button id="btnLang" type="button" class="btn">${isEn ? '繁中' : 'EN'}</button>
+    <div class="sidebar-list-bottom">
+      <a class="nav-row ${!isCatalog ? 'active' : ''}" href="${basePrefix}ai-tools/index.html">
+        <span class="nav-row-left">${ICONS.spark}<span id="lblAiTools">${isEn ? 'AI 3D Tools' : 'AI 3D 工具比較'}</span></span>
+        <span class="nav-count">6</span>
+      </a>
+      ${isCatalog ? `
+      <button id="navCC0Btn" type="button" class="nav-row">
+        <span class="nav-row-left">${ICONS.shield}<span id="lblCC0Free">${isEn ? '100% CC0 Free' : '100% 真 CC0'}</span></span>
+        <span id="navCC0Count" class="nav-count"></span>
+      </button>
+      <button id="navFavBtn" type="button" class="nav-row">
+        <span class="nav-row-left">${ICONS.heart}<span id="lblFavs">${isEn ? 'Favorites' : '我的收藏'}</span></span>
+        <span id="navFavCount" class="nav-count">0</span>
+      </button>` : ''}
     </div>
-  </header>`;
+  </aside>`;
 }
 
-function layoutHtml({ title, description, lang, basePrefix, activeNav, canonicalPath, site, showSearch, body, jsonLd }) {
+function layoutHtml({ title, description, lang, basePrefix, canonicalPath, site, isCatalog, mainContent, jsonLd }) {
   const cleanBase = String(site.baseUrl || '').replace(/\/+$/, '');
   const canonicalUrl = cleanBase ? `${cleanBase}${canonicalPath}` : '';
   const altZh = cleanBase ? `${cleanBase}/zh/` : '';
@@ -65,138 +95,162 @@ function layoutHtml({ title, description, lang, basePrefix, activeNav, canonical
   ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
 </head>
 <body>
-  ${topbarHtml({ basePrefix, activeNav, lang, site, showSearch })}
-  ${body}
+  <div class="app-shell">
+    ${sidebarHtml(basePrefix, site, lang, isCatalog)}
+    <div class="main-col">
+      ${mainContent}
+    </div>
+  </div>
   <script src="${basePrefix}app.js" defer></script>
 </body>
 </html>`;
 }
 
-function catalogWorkspaceHtml(basePrefix, site, lang, catalog) {
+function catalogMainHtml(basePrefix, lang, catalog) {
   const isEn = lang === 'en';
-  const formAction = site?.newsletter?.formAction ? `action="${esc(site.newsletter.formAction)}" method="post" target="_blank"` : '';
+  const sources = catalog.sources || [];
   return `
-  <div class="workspace">
-    <!-- Left Category Rail (Classic Quixel Megascans Style) -->
-    <aside id="sidebar" class="sidebar">
-      <div class="side-section">
-        <div id="sideHeadingBrowse" class="side-heading">${isEn ? 'Browse' : '瀏覽類型'}</div>
-        <div id="sideBrowse"></div>
+  <header class="search-header">
+    <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
+    <div class="pill-search-wrap">
+      ${ICONS.search}
+      <input id="searchInput" class="pill-search-input" type="search" autocomplete="off" placeholder="${isEn ? `Search ${catalog.totalCount} assets` : `搜尋 ${catalog.totalCount} 筆 3D 資產`}" />
+      <button id="btnClearSearch" type="button" class="pill-clear hidden" aria-label="Clear">✕</button>
+    </div>
+    <div class="header-util-btns">
+      <button id="btnLang" type="button" class="util-btn">${isEn ? '繁中' : 'EN'}</button>
+    </div>
+  </header>
+
+  <div class="filter-strip">
+    <div class="filter-select-wrap">
+      <select id="selType" class="flat-select" aria-label="Type">
+        <option value="all">All Types</option>
+        <option value="model">3D Models</option>
+        <option value="kit">Game Kits</option>
+        <option value="character">Characters</option>
+      </select>
+      ${ICONS.caret}
+    </div>
+    <div class="filter-select-wrap">
+      <select id="selPoly" class="flat-select" aria-label="Polycount">
+        <option value="all">All Polycounts</option>
+        <option value="low">Low-Poly (≤3K)</option>
+        <option value="mid">Mid-Poly (3K–20K)</option>
+        <option value="high">High-Detail (&gt;20K)</option>
+      </select>
+      ${ICONS.caret}
+    </div>
+    <div class="filter-select-wrap">
+      <select id="selLicense" class="flat-select" aria-label="License">
+        <option value="all">All Licenses</option>
+        <option value="cc0">100% CC0 Only</option>
+      </select>
+      ${ICONS.caret}
+    </div>
+    <div class="filter-select-wrap">
+      <select id="selEngine" class="flat-select" aria-label="Engine">
+        <option value="all">All Engines</option>
+        <option value="Blender">Blender</option>
+        <option value="Unity">Unity</option>
+        <option value="Godot">Godot</option>
+        <option value="Unreal">Unreal</option>
+      </select>
+      ${ICONS.caret}
+    </div>
+    <div class="filter-select-wrap">
+      <select id="selSource" class="flat-select" aria-label="Source">
+        <option value="all">All Sources</option>
+        ${sources.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+      </select>
+      ${ICONS.caret}
+    </div>
+  </div>
+
+  <div id="announcementBar" class="announcement-bar">
+    <span id="announcementText"></span>
+    <button id="btnCloseBanner" type="button" class="announcement-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <div class="content-split">
+    <div class="content-scroll">
+      <div id="homeShowcase">
+        <!-- Full-Bleed Photorealistic Hero Banner -->
+        <section class="hero-banner">
+          <img class="hero-bg" src="${basePrefix}images/hero_banner.jpg" alt="CC0Haven 3D Workshop Showcase" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <div id="heroDate" class="hero-date"></div>
+            <h1 id="heroTitle" class="hero-title"></h1>
+            <p id="heroSub" class="hero-sub"></p>
+            <button id="heroCta" type="button" class="pill-cta" data-collection="hero"></button>
+          </div>
+        </section>
+
+        <!-- 3-Column Photographic Collections -->
+        <section class="collections-row">
+          <button type="button" class="collection-card" data-collection="blender">
+            <img src="${basePrefix}images/col_blender.jpg" alt="Blender Sculpt Base Meshes" loading="lazy" />
+            <div class="collection-card-scrim"></div>
+            <div class="collection-card-text">
+              <div id="col1Date" class="collection-card-date"></div>
+              <div id="col1Title" class="collection-card-title"></div>
+            </div>
+          </button>
+          <button type="button" class="collection-card" data-collection="gamekits">
+            <img src="${basePrefix}images/col_gamekits.jpg" alt="Modular Indie Game Kits" loading="lazy" />
+            <div class="collection-card-scrim"></div>
+            <div class="collection-card-text">
+              <div id="col2Date" class="collection-card-date"></div>
+              <div id="col2Title" class="collection-card-title"></div>
+            </div>
+          </button>
+          <button type="button" class="collection-card" data-collection="nature">
+            <img src="${basePrefix}images/col_nature.jpg" alt="Photoreal Nature & Props" loading="lazy" />
+            <div class="collection-card-scrim"></div>
+            <div class="collection-card-text">
+              <div id="col3Date" class="collection-card-date"></div>
+              <div id="col3Title" class="collection-card-title"></div>
+            </div>
+          </button>
+        </section>
       </div>
 
-      <div class="side-divider"></div>
-
-      <div class="side-section">
-        <div id="sideHeadingCats" class="side-heading">${isEn ? 'Categories' : '主題分類'}</div>
-        <div id="sideCategories"></div>
-      </div>
-
-      <div class="side-divider"></div>
-
-      <div class="side-section">
-        <div id="sideHeadingFilters" class="side-heading">${isEn ? 'Filters' : '篩選條件'}</div>
-        <label class="side-toggle">
-          <input id="chkStrictCC0" type="checkbox" />
-          <span id="strictCC0Text">${isEn ? '100% Strict CC0 Only' : '只看 100% 真 CC0（免署名）'}</span>
-        </label>
-        <div style="padding:6px 8px">
-          <select id="polySelect" class="select-dark" style="width:100%" aria-label="Polycount filter">
-            <option value="all">所有面數</option>
-            <option value="low">低面數 (≤3K 遊戲)</option>
-            <option value="mid">中面數 (3K–20K)</option>
-            <option value="high">高精細 (&gt;20K Blender)</option>
-          </select>
+      <section class="gallery-section">
+        <div class="gallery-head">
+          <h2 id="galleryTitle" class="gallery-title"></h2>
+          <span id="galleryCount" class="gallery-count mono"></span>
         </div>
-      </div>
-
-      <div class="side-divider"></div>
-
-      <div class="side-section">
-        <div id="sideHeadingSources" class="side-heading">${isEn ? 'Collections' : '精選來源'}</div>
-        <div id="sideSources"></div>
-      </div>
-    </aside>
-
-    <!-- Center Gallery Viewport -->
-    <main class="viewport">
-      <!-- Featured Collection Strip -->
-      <div class="collection-strip">
-        <button type="button" class="collection-tile" data-preset="kits">
-          <div class="collection-kicker">COLLECTION</div>
-          <div class="collection-title">${isEn ? 'Indie Game Kits' : '獨立遊戲模組套件'}</div>
-          <div class="collection-sub">Kenney · Quaternius · KayKit</div>
-        </button>
-        <button type="button" class="collection-tile" data-preset="chars">
-          <div class="collection-kicker">RIGGED &amp; BASE</div>
-          <div class="collection-title">${isEn ? 'Characters & Base Meshes' : '角色綁骨與 Blender 底模'}</div>
-          <div class="collection-sub">Blender Studio · Humanoid</div>
-        </button>
-        <button type="button" class="collection-tile" data-preset="lowpoly">
-          <div class="collection-kicker">GAME READY</div>
-          <div class="collection-title">${isEn ? 'Low-Poly ≤ 3K Tris' : '低面數效能友善 (≤3K)'}</div>
-          <div class="collection-sub">Unity · Godot · Unreal</div>
-        </button>
-        <button type="button" class="collection-tile" data-preset="miss">
-          <div class="collection-kicker">AI FALLBACK</div>
-          <div class="collection-title">${isEn ? 'Missing an Asset?' : '找不到特定造型？'}</div>
-          <div class="collection-sub">${isEn ? 'Try AI 3D Prompt Generator' : '試測 AI 30 秒生成補缺'}</div>
-        </button>
-      </div>
-
-      <!-- Toolbar -->
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <h1 id="viewportTitle" class="toolbar-title">${isEn ? 'All Assets' : '全部資產'}</h1>
-          <span id="viewportCount" class="toolbar-meta mono"></span>
+        <div id="assetGrid" class="asset-grid"></div>
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button id="btnLoadMore" type="button" class="util-btn" style="padding:0 22px;height:36px"></button>
         </div>
-        <div class="toolbar-right">
-          <button id="btnDensity" type="button" class="btn">${isEn ? 'Compact Grid' : '緊密檢視'}</button>
-          <select id="sortSelect" class="select-dark" aria-label="Sort order">
-            <option value="popular">熱門度</option>
-            <option value="newest">最新上架</option>
-            <option value="lowpoly">低面數優先</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Square Visual Asset Grid -->
-      <div id="assetGrid" class="asset-grid"></div>
-
-      <div id="loadMoreWrap" class="load-more-wrap hidden">
-        <button id="btnLoadMore" type="button" class="btn"></button>
-      </div>
-
-      <!-- Empty State AI Conversion Panel -->
-      <section id="emptyFunnel" class="funnel-panel hidden"></section>
-
-      <!-- Compact Newsletter Footer Bar -->
-      <section class="newsletter-strip">
-        <div>
-          <strong id="newsTitle" style="font-size:13px;display:block"></strong>
-          <span class="mono" style="font-size:11px;color:var(--muted)">CC0Vault · ${catalog.totalCount} indexed assets · Synced ${(catalog.generatedAt || '').slice(0, 10)}</span>
-        </div>
-        <form id="newsletterForm" style="display:flex;gap:8px;flex-wrap:wrap" ${formAction}>
-          <input id="newsEmail" name="email" type="email" required class="search-input" style="width:240px" />
-          <button id="newsBtn" type="submit" class="btn btn-primary"></button>
-        </form>
+        <div id="emptyFunnel" class="dark-panel hidden" style="margin-top:16px"></div>
       </section>
-    </main>
+    </div>
 
-    <!-- Right-Side Asset Inspector Drawer (hidden until tile clicked) -->
     <aside id="inspector" class="inspector hidden" aria-label="Asset Inspector"></aside>
   </div>`;
 }
 
-function aiToolsPageHtml(affiliates) {
+function aiToolsMainHtml(affiliates, lang) {
+  const isEn = lang === 'en';
   return `
-  <main class="page-container">
-    <div class="funnel-panel">
-      <div class="collection-kicker">AI 3D WORKFLOW MATRIX</div>
-      <h1 style="margin:4px 0 8px;font-size:24px">2026 AI 3D 模型生成工具快查表 · AI 3D Generator Matrix</h1>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:14px">在免費 CC0 資產庫找不到剛好符合的物件時，依用途一鍵篩選出拓撲、綁骨與費用最划算的 AI 3D 工具。</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border)">
-        <div id="aiUseCaseChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-        <span class="mono" style="font-size:11px;color:var(--muted)">Last Reviewed: ${esc(affiliates.lastReviewed)}</span>
+  <header class="search-header">
+    <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
+    <div style="flex:1;font-weight:700;font-size:14px">${isEn ? 'AI 3D Generator Matrix' : '2026 AI 3D 模型生成工具比較表'}</div>
+    <div class="header-util-btns">
+      <button id="btnLang" type="button" class="util-btn">${isEn ? '繁中' : 'EN'}</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="dark-panel">
+      <h1 style="margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.01em">2026 AI 3D 模型生成工具比較表 · AI 3D Generator Matrix</h1>
+      <p style="margin:0 0 14px;color:#9e9e9e">在免費 CC0 資產庫找不到剛好符合的物件時，依用途一鍵篩選出拓撲、綁骨與費用最划算的 AI 3D 工具。</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #2a2a2a">
+        <div id="aiUseCaseChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <span class="mono" style="font-size:11px;color:#727272">Reviewed: ${esc(affiliates.lastReviewed)}</span>
       </div>
     </div>
 
@@ -216,98 +270,83 @@ function aiToolsPageHtml(affiliates) {
       </table>
     </div>
 
-    <p style="margin-top:14px;font-size:12px;color:var(--muted)">
+    <p style="margin-top:14px;font-size:12px;color:#7a7a7a">
       ${esc(affiliates.disclosureZh)}<br/>
       ${esc(affiliates.disclosureEn)}
     </p>
   </main>`;
 }
 
-function assetDetailPageHtml(item, affiliates) {
+function assetDetailMainHtml(item, affiliates, basePrefix) {
   const featured = (affiliates.tools || []).filter((t) => t.featured).slice(0, 3);
   const safe = Boolean(item.strictCC0);
+  const thumbSrc = item.thumbnailUrl || (item.type === 'kit' ? `${basePrefix}images/col_gamekits.jpg` : item.type === 'character' ? `${basePrefix}images/col_blender.jpg` : `${basePrefix}images/col_nature.jpg`);
   const promptText = `Game-ready 3D model inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
   return `
-  <main class="page-container">
-    <div style="font-size:13px;margin-bottom:14px">
-      <a href="../../index.html">← 返回 CC0Vault 資產庫 / Back to Library</a>
+  <header class="search-header">
+    <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
+    <div style="flex:1;font-size:13px;color:#9a9a9a">
+      <a href="../../index.html">← 返回 CC0Haven 資產庫 / Back to Library</a>
     </div>
+    <div class="header-util-btns">
+      <button id="btnLang" type="button" class="util-btn">EN</button>
+    </div>
+  </header>
 
+  <main class="page-wrap">
     <div class="detail-grid">
-      <div class="funnel-panel" style="padding:0;overflow:hidden">
+      <div class="dark-panel" style="padding:0;overflow:hidden">
         <div class="inspector-preview" style="aspect-ratio:4/3;border-bottom:none">
-          ${item.thumbnailUrl
-            ? `<img src="${esc(item.thumbnailUrl)}" alt="${esc(item.nameEn)}" />`
-            : `<div style="display:grid;place-items:center;height:100%;font-weight:700;color:var(--muted)">${esc(item.source)} · ${esc(item.nameEn)}</div>`}
-          <div class="tile-top">
-            <span class="tile-source">${esc(item.source)}</span>
-            <span class="tile-lic ${safe ? 'safe' : 'warn'}">${esc(safe ? '100% CC0' : item.license)}</span>
-          </div>
+          <img src="${esc(thumbSrc)}" alt="${esc(item.nameEn)}" />
         </div>
       </div>
 
-      <div class="funnel-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
+      <div class="dark-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
         <div>
-          <h1 style="margin:0 0 4px;font-size:22px;line-height:1.3">${esc(item.nameZh)}</h1>
-          <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:10px">${esc(item.nameEn)} · ${esc(item.source)}</div>
-          <p style="margin:0 0 6px;font-size:13px">${esc(item.descZh)}</p>
-          <p style="margin:0;font-size:12px;color:var(--muted)">${esc(item.descEn)}</p>
+          <div class="mono" style="font-size:11px;color:#8a8a8a;margin-bottom:4px">${esc(item.source)} · ${esc(item.publishedAt || '')}</div>
+          <h1 style="margin:0 0 4px;font-size:22px;font-weight:800;line-height:1.25">${esc(item.nameZh)}</h1>
+          <div class="mono" style="font-size:12px;color:#7a7a7a;margin-bottom:10px">${esc(item.nameEn)}</div>
+          <p style="margin:0 0 6px;font-size:13px;color:#d6d6d6">${esc(item.descZh)}</p>
+          <p style="margin:0;font-size:12px;color:#8a8a8a">${esc(item.descEn)}</p>
         </div>
 
-        <div class="spec-grid">
-          <div class="spec-cell">
-            <div class="spec-label">Polycount</div>
-            <div class="spec-val mono">${item.polycount ? item.polycount.toLocaleString() : 'Pack / Multi'}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Max Resolution</div>
-            <div class="spec-val mono">${esc(item.maxRes || 'Stylized / PBR')}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Formats</div>
-            <div class="spec-val mono">${esc((item.formats || []).join(', '))}</div>
-          </div>
-          <div class="spec-cell">
-            <div class="spec-label">Engines</div>
-            <div class="spec-val">${esc((item.engines || []).join(', '))}</div>
-          </div>
+        <div class="meta-table">
+          <div><div class="meta-k">Polycount</div><div class="meta-v mono">${item.polycount ? item.polycount.toLocaleString() : 'Pack'}</div></div>
+          <div><div class="meta-k">Resolution</div><div class="meta-v mono">${esc(item.maxRes || 'Stylized / PBR')}</div></div>
+          <div><div class="meta-k">Formats</div><div class="meta-v mono">${esc((item.formats || []).join(', '))}</div></div>
+          <div><div class="meta-k">Engines</div><div class="meta-v">${esc((item.engines || []).join(', '))}</div></div>
         </div>
 
-        <div class="license-box">
+        <div class="license-strip ${safe ? '' : 'warn'}">
           <div style="font-size:12px;font-weight:700;color:${safe ? 'var(--safe)' : 'var(--warn)'}">
-            ${safe ? '授權除雷檢查：安全（100% 真 CC0 免署名商用）' : '授權除雷提醒：下載前請確認條款'}
+            ${safe ? '100% CC0 · 免署名可商用' : `授權提醒：${esc(item.license)}`}
           </div>
-          <p style="margin:5px 0 0;font-size:12px;color:var(--muted)">${esc(item.licenseNoteZh)}</p>
+          <div style="font-size:12px;color:#9e9e9e;margin-top:3px">${esc(item.licenseNoteZh)}</div>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" style="flex:1;padding:10px" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-            前往 ${esc(item.source)} 免費下載 ↗
-          </a>
-          <a class="btn" href="../../ai-tools/index.html">用 AI 生成變體 →</a>
+          <a class="pill-cta" style="flex:1" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">前往 ${esc(item.source)} 免費下載 ↗</a>
+          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="../../ai-tools/index.html">用 AI 生成變體 →</a>
         </div>
       </div>
     </div>
 
-    <section class="funnel-panel" style="margin-top:20px">
-      <div class="collection-kicker">AI 3D VARIANT GENERATOR</div>
-      <h2 style="margin:4px 0 6px;font-size:17px">需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted)">複製這段針對 Blender / 遊戲引擎最佳化的英文 Prompt，直接生成專屬變體：</p>
-      <div class="prompt-box">
-        <code class="mono" style="font-size:12px;color:var(--fg);word-break:break-word">${esc(promptText)}</code>
-      </div>
-      <div class="tool-mini-grid">
+    <section class="dark-panel" style="margin-top:20px">
+      <h2 style="margin:0 0 6px;font-size:16px">需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#9a9a9a">複製以下英文 3D Prompt 到任一 AI 3D 工具即可產出風格一致的客製變體：</p>
+      <code class="prompt-code mono">${esc(promptText)}</code>
+      <div class="tool-grid">
         ${featured.map((tool) => `
-          <a class="tool-mini-card" href="${esc(tool.affiliateUrl)}" target="_blank" rel="noopener sponsored">
+          <a class="tool-card" href="${esc(tool.affiliateUrl)}" target="_blank" rel="noopener sponsored">
             <div>
               <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
                 <strong>${esc(tool.name)}</strong>
-                <span class="mono" style="font-size:11px;color:var(--muted)">${esc(tool.price)}</span>
+                <span class="mono" style="font-size:11px;color:#888">${esc(tool.price)}</span>
               </div>
-              <div style="font-size:12px;color:var(--muted)">${esc(tool.badgeZh)}</div>
+              <div style="font-size:12px;color:#9a9a9a">${esc(tool.badgeZh)}</div>
             </div>
-            <div style="font-size:12px;font-weight:700;color:var(--accent)">免費額度試用 →</div>
+            <div style="font-size:12px;font-weight:700;color:var(--cyan)">免費額度試用 →</div>
           </a>
         `).join('')}
       </div>
@@ -318,6 +357,17 @@ function assetDetailPageHtml(item, affiliates) {
 async function writeFileEnsured(target, content) {
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, content, 'utf8');
+}
+
+async function copyDir(src, dest) {
+  await fs.mkdir(dest, { recursive: true });
+  const entries = await fs.readdir(src, { withFileTypes: true });
+  for (const e of entries) {
+    const s = path.join(src, e.name);
+    const d = path.join(dest, e.name);
+    if (e.isDirectory()) await copyDir(s, d);
+    else await fs.copyFile(s, d);
+  }
 }
 
 async function main() {
@@ -336,17 +386,17 @@ async function main() {
   await writeFileEnsured(path.join(DIST, 'data/affiliates.json'), JSON.stringify(affiliates));
   await writeFileEnsured(path.join(DIST, 'data/site.json'), JSON.stringify(site));
   await writeFileEnsured(path.join(DIST, '.nojekyll'), '');
+  await copyDir(path.join(ROOT, 'src/images'), path.join(DIST, 'images'));
 
   await writeFileEnsured(path.join(DIST, 'index.html'), layoutHtml({
     title: `${site.siteName} — ${site.taglineZh}`,
     description: site.taglineZh,
     lang: 'zh',
     basePrefix: './',
-    activeNav: 'catalog',
     canonicalPath: '/',
     site,
-    showSearch: true,
-    body: catalogWorkspaceHtml('./', site, 'zh', catalog)
+    isCatalog: true,
+    mainContent: catalogMainHtml('./', 'zh', catalog)
   }));
 
   await writeFileEnsured(path.join(DIST, 'zh/index.html'), layoutHtml({
@@ -354,11 +404,10 @@ async function main() {
     description: site.taglineZh,
     lang: 'zh',
     basePrefix: '../',
-    activeNav: 'catalog',
     canonicalPath: '/zh/',
     site,
-    showSearch: true,
-    body: catalogWorkspaceHtml('../', site, 'zh', catalog)
+    isCatalog: true,
+    mainContent: catalogMainHtml('../', 'zh', catalog)
   }));
 
   await writeFileEnsured(path.join(DIST, 'en/index.html'), layoutHtml({
@@ -366,23 +415,21 @@ async function main() {
     description: site.taglineEn,
     lang: 'en',
     basePrefix: '../',
-    activeNav: 'catalog',
     canonicalPath: '/en/',
     site,
-    showSearch: true,
-    body: catalogWorkspaceHtml('../', site, 'en', catalog)
+    isCatalog: true,
+    mainContent: catalogMainHtml('../', 'en', catalog)
   }));
 
   await writeFileEnsured(path.join(DIST, 'ai-tools/index.html'), layoutHtml({
-    title: `2026 AI 3D 模型生成工具快查表 | ${site.siteName}`,
+    title: `2026 AI 3D 模型生成工具比較表 | ${site.siteName}`,
     description: '實測比較 Tripo 3D、Meshy AI、3D AI Studio、Ludo.ai、Rodin、Sloyd 的免費額度、四邊面拓撲與遊戲／Blender 匯出支援。',
     lang: 'zh',
     basePrefix: '../',
-    activeNav: 'ai',
     canonicalPath: '/ai-tools/',
     site,
-    showSearch: false,
-    body: aiToolsPageHtml(affiliates)
+    isCatalog: false,
+    mainContent: aiToolsMainHtml(affiliates, 'zh')
   }));
 
   const maxDetail = site?.seo?.maxDetailPages || 600;
@@ -406,11 +453,10 @@ async function main() {
       description: `${item.descZh} ${item.descEn}`,
       lang: 'zh',
       basePrefix: '../../',
-      activeNav: 'catalog',
       canonicalPath: relPath,
       site,
-      showSearch: false,
-      body: assetDetailPageHtml(item, affiliates),
+      isCatalog: false,
+      mainContent: assetDetailMainHtml(item, affiliates, '../../'),
       jsonLd
     }));
   }
@@ -425,7 +471,7 @@ ${sitemapUrls.map((u) => `  <url><loc>${esc(cleanBase + u)}</loc><lastmod>${toda
   await writeFileEnsured(path.join(DIST, 'sitemap.xml'), sitemapXml);
   await writeFileEnsured(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${cleanBase}/sitemap.xml\n`);
 
-  console.log(`[build] Generated CC0Vault Quixel-style static site in dist/ (${sitemapUrls.length} SEO HTML pages)`);
+  console.log(`[build] Generated CC0Haven static site in dist/ (${sitemapUrls.length} SEO HTML pages + images)`);
 }
 
 main().catch((err) => {
