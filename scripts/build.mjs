@@ -65,7 +65,10 @@ function sidebarHtml(basePrefix, site, lang, isCatalog) {
       <button id="navFavBtn" type="button" class="nav-row">
         <span class="nav-row-left">${ICONS.heart}<span id="lblFavs">${isEn ? 'Favorites' : '我的收藏'}</span></span>
         <span id="navFavCount" class="nav-count">0</span>
-      </button>` : ''}
+      </button>
+      <div class="side-sep"></div>
+      <div id="lblSources" class="side-micro-label">${isEn ? 'Featured Sources' : '精選來源'}</div>
+      <div id="sidebarSources"></div>` : ''}
     </div>
   </aside>`;
 }

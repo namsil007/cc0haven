@@ -280,6 +280,36 @@
     $('navHomeBtn')?.classList.toggle('active', isHomeView());
     $('navCC0Btn')?.classList.toggle('active', licenseFilter === 'cc0' && !favOnly);
     $('navFavBtn')?.classList.toggle('active', favOnly);
+
+    const lblSrc = $('lblSources');
+    if (lblSrc) lblSrc.textContent = lang === 'zh' ? '精選來源' : 'Featured Sources';
+
+    const srcBox = $('sidebarSources');
+    if (srcBox) {
+      const topSources = ['Poly Haven', 'Kenney', 'Quaternius', 'KayKit', 'The Base Mesh', 'Blender Studio'];
+      srcBox.innerHTML = '';
+      topSources.forEach((src) => {
+        const cnt = catalog.filter((x) => x.source === src).length;
+        if (!cnt) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `nav-row ${sourceFilter === src ? 'active' : ''}`;
+        btn.style.padding = '7px 16px';
+        btn.innerHTML = `<span style="font-size:12.5px">${src}</span><span class="nav-count">${cnt}</span>`;
+        btn.onclick = () => {
+          favOnly = false;
+          typeFilter = 'all';
+          catFilter = 'all';
+          sourceFilter = sourceFilter === src ? 'all' : src;
+          syncSelects();
+          visibleCount = PAGE_SIZE;
+          $('sidebar')?.classList.remove('mobile-open');
+          renderSidebar();
+          renderGallery();
+        };
+        srcBox.appendChild(btn);
+      });
+    }
   }
 
   function syncSelects() {
