@@ -1,8 +1,8 @@
 {
-  "siteName": "MeshZero",
-  "taglineZh": "遊戲與 Blender 專用 100% CC0 免費 3D 資產搜尋 × AI 3D 補缺指南",
-  "taglineEn": "100% CC0 3D Asset Search for Indie Games & Blender × AI 3D Tool Guide",
-  "baseUrl": "https://YOUR_GITHUB_USERNAME.github.io/meshzero",
+  "siteName": "CC0Vault",
+  "taglineZh": "遊戲與 Blender 專用 100% CC0 免費 3D 資產庫 × AI 3D 補缺指南",
+  "taglineEn": "100% CC0 3D Asset Library for Indie Games & Blender × AI 3D Guide",
+  "baseUrl": "https://YOUR_GITHUB_USERNAME.github.io/cc0vault",
   "defaultLang": "zh",
   "sources": {
     "polyhaven": {
@@ -14,8 +14,8 @@
   "newsletter": {
     "provider": "buttondown",
     "formAction": "",
-    "placeholderZh": "輸入 Email，每週五領精選 CC0 遊戲素材包",
-    "placeholderEn": "Enter email for weekly curated CC0 game asset packs"
+    "placeholderZh": "輸入 Email，每週五領精選 CC0 遊戲資產包",
+    "placeholderEn": "Enter email for weekly curated CC0 asset packs"
   },
   "seo": {
     "maxDetailPages": 600
