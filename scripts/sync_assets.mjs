@@ -36,18 +36,22 @@ function translateTokens(text, dict) {
     .filter(Boolean);
 
   const translated = [];
+  let hasZhWord = false;
   for (const raw of words) {
     const clean = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (/^\d+$/.test(clean)) {
       translated.push(clean);
     } else if (dict.words[clean]) {
       translated.push(dict.words[clean]);
+      hasZhWord = true;
     } else if (dict.categories[clean]) {
       translated.push(dict.categories[clean]);
+      hasZhWord = true;
     }
   }
+  if (!hasZhWord) return '';
   const unique = [...new Set(translated)];
-  return unique.length > 0 ? unique.join('') : '';
+  return unique.join('');
 }
 
 function translateTagList(tags, dict) {
