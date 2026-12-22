@@ -781,11 +781,14 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .inspector-preview {
   position: relative;
   aspect-ratio: 4 / 3;
+  min-height: 240px;
+  flex-shrink: 0;
   background: #111111;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
