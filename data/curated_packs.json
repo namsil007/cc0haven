@@ -1343,63 +1343,6 @@
     "popularity": 88000
   },
   {
-    "id": "blenderboom-free-cc0",
-    "source": "BlenderBoom",
-    "type": "model",
-    "nameZh": "BlenderBoom 免費高畫質四邊面模型庫（63 件）",
-    "nameEn": "BlenderBoom Free 8K Quad Models (63+ Assets)",
-    "descZh": "專為 Blender 打造的 63 件免費四邊面寫實模型，最高附帶 8K PBR 貼圖，免登入直接下載（Custom CC0 商用免署名）。",
-    "descEn": "63 free quad-topology photoreal Blender models with up to 8K PBR maps. Zero login under Custom CC0 license.",
-    "license": "Custom CC0",
-    "strictCC0": false,
-    "licenseTier": "custom-cc0",
-    "noLogin": true,
-    "licenseNoteZh": "Custom CC0：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
-    "licenseNoteEn": "Custom CC0: Commercial use and modification allowed without attribution; re-uploading or reselling raw asset files to other stock sites is prohibited.",
-    "formats": [
-      "BLEND",
-      "FBX",
-      "OBJ"
-    ],
-    "engines": [
-      "Blender",
-      "Unreal",
-      "Unity"
-    ],
-    "polyTier": "mid",
-    "maxRes": "8K",
-    "polycount": 12000,
-    "categoryZh": "Blender 底模 / 寫實模型",
-    "categoryEn": "Blender / Photoreal Models",
-    "tagsZh": [
-      "Blender",
-      "四邊面",
-      "8K",
-      "寫實",
-      "商用OK",
-      "Custom CC0"
-    ],
-    "tagsEn": [
-      "blender",
-      "quad",
-      "8k",
-      "photoreal",
-      "commercial-ok",
-      "custom-cc0"
-    ],
-    "url": "https://www.blenderboom.com/product-category/free/",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_blender.jpg",
-    "visualHint": {
-      "kind": "prop",
-      "c1": "#44403c",
-      "c2": "#a8a29e",
-      "c3": "#1c1917"
-    },
-    "publishedAt": "2025-01-20",
-    "popularity": 85000
-  },
-  {
     "id": "sharetextures-3d-models",
     "source": "Share Textures",
     "type": "model",

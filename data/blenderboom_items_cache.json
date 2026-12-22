@@ -1,0 +1,3790 @@
+[
+  {
+    "id": "bb-handle-1",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Handle 11",
+    "descEn": "Free handle 3D-model. Simple, elegant, and modern metal handle with 3 different materials. Blender 2.8 ready. We deliver production-ready, high-quality archviz models. This door handle comes with cycles materials. Blend …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "furniture",
+      "interior",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "props",
+      "accessories",
+      "decoration",
+      "elegant",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/handle_1/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/04/BB_075_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 28000
+  },
+  {
+    "id": "bb-watch-model-3-scene-setups",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Watch model + 3 scene setups",
+    "descEn": "Free watch model + 3 scene setups. Classic, elegant watch model in 3 different scenes with various customizable lighting setups. Total size: Formats: OBJ | FBX | BLEND Textures: Yes Materials: Yes Renderer: Cycles Faces:…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "furniture",
+      "interior",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "props",
+      "accessories",
+      "full scenes",
+      "decoration",
+      "elegant"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/watch_model_3_scene_setups/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/04/BB_071_08-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 27810
+  },
+  {
+    "id": "bb-round-table-with-stools",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Round table with stools",
+    "descEn": "Round table with stools. Free model. Simple, modern round table with 4 stools. Total size: Formats: OBJ | FBX | BLEND Textures: Yes Materials: Yes Renderer: Cycles Faces: Tris:   Model available in: BB_074 1 file(s) 145.…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "archviz",
+      "decoration",
+      "modern",
+      "stool",
+      "table"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/round_table_with_stools/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/04/BB_074_11-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 27619
+  },
+  {
+    "id": "bb-easter-bird",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Easter Bird",
+    "descEn": "Easter bird free model. Funny, ceramic hand-painted bird with metal legs and felt wings. High quality 3D-scan. 4k dedicated maps. Original easter decorative element. Blender materials. Total size: Formats: OBJ | FBX | BL…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "decoration",
+      "interior",
+      "natural"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/easter-bird/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/04/bird_egg_11-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 27429
+  },
+  {
+    "id": "bb-muffin",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Muffin",
+    "descEn": "Muffin. Free model. 3D-scanned high-quality chocolate muffin. A decorative element for kitchen/interior. 8k PBR workflow (UE3/UNITY compatible) dedicated maps. Total size: Formats: OBJ | FBX | BLEND Textures: Yes (PBR fo…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "8K",
+    "categoryEn": "Blender / Food",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "decoration",
+      "interior",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（8K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/muffin/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/03/cake_BB_072_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 27238
+  },
+  {
+    "id": "bb-deer-skull-1",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Deer skull 1",
+    "descEn": "Deer skull. Free model. High quality 3D-scanned old deer skull. 8k PBR workflow (UE3/UNITY compatibile) dedicated maps. Can be used either in archviz as a decorative element or in forest enviromnent in gamedev/animation.…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "8K",
+    "categoryEn": "Blender / Animal",
+    "categories": [
+      "nature",
+      "plants",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "nature",
+      "plants",
+      "props",
+      "animal",
+      "forest",
+      "scan 3d",
+      "3d-scan"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "自然",
+      "植物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（8K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/deer-skull-1/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2020/02/forest_03-1-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 27048
+  },
+  {
+    "id": "bb-wood-piece",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Wood piece 360° 1",
+    "descEn": "Free model 3d-scanned wood. High quality 3D-scanned piece of old wood. 8k PBR workflow (UE4/UNITY ready) dedicated maps. Can be used either in archviz as a beautiful natural decorative element or as an asset in forest en…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "8K",
+    "categoryEn": "Blender / Forest",
+    "categories": [
+      "nature",
+      "plants",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "nature",
+      "plants",
+      "props",
+      "forest",
+      "scan 3d",
+      "wood",
+      "3d-scan"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "自然",
+      "植物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（8K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/wood-piece/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/03/source01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 26857
+  },
+  {
+    "id": "bb-oval-table",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Oval table",
+    "descEn": "Oval table. Free model. Set of two egg-shaped oval tables. Wooden finish. Formats: OBJ | FBX | BLEND 2.8 Total size:12 mb Textures: Yes Materials: Yes Renderer: Cycles Model available in: BB_070 1 file(s) 115.70 MB Downl…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "archviz",
+      "kitchen",
+      "living room",
+      "table",
+      "wood"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/oval-table/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/11/untitled6-350x435.png",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 26667
+  },
+  {
+    "id": "bb-candelabra-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Candelabra lamp",
+    "descEn": "Candelabra lamp. Blender 2.8 free model. Highly decorative, candelabra-inspired lamp. Wood imitation finish with multiple light sources. Formats: OBJ | FBX | BLEND 2.8 Total size:12 mb Textures: Yes Materials: Yes Render…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "furniture",
+      "interior",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "props",
+      "accessories",
+      "archviz",
+      "lamp",
+      "wood"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/candelabra_lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/10/Candelabra_lamp_BB_068_Prev_05-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 26476
+  },
+  {
+    "id": "bb-pumpkin",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Decorative pumpkin",
+    "descEn": "Decorative pumpkin. Free model. High quality 3D-scanned decorative pumpkin. Dedicated 4k maps. Formats: OBJ | FBX | BLEND Total size:110 mb Textures: Yes Materials: Yes Renderer: Cycles Model available in: BB_064 1 file(…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Scan 3D",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "halloween",
+      "natural",
+      "nature",
+      "photogrammetry"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/pumpkin/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/03/BB_064_pumpkin_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 26286
+  },
+  {
+    "id": "bb-hazelnut",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Hazelnut",
+    "descEn": "Hazelnut. Free model. High quality 3D-scanned hazelnut. Dedicated 4k maps and optimised topology.   Formats: OBJ | FBX | BLEND Total size:110 mb Textures: Yes Materials: Yes Renderer: Cycles Model available in: BB_031_ha…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Food",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "natural",
+      "nature",
+      "nut"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/hazelnut/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/03/BB_63_hazelnut_05-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 26095
+  },
+  {
+    "id": "bb-outline-sofa-chaise-longue",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Outline Sofa Chaise Longue",
+    "descEn": "Outline Sofa Chaise Longue. Free model. Modern and elegant sofa for comfort places. Fabric finish with metal legs. All crafted with precision and taste. Original design created by Anderssen & Voll for Muuto. Part of a bi…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "couch",
+      "fabric",
+      "living room",
+      "metal",
+      "sofa"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/outline-sofa-chaise-longue/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/02/BB_041_preview-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 25905
+  },
+  {
+    "id": "bb-heng-balance-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Heng Balance lamp",
+    "descEn": "Heng Balance lamp. Free model. Heng is an extraordinary and unique modern desk lamp. The design by Zanwen Li won German Reddot award in 2016. Original here: https://www.kickstarter.com/projects/1458079400/heng-balance-la…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "bedroom",
+      "design",
+      "interior",
+      "lamp",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/heng-balance-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/02/BB_061_Heng_Balance_lamp_prev_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 25714
+  },
+  {
+    "id": "bb-stone-3",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Stone 04",
+    "descEn": "Stone. Free model. 3D-scaned natural stone. 4k dedicated maps. Formats: OBJ | FBX | BLEND Total size:110 mb Textures: Yes Materials: Yes Renderer: Cycles     Model available in: BB_059 1 file(s) 107.00 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "rocks",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "rocks",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "natural",
+      "nature"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "岩石",
+      "石頭",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/stone-3/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_59_Stone_prev01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 25524
+  },
+  {
+    "id": "bb-caf-cof-tables",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Caf & Cof tables",
+    "descEn": "Caf & Cof tables. Free models. Simple, wooden small coffee tables. Legs made of light natural ash wood. Top materials made of painted oak in two colours – black and white. This asset is perfect for Scandinavian interiors…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "kitchen",
+      "lamp",
+      "living room",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/caf_cof_tables/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_055_caf_cof_tables_prev_03-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 25333
+  },
+  {
+    "id": "bb-fuse-small-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Fuse Small lamp",
+    "descEn": "Fuse Small lamp. Free model. Simple, universal ceiling lamp for interiors. Small and elegant. Suspension kit included. Designed by Fuse Design Studio for ex-t. Original product here: http://notedesignstudio.se/fuse/ Form…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "design",
+      "interior",
+      "kitchen",
+      "lamp",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/fuse-small-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_08_fuse_mini_lamp-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 25143
+  },
+  {
+    "id": "bb-fuse-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Fuse Large lamp",
+    "descEn": "Fuse Large lamp. Free model. Simple, universal ceiling lamp for interiors. Small and elegant. Suspension kit included. Designed by Fuse Design Studio for ex-t. Original product here: http://notedesignstudio.se/fuse/   Fo…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "design",
+      "interior",
+      "kitchen",
+      "lamp",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/fuse-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_05_fuse_lamp-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24952
+  },
+  {
+    "id": "bb-spot-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Spot lamp",
+    "descEn": "Spot lamp. Free model. The simple, multi-purpose lamp. Can be used both in interior and exterior designs. Original product by Designboom available here: https://www.designboom.com/design/multi-purpose-led-spotlight/   Fo…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "bedroom",
+      "design",
+      "exterior",
+      "kitchen",
+      "lamp"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/spot-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_050_spot_lamp-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24762
+  },
+  {
+    "id": "bb-cylinder-lamps-set",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Cylinder lamps set",
+    "descEn": "Cylinder lamps set. Free models. The set contains 3 variations of cylinder lamp: tripod floor lamp, tripod desk/bedroom lamp and ceiling lamp. Wooden legs in two standing lamps. Wires or suspension kit included.   Format…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "design",
+      "kitchen",
+      "lamp",
+      "living room",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/cylinder-lamps-set/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_049_Cylinder_lamps-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24571
+  },
+  {
+    "id": "bb-big-dome-light",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Big Dome Light",
+    "descEn": "Big Dome Light. Free model. Ceiling lamp perfect for bigger interiors. Modern and simple. Comes with suspension kit. Original design by MUD Australia. Description of the original here: https://uk.mudaustralia.com/product…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "design",
+      "interior",
+      "kitchen",
+      "lamp",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/big-dome-light/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_048_Big-Dome-Light_01-1-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24381
+  },
+  {
+    "id": "bb-lof-chair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Lof Chair",
+    "descEn": "Lof Chair. Free model. A-LOF-4238 Chair comes with upholstered backrest and seat with or without upholstery in natural oak. Universal and timeless design of Lof will work for any interior. Designed by Tomek Rygalik for P…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "fabric",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/lof-chair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_046_Lof_Chair_02-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24190
+  },
+  {
+    "id": "bb-softbox-armchair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Softbox Armchair",
+    "descEn": "Softbox armchair. Free model. Softbox armchair designed by Paul Brooks for Profim. Great for larger spaces and smaller meeting zones. Part of a bigger Softbox collection which also includes sofas, tables, poufs and corne…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "colourful",
+      "design",
+      "living room",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/softbox-armchair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_045_Softbox_Armchair_preview_02-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 24000
+  },
+  {
+    "id": "bb-christmas-decoration-set",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Christmas Decoration Set",
+    "descEn": "Christmas decoration set. Free models. The set contains several types of Christmas decorations: modern elements in glass tubes, ceramic reindeer figure, 3D-scanned apple, walnuts in a jar, gingerbread cookie, lollipops a…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "scan 3d",
+      "christmas",
+      "cookies",
+      "decoration"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/christmas-decoration-set/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/12/BB-044_christmas-decoration_set-prev-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 23810
+  },
+  {
+    "id": "bb-gueridon-table",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Guéridon Table",
+    "descEn": "Guéridon table. Free model. French designer and engineer Jean Prouvé created the round, wooden Guéridon table for the University of Paris in 1949. Table top and legs comes with solid wood and oiled finish in natural oak.…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "gueridon",
+      "kitchen",
+      "living room",
+      "natural"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/gueridon-table/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/12/BB_042_gueridon-table-preview_1-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 23619
+  },
+  {
+    "id": "bb-tulli-armchair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Tulli Armchair",
+    "descEn": "Tulli armchair. Free model. Tulli is a modern armchair from Noti furniture company. It is perfect both for outdoor and indoor use. A distinctive element of Tulli armchairs are subtly outward curved armrests. Tulli armcha…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "fabric",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/tulli-armchair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2019/01/BB_056_tulli_armchair_preview_02-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 23429
+  },
+  {
+    "id": "bb-stone-03",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Stone 03",
+    "descEn": "Stone. Free model. 3D-scaned natural stone. 4k dedicated maps. Formats: OBJ | FBX | BLEND Total size:200 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_034 1 file(s) 119.96 MB Download BB_034_4kmaps 1 file(s) 112.…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Scan 3D",
+    "categories": [
+      "rocks",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "rocks",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "natural",
+      "nature",
+      "rock"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "岩石",
+      "石頭",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/stone-03/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_035-stone-aprev-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 23238
+  },
+  {
+    "id": "bb-stone",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Stone 01",
+    "descEn": "Stone. Free model. 3D-scaned natural stone. Formats: OBJ | FBX | BLEND Total size: 12 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_035 1 file(s) 114.48 MB Download BB_035_4k_maps 1 file(s) 99.22 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Scan 3D",
+    "categories": [
+      "rocks",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "rocks",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "natural",
+      "nature",
+      "rock"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "岩石",
+      "石頭",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/stone/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_035-3-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 23048
+  },
+  {
+    "id": "bb-candles",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Candles",
+    "descEn": "Candles. Free models. Set of different types of candles. From simple shapes to 3d-scanned high-details model. Formats: OBJ | FBX | BLEND Total size: 25 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_031_candles 1 …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "3d-scan",
+      "decoration",
+      "interior"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/candles/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_37_candles-08c-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 22857
+  },
+  {
+    "id": "bb-framed-pictures",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Framed pictures",
+    "descEn": "Framed pictures. Free model. Set of three beautiful closeup photos of nature. Framed in pine wood. Universal element to put on every interior wall. Pictures themselves are also CC0 – no worries.   Formats: OBJ | FBX | BL…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "decoration",
+      "interior",
+      "kitchen",
+      "living room",
+      "natural"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/framed-pictures/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_032-framed_pictures-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 22667
+  },
+  {
+    "id": "bb-birdy-pottery",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Birdy pottery",
+    "descEn": "Birdy pottery. Free models. Set of beautiful ceramic bowls with bamboo wood elements. White or concrete-like look. Simple but effective when put on table/shelf in kitchen or living room.   Formats: OBJ | FBX | BLEND Tota…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "concrete",
+      "design",
+      "interior",
+      "kitchen",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/birdy_pottery/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/BB_029_birdy_pottery_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 22476
+  },
+  {
+    "id": "bb-halloween-pumpkins-set",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Halloween pumpkins set",
+    "descEn": "Halloween pumpkins set. Free models. Yes, Halloween is coming. So we played for a while with decorative pumpkins. If you’re also in the mood, take them and have fun. We’re sharing them for free. The set contains: high qu…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "scan 3d"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/halloween_pumpkins_set/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/10/halloween_pumpkins_001-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 22286
+  },
+  {
+    "id": "bb-bender-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Bender lamp",
+    "descEn": "Bender lamp. Free model. Floor lamp designed by Morten Kildahl for Northern Lighting. Oversized proportions of the lamp gives it original look. Great for modern living room as a spot floor light, also good for reading pl…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "design",
+      "interior",
+      "lamp",
+      "living room",
+      "metal"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/bender-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/BB_028_bender_lamp_1p-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 22095
+  },
+  {
+    "id": "bb-tamazo-table",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Tamazo table",
+    "descEn": "Tamazo table. Free model. Wooden table inspired by original Tamazo design. Oiled oak finish. Inpiration to Tamazo table was the traditional art of boat building. Fits every modern interior as fresh and original element. …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "kitchen",
+      "living room",
+      "modern",
+      "table"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/tamazo_table/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/tamazo-table-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 21905
+  },
+  {
+    "id": "bb-beluga-floor-lamp",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Beluga Floor Lamp",
+    "descEn": "Beluga floor lamp. Free model. White floor lamp inspired by Marc Sadler design. One of many famous Beluga lamps. Complete element with wire and plug, ready to put in modern interior. Product information: https://www.arch…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "chrome",
+      "design",
+      "glass",
+      "interior",
+      "lamp"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/beluga-floor-lamp/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/beluga-floor-lamp-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 21714
+  },
+  {
+    "id": "bb-egg-chair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Egg chair",
+    "descEn": "Egg chair. Free model. Modern egg-shaped chair inspired by original Arne Jacobsen 1958 design. First made for Royal SAS Hotel. Cosy and comfortable. Available on market in many versions of fabrics and bases. Here finishe…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "fabric",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/egg_chair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/BB_025_egg_chair_04-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 21524
+  },
+  {
+    "id": "bb-stone-2",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Stone 02",
+    "descEn": "Stone. Free model. 3D-scaned natural stone. 4k dedicated maps. Formats: OBJ | FBX | BLEND Total size:200 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_033 1 file(s) 94.45 MB Download BB_033_4kmaps 1 file(s) 82.44…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Scan 3D",
+    "categories": [
+      "rocks",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "rocks",
+      "props",
+      "scan 3d",
+      "3d-scan",
+      "natural",
+      "nature",
+      "rock"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "岩石",
+      "石頭",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/stone-2/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_033-stone02a-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 21333
+  },
+  {
+    "id": "bb-softshell-chair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Softshell Chair",
+    "descEn": "Softshell chair. Free model. Designed by Ronan and Erwan Bouroullec, the elegant, understated chair with a four-star base. You can find the original here: https://www.vitra.com/en-br/living/product/details/softshell-chai…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "fabric",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/softshell-chair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/BB_043_softshell_chair_preview_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 21143
+  },
+  {
+    "id": "bb-avocado-fruit",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Avocado fruit",
+    "descEn": "Avocado fruit. Free model. High quality 3D scan of avocado fruit. Dedicated 4k maps.   Formats: OBJ | FBX | BLEND Total size: 50 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_024_1k_textures 1 file(s) 23.34 MB Do…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "decoration",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/avocado_fruit/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/avocado-fruit-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20952
+  },
+  {
+    "id": "bb-apple-fruit",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Apple fruit",
+    "descEn": "Apple fruit. Free model. 3D-scanned model of red apple. Perfect for kitchen visualisation as additional asset. 4k dedicated varied texture makes it great for multiplication. Formats: OBJ | FBX | BLEND Total size:11.4 mb …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "apple",
+      "fruit"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/apple-fruit/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/BB_054_apple-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20762
+  },
+  {
+    "id": "bb-drawer-cabinet",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Drawer cabinet 03",
+    "descEn": "Drawer cabinet. Free model. White cabinet with two dark drawers and wooden legs and pictures on top. Minimalistic design. Ready to put in modern interior. Formats: OBJ | FBX | BLEND Total size: 50 mb Textures: Yes Materi…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "decoration",
+      "living room",
+      "metal",
+      "modern",
+      "natural"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/drawer_cabinet/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/drawer-cabinet-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20571
+  },
+  {
+    "id": "bb-bison-bonasus-figure",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Bison bonasus figure",
+    "descEn": "Bison bonasus figure. Free model. Metal cast sculpture on wood block. Original decoration to put on shelf or desk. Formats: OBJ | FBX | BLEND Total size: 50 mb Textures: Yes Materials: Yes Renderer: Cycles     BB_021 1 f…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "decoration",
+      "living room",
+      "metal",
+      "natural",
+      "nature"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/bison-bonasus-figure/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/09/Bison-bonasus-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20381
+  },
+  {
+    "id": "bb-philips-hifi-system",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Philips HIFI System",
+    "descEn": "Philips HIFI System. Free model. HIFI audio system inspired by original Philips MC165-175 series. Micro tower with speakers. Dark wood and aluminium finish. Original product information: https://www.download.p4c.philips.…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "aluminium",
+      "audio",
+      "design",
+      "interior",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/philips-hifi-system/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/philips-hifi-system-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20190
+  },
+  {
+    "id": "bb-husk-armchair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Husk armchair",
+    "descEn": "Husk armchair. Free model. Modern armchair inspired by original B&B Italia design. Die cast white support frame. Soft, fabric seat. Original product here: https://www.bebitalia.com/en/chair-husk Formats: OBJ | FBX | BLEN…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "living room",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/husk_armchair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/BB_019c-1-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 20000
+  },
+  {
+    "id": "bb-av-cabinet",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "AV cabinet 01",
+    "descEn": "AV cabinet. Free model. Cabinet for audio and video equipment with drawers. Inspired by original Kare Design. Dark wood with black metal elements. Formats: OBJ | FBX | BLEND Total size: 9 mb Textures: Yes Materials: Yes …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "living room",
+      "metal",
+      "wood"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/av_cabinet/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/BB_017a-1-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 19810
+  },
+  {
+    "id": "bb-cabinet",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Cabinet 02",
+    "descEn": "Cabinet. Free model. Set of two elegant cabinets with dark wood, black and metal elements. Formats: OBJ | FBX | BLEND Total size: 20 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_016 1 file(s) 12.31 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "living room",
+      "metal",
+      "wood"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/cabinet/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/cabinet-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 19619
+  },
+  {
+    "id": "bb-desk-scene",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Desk Scene",
+    "descEn": "Desk scene. Free models. Place of work at home. Full scene including desk, chair and all kinds od different accesories. Notebooks, mugs, writing accesories, pictures put on desk. Chairs, rubbish bin, table with a plant, …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Interior",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "canvas",
+      "chair",
+      "design",
+      "desk",
+      "fashion"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/desk_scene/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/BB-023-desk-scene-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 19429
+  },
+  {
+    "id": "bb-tub-table",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Tub Table",
+    "descEn": "Tub Table. Free model. A small coffee table made in old natural ash wood with glass top.   Formats: OBJ | FBX | BLEND Total size: 50 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_015 1 file(s) 100.52 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "glass",
+      "kitchen",
+      "living room",
+      "table"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/tub-table/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/tub_table_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 19238
+  },
+  {
+    "id": "bb-dur-table",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Dur Table",
+    "descEn": "Dur table. Free model. Natural oiled oak table with black painted metal frame. Minimalistic, industrial design. 2x1x0,75 m. Formats: OBJ | FBX | BLEND Total size: 60 mb Textures: Yes (4k dedicated to this model) Material…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "design",
+      "kitchen",
+      "living room",
+      "metal",
+      "table"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/dur-table/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/dur-table-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 19048
+  },
+  {
+    "id": "bb-hoker",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Hoker 01",
+    "descEn": "Hoker. Free model. Elegant long stool with dark fabric seat and black legs. Formats: OBJ | FBX | BLEND Total size: 30 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_011 1 file(s) 27.35 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "chair",
+      "design",
+      "kitchen",
+      "living room",
+      "stool"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/hoker/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/hoker-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 18857
+  },
+  {
+    "id": "bb-shelf-with-accessories",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Shelf with accessories",
+    "descEn": "Shelf with accessories. Free model. Complete shelf with accessories ready to put on wall. Minimalistic metal lamp, carton box, several types of vases and plants all placed on simple modern wooden shelf. Formats: OBJ | FB…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "furniture",
+      "interior",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "props",
+      "accessories",
+      "book",
+      "box",
+      "ceramics"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/shelf-with-accessories/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/shelf-with-accessories-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 18667
+  },
+  {
+    "id": "bb-sea-shell",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Sea shell 01",
+    "descEn": "Sea shell. Free model. Beautiful sea shell. High quality 3D scan. Can be used as a natural decoration element. Formats: OBJ | FBX | BLEND Total size: 350 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_013_mash_1k_…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "decoration",
+      "interior",
+      "natural"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/sea_shell/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/sea-shell-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 18476
+  },
+  {
+    "id": "bb-brigitta-chair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Brigitta chair",
+    "descEn": "Brigitta chair. Free model. Perfectly designed chair. Original work by Cattelan Italia. Wood and natural leather finish. Modern and simple. You can find the original here: More about the chair here: https://www.frnshx.co…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "chair",
+      "design",
+      "kitchen",
+      "leather",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/brigitta-chair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/11/BB_040_01_brigitta-chair-bpreview-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 18286
+  },
+  {
+    "id": "bb-walnuts",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Walnuts",
+    "descEn": "Walnuts. Free model. Walnuts in a wooden woven salad bowl. All elements of this set are high-quality 3D-scans with dedicated 4k maps. Formats: OBJ | FBX | BLEND Total size:350 mb Textures: Yes Materials: Yes Renderer: Cy…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "high",
+    "polycount": null,
+    "maxRes": "4K",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "scan 3d",
+      "3d-scan",
+      "bowl",
+      "decoration"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質 3D 掃描寫實模型（4K，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/walnuts/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/07/walnuts-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 18095
+  },
+  {
+    "id": "bb-flowers",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Flowers 01",
+    "descEn": "Flowers. Free model. White flowers in glass. Formats: OBJ | FBX | BLEND Total size: 20 mb Textures: Yes Materials: Yes Renderer: Cycles   BB_009 1 file(s) 10.17 MB Download",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Plants",
+    "categories": [
+      "nature",
+      "plants"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "nature",
+      "plants",
+      "decoration",
+      "interior",
+      "natural",
+      "plant"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "自然",
+      "植物"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/flowers/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/02/flowers_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 17905
+  },
+  {
+    "id": "bb-sebra-bed",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Sebra bed",
+    "descEn": "Sebra bed. Free model. Complete bed with accesories ready to put in children’s room. Inspired by original Sebra design. Includes colourful blanket, pillow nad hanging decoration for babies. Original product here: https:/…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "box",
+      "children",
+      "colourful",
+      "design",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/sebra_bed/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/02/sebra-bed-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 17714
+  },
+  {
+    "id": "bb-table-with-stools",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Table with stools",
+    "descEn": "Table with stools. Free model. Simple square table with stools. Minimalistic modern design. Can be used in living room, kitchen, bar, open space. Formats: OBJ | FBX | BLEND Total size: 13 mb Textures: Yes Materials: Yes …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "hoker",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/table_with_stools/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/02/table-with-stools-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 17524
+  },
+  {
+    "id": "bb-bar-stool",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Bar stool",
+    "descEn": "Bar stool. Free model. Wooden round stool with metal legs. Minimalist modern design. Can be used in living room, kitchen, bar, open space. Formats: OBJ | FBX | BLEND Total size: 8,5 mb Textures: Yes Materials: Yes Render…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "hoker",
+      "kitchen"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/bar-stool/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/02/bar-stool-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 17333
+  },
+  {
+    "id": "bb-kitchen-accessories-2",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Kitchen accessories set 02",
+    "descEn": "Kitchen accessories set. Free model. Pea soup in a metal pot. Knife, wooden spoon and fresh peas. All put on white, elegant board. Modern element to use in kitchen interior design. Formats: OBJ | FBX | BLEND Total size: …",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "food",
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "food",
+      "props",
+      "accessories",
+      "decoration",
+      "design",
+      "glass",
+      "green"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "食物",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/kitchen-accessories-2/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/01/kitchen-accessories-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 17143
+  },
+  {
+    "id": "bb-daw-armchair",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "DAW Armchair",
+    "descEn": "DAW Armchair. Free model. Dining Height Armchair (DAW). Modern armchair inspired by famous design of Ray and Charles Eames. Plastic on wooden legs with metal construction elements. Set of two chairs: black and white. Rea…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "armchair",
+      "chair",
+      "design",
+      "kitchen",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/daw-armchair/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/01/daw_armchair-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 16952
+  },
+  {
+    "id": "bb-kitchen-accessories",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Kitchen accessories set 01",
+    "descEn": "Kitchen accessories set. Free model. Set of modern and elegant accessories to use in kitchen interior design. Monochromatic mugs, bottles, white marble bowl with spoons, cutting board and paper bags for tea or herbs. All…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "bottle",
+      "bowl",
+      "ceramics",
+      "decoration",
+      "design"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/kitchen-accessories/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/01/kitchen_accessories_set-02-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 16762
+  },
+  {
+    "id": "bb-milking-stool",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Milking Stool",
+    "descEn": "Milking Stool. Free model. Round stool inspired by original UM Project design. Set of colorful, simple and beautiful stools for interiors. UM Project link: http://www.umproject.com/milking-stool/     Formats: OBJ | FBX |…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "chair",
+      "colourful",
+      "design",
+      "kitchen",
+      "living room"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/milking-stool/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/01/milking_stool_01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 16571
+  },
+  {
+    "id": "bb-modern-christmas-decorations",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Modern Christmas Decorations",
+    "descEn": "Modern Christmas Decorations. Free model. Simple, modern decorations in glass tubes. Ready to use in Christmas interior design.   Formats: OBJ | FBX | BLEND Total size: 15 mb Textures: Yes Materials: Yes Renderer: Cycles…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Accessories",
+    "categories": [
+      "props"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "props",
+      "accessories",
+      "christmas",
+      "decoration",
+      "glass",
+      "interior",
+      "modern"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "道具",
+      "裝飾"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/modern-christmas-decorations/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/01/modern-christmas-decorations-01-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 16381
+  },
+  {
+    "id": "bb-flora-sofa-bed",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameEn": "Flora sofa bed",
+    "descEn": "Flora sofa bed. Free model. Gray woven fabric finish with metal chrome legs. Simple and universal couch inspired by LaForma Design. Original product available here:\\ https://9design.pl/product-eng-13952-Sofa-Flora-grey.h…",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0（免登入直載）：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0 (Zero Login): Free commercial use & modification without attribution; re-uploading or reselling raw files on other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "polycount": null,
+    "maxRes": "4K / PBR",
+    "categoryEn": "Blender / Furniture",
+    "categories": [
+      "furniture",
+      "interior"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "photoreal",
+      "custom-cc0",
+      "commercial-ok",
+      "furniture",
+      "interior",
+      "couch",
+      "design",
+      "fabric",
+      "living room",
+      "sofa"
+    ],
+    "extraTagsZh": [
+      "Blender",
+      "四邊面",
+      "寫實",
+      "商用OK",
+      "Custom CC0",
+      "家具",
+      "室內"
+    ],
+    "customDescZh": "BlenderBoom 免費高畫質四邊面寫實模型（4K / PBR，BLEND / FBX / OBJ），免登入直達原站下載；依 Custom CC0 條款可免署名商用，但不得轉傳原始檔至其他素材站。",
+    "url": "https://www.blenderboom.com/product/flora_sofa_bed/",
+    "thumbnailUrl": "https://www.blenderboom.com/wp-content/uploads/2018/08/BB_018-350x435.jpg",
+    "fallbackImage": "col_blender.jpg",
+    "publishedAt": "2020-05-01",
+    "popularity": 16190
+  }
+]

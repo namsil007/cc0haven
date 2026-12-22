@@ -13,6 +13,10 @@
     "threedscans": {
       "enabled": true,
       "maxItems": 200
+    },
+    "blenderboom": {
+      "enabled": true,
+      "maxItems": 200
     }
   },
   "newsletter": {
