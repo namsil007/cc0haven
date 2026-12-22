@@ -26,7 +26,10 @@ const ICONS = {
 
 function sidebarHtml(basePrefix, site, lang, isCatalog) {
   const isEn = lang === 'en';
-  const homeHref = `${basePrefix}${isEn ? 'en/' : ''}index.html`;
+  const defaultLang = site?.defaultLang === 'en' ? 'en' : 'zh';
+  const homeHref = lang === defaultLang
+    ? `${basePrefix}index.html`
+    : `${basePrefix}${isEn ? 'en/' : 'zh/'}index.html`;
   return `
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-brand-row">
@@ -250,8 +253,8 @@ function aiToolsMainHtml(affiliates, lang) {
 
   <main class="page-wrap">
     <div class="dark-panel">
-      <h1 style="margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.01em">2026 AI 3D 模型生成工具比較表 · AI 3D Generator Matrix</h1>
-      <p style="margin:0 0 14px;color:#9e9e9e">在免費 CC0 資產庫找不到剛好符合的物件時，依用途一鍵篩選出拓撲、綁骨與費用最划算的 AI 3D 工具。</p>
+      <h1 style="margin:0 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.01em">${isEn ? '2026 AI 3D Generator Matrix' : '2026 AI 3D 模型生成工具比較表 · AI 3D Generator Matrix'}</h1>
+      <p style="margin:0 0 14px;color:#9e9e9e">${isEn ? 'When a specific mesh isn’t in the free CC0 library, filter top AI 3D generators by topology, auto-rigging, free credits, and pricing.' : '在免費 CC0 資產庫找不到剛好符合的物件時，依用途一鍵篩選出拓撲、綁骨與費用最划算的 AI 3D 工具。'}</p>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #2a2a2a">
         <div id="aiUseCaseChips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
         <span class="mono" style="font-size:11px;color:#727272">Reviewed: ${esc(affiliates.lastReviewed)}</span>
@@ -275,13 +278,14 @@ function aiToolsMainHtml(affiliates, lang) {
     </div>
 
     <p style="margin-top:14px;font-size:12px;color:#7a7a7a">
-      ${esc(affiliates.disclosureZh)}<br/>
-      ${esc(affiliates.disclosureEn)}
+      ${esc(isEn ? affiliates.disclosureEn : affiliates.disclosureZh)}<br/>
+      ${esc(isEn ? affiliates.disclosureZh : affiliates.disclosureEn)}
     </p>
   </main>`;
 }
 
-function assetDetailMainHtml(item, affiliates, basePrefix) {
+function assetDetailMainHtml(item, affiliates, basePrefix, lang = 'zh') {
+  const isEn = lang === 'en';
   const featured = (affiliates.tools || []).filter((t) => t.featured).slice(0, 3);
   const safe = Boolean(item.strictCC0);
   const isCustom = !safe && item.licenseTier === 'custom-cc0';
@@ -289,21 +293,27 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
     ? `${basePrefix}images/${item.fallbackImage}`
     : (item.type === 'kit' ? `${basePrefix}images/col_gamekits.jpg` : item.type === 'character' ? `${basePrefix}images/col_blender.jpg` : `${basePrefix}images/col_nature.jpg`);
   const thumbSrc = item.thumbnailUrl || fallbackSrc;
-  const licTitle = safe
-    ? '100% CC0 · 免登入可商用'
-    : isCustom
-      ? 'Custom CC0 · 免署名可商用（禁再散布原始檔）'
-      : '混合授權 · 請於原站篩選 CC0';
+  const licTitle = isEn
+    ? (safe
+      ? '100% CC0 · Zero Login · Commercial Safe'
+      : isCustom
+        ? 'Custom CC0 · Commercial OK (No Raw Redistribution)'
+        : 'Mixed License · Filter CC0 at Source')
+    : (safe
+      ? '100% CC0 · 免登入可商用'
+      : isCustom
+        ? 'Custom CC0 · 免署名可商用（禁再散布原始檔）'
+        : '混合授權 · 請於原站篩選 CC0');
   const promptText = `Game-ready 3D model inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
   return `
   <header class="search-header">
     <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
     <div style="flex:1;font-size:13px;color:#9a9a9a">
-      <a href="../../index.html">← 返回 CC0Haven 資產庫 / Back to Library</a>
+      <a href="../../index.html">${isEn ? '← Back to CC0Haven Library' : '← 返回 CC0Haven 資產庫 / Back to Library'}</a>
     </div>
     <div class="header-util-btns">
-      <button id="btnLang" type="button" class="util-btn">EN</button>
+      <button id="btnLang" type="button" class="util-btn">${isEn ? '繁中' : 'EN'}</button>
     </div>
   </header>
 
@@ -318,10 +328,10 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
       <div class="dark-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
         <div>
           <div class="mono" style="font-size:11px;color:#8a8a8a;margin-bottom:4px">${esc(item.source)} · ${esc(item.publishedAt || '')}</div>
-          <h1 style="margin:0 0 4px;font-size:22px;font-weight:800;line-height:1.25">${esc(item.nameZh)}</h1>
-          <div class="mono" style="font-size:12px;color:#7a7a7a;margin-bottom:10px">${esc(item.nameEn)}</div>
-          <p style="margin:0 0 6px;font-size:13px;color:#d6d6d6">${esc(item.descZh)}</p>
-          <p style="margin:0;font-size:12px;color:#8a8a8a">${esc(item.descEn)}</p>
+          <h1 style="margin:0 0 4px;font-size:22px;font-weight:800;line-height:1.25">${esc(isEn ? item.nameEn : item.nameZh)}</h1>
+          <div class="mono" style="font-size:12px;color:#7a7a7a;margin-bottom:10px">${esc(isEn ? item.nameZh : item.nameEn)}</div>
+          <p style="margin:0 0 6px;font-size:13px;color:#d6d6d6">${esc(isEn ? item.descEn : item.descZh)}</p>
+          <p style="margin:0;font-size:12px;color:#8a8a8a">${esc(isEn ? item.descZh : item.descEn)}</p>
         </div>
 
         <div class="meta-table">
@@ -335,19 +345,19 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
           <div style="font-size:12px;font-weight:700;color:${safe ? 'var(--safe)' : 'var(--warn)'}">
             ${esc(licTitle)}
           </div>
-          <div style="font-size:12px;color:#9e9e9e;margin-top:3px">${esc(item.licenseNoteZh)}</div>
+          <div style="font-size:12px;color:#9e9e9e;margin-top:3px">${esc(isEn ? item.licenseNoteEn : item.licenseNoteZh)}</div>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="pill-cta" style="flex:1" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">前往 ${esc(item.source)} 免費下載 ↗</a>
-          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="../../ai-tools/index.html">用 AI 生成變體 →</a>
+          <a class="pill-cta" style="flex:1" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${isEn ? `Download Free at ${esc(item.source)} ↗` : `前往 ${esc(item.source)} 免費下載 ↗`}</a>
+          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="../../ai-tools/index.html">${isEn ? 'Generate Variant with AI →' : '用 AI 生成變體 →'}</a>
         </div>
       </div>
     </div>
 
     <section class="dark-panel" style="margin-top:20px">
-      <h2 style="margin:0 0 6px;font-size:16px">需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成</h2>
-      <p style="margin:0 0 10px;font-size:13px;color:#9a9a9a">複製以下英文 3D Prompt 到任一 AI 3D 工具即可產出風格一致的客製變體：</p>
+      <h2 style="margin:0 0 6px;font-size:16px">${isEn ? `Need a custom variant of "${esc(item.nameEn)}"? Generate in 30s with AI` : `需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成`}</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#9a9a9a">${isEn ? 'Copy this 3D prompt into any AI 3D generator to create a matching custom variation:' : '複製以下英文 3D Prompt 到任一 AI 3D 工具即可產出風格一致的客製變體：'}</p>
       <code class="prompt-code mono">${esc(promptText)}</code>
       <div class="tool-grid">
         ${featured.map((tool) => `
@@ -357,9 +367,9 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
                 <strong>${esc(tool.name)}</strong>
                 <span class="mono" style="font-size:11px;color:#888">${esc(tool.price)}</span>
               </div>
-              <div style="font-size:12px;color:#9a9a9a">${esc(tool.badgeZh)}</div>
+              <div style="font-size:12px;color:#9a9a9a">${esc(isEn ? tool.badgeEn : tool.badgeZh)}</div>
             </div>
-            <div style="font-size:12px;font-weight:700;color:var(--cyan)">免費額度試用 →</div>
+            <div style="font-size:12px;font-weight:700;color:var(--cyan)">${isEn ? 'Try Free Credits →' : '免費額度試用 →'}</div>
           </a>
         `).join('')}
       </div>
@@ -401,15 +411,19 @@ async function main() {
   await writeFileEnsured(path.join(DIST, '.nojekyll'), '');
   await copyDir(path.join(ROOT, 'src/images'), path.join(DIST, 'images'));
 
+  const defaultLang = site.defaultLang === 'en' ? 'en' : 'zh';
+  const isDefaultEn = defaultLang === 'en';
+  const defaultTagline = isDefaultEn ? site.taglineEn : site.taglineZh;
+
   await writeFileEnsured(path.join(DIST, 'index.html'), layoutHtml({
-    title: `${site.siteName} — ${site.taglineZh}`,
-    description: site.taglineZh,
-    lang: 'zh',
+    title: `${site.siteName} — ${defaultTagline}`,
+    description: defaultTagline,
+    lang: defaultLang,
     basePrefix: './',
     canonicalPath: '/',
     site,
     isCatalog: true,
-    mainContent: catalogMainHtml('./', 'zh', catalog)
+    mainContent: catalogMainHtml('./', defaultLang, catalog)
   }));
 
   await writeFileEnsured(path.join(DIST, 'zh/index.html'), layoutHtml({
@@ -435,14 +449,16 @@ async function main() {
   }));
 
   await writeFileEnsured(path.join(DIST, 'ai-tools/index.html'), layoutHtml({
-    title: `2026 AI 3D 模型生成工具比較表 | ${site.siteName}`,
-    description: '實測比較 Tripo 3D、Meshy AI、3D AI Studio、Ludo.ai、Rodin、Sloyd 的免費額度、四邊面拓撲與遊戲／Blender 匯出支援。',
-    lang: 'zh',
+    title: isDefaultEn ? `2026 AI 3D Generator Matrix | ${site.siteName}` : `2026 AI 3D 模型生成工具比較表 | ${site.siteName}`,
+    description: isDefaultEn
+      ? 'Compare Tripo 3D, Meshy AI, 3D AI Studio, Ludo.ai, Rodin, and Sloyd by free credits, quad topology, and Blender/game exports.'
+      : '實測比較 Tripo 3D、Meshy AI、3D AI Studio、Ludo.ai、Rodin、Sloyd 的免費額度、四邊面拓撲與遊戲／Blender 匯出支援。',
+    lang: defaultLang,
     basePrefix: '../',
     canonicalPath: '/ai-tools/',
     site,
     isCatalog: false,
-    mainContent: aiToolsMainHtml(affiliates, 'zh')
+    mainContent: aiToolsMainHtml(affiliates, defaultLang)
   }));
 
   const maxDetail = site?.seo?.maxDetailPages || 600;
@@ -455,21 +471,21 @@ async function main() {
     const jsonLd = {
       '@context': 'https://schema.org',
       '@type': '3DModel',
-      name: `${item.nameZh} | ${item.nameEn}`,
+      name: `${item.nameEn} | ${item.nameZh}`,
       description: item.descEn,
       license: item.strictCC0 ? 'https://creativecommons.org/publicdomain/zero/1.0/' : item.url,
       encodingFormat: (item.formats || []).join(', '),
       url: item.url
     };
     await writeFileEnsured(path.join(DIST, `asset/${item.id}/index.html`), layoutHtml({
-      title: `${item.nameZh} — 免費 CC0 3D 資產 | ${site.siteName}`,
-      description: `${item.descZh} ${item.descEn}`,
-      lang: 'zh',
+      title: isDefaultEn ? `${item.nameEn} — Free CC0 3D Asset | ${site.siteName}` : `${item.nameZh} — 免費 CC0 3D 資產 | ${site.siteName}`,
+      description: isDefaultEn ? `${item.descEn} ${item.descZh}` : `${item.descZh} ${item.descEn}`,
+      lang: defaultLang,
       basePrefix: '../../',
       canonicalPath: relPath,
       site,
       isCatalog: false,
-      mainContent: assetDetailMainHtml(item, affiliates, '../../'),
+      mainContent: assetDetailMainHtml(item, affiliates, '../../', defaultLang),
       jsonLd
     }));
   }
