@@ -146,8 +146,9 @@ function catalogMainHtml(basePrefix, lang, catalog) {
     </div>
     <div class="filter-select-wrap">
       <select id="selLicense" class="flat-select" aria-label="License">
-        <option value="all">All Licenses</option>
-        <option value="cc0">100% CC0 Only</option>
+        <option value="all">All Licenses (No Login)</option>
+        <option value="cc0">Pure CC0 Only</option>
+        <option value="commercial">Commercial No-Credit</option>
       </select>
       ${ICONS.caret}
     </div>
@@ -283,7 +284,16 @@ function aiToolsMainHtml(affiliates, lang) {
 function assetDetailMainHtml(item, affiliates, basePrefix) {
   const featured = (affiliates.tools || []).filter((t) => t.featured).slice(0, 3);
   const safe = Boolean(item.strictCC0);
-  const thumbSrc = item.thumbnailUrl || (item.type === 'kit' ? `${basePrefix}images/col_gamekits.jpg` : item.type === 'character' ? `${basePrefix}images/col_blender.jpg` : `${basePrefix}images/col_nature.jpg`);
+  const isCustom = !safe && item.licenseTier === 'custom-cc0';
+  const fallbackSrc = item.fallbackImage
+    ? `${basePrefix}images/${item.fallbackImage}`
+    : (item.type === 'kit' ? `${basePrefix}images/col_gamekits.jpg` : item.type === 'character' ? `${basePrefix}images/col_blender.jpg` : `${basePrefix}images/col_nature.jpg`);
+  const thumbSrc = item.thumbnailUrl || fallbackSrc;
+  const licTitle = safe
+    ? '100% CC0 · 免登入可商用'
+    : isCustom
+      ? 'Custom CC0 · 免署名可商用（禁再散布原始檔）'
+      : '混合授權 · 請於原站篩選 CC0';
   const promptText = `Game-ready 3D model inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
   return `
@@ -301,7 +311,7 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
     <div class="detail-grid">
       <div class="dark-panel" style="padding:0;overflow:hidden">
         <div class="inspector-preview" style="aspect-ratio:4/3;border-bottom:none">
-          <img src="${esc(thumbSrc)}" alt="${esc(item.nameEn)}" />
+          <img src="${esc(thumbSrc)}" alt="${esc(item.nameEn)}" onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'" />
         </div>
       </div>
 
@@ -323,7 +333,7 @@ function assetDetailMainHtml(item, affiliates, basePrefix) {
 
         <div class="license-strip ${safe ? '' : 'warn'}">
           <div style="font-size:12px;font-weight:700;color:${safe ? 'var(--safe)' : 'var(--warn)'}">
-            ${safe ? '100% CC0 · 免署名可商用' : `授權提醒：${esc(item.license)}`}
+            ${esc(licTitle)}
           </div>
           <div style="font-size:12px;color:#9e9e9e;margin-top:3px">${esc(item.licenseNoteZh)}</div>
         </div>

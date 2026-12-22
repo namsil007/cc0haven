@@ -12,7 +12,7 @@ const CACHE_PATH = path.join(ROOT, 'data/zh_translations_cache.json');
 const CATALOG_PATH = path.join(ROOT, 'data/catalog.json');
 
 const POLYHAVEN_HEADERS = {
-  'User-Agent': 'MeshZero-CC0-Catalog/1.0 (https://github.com)'
+  'User-Agent': 'CC0Haven-Catalog/1.0 (https://github.com/namsil007/cc0haven)'
 };
 
 function slugify(id) {
@@ -237,6 +237,8 @@ async function main() {
       descEn: item.descEn,
       license: item.license,
       strictCC0: item.strictCC0,
+      licenseTier: 'cc0',
+      noLogin: true,
       licenseNoteZh: item.licenseNoteZh,
       licenseNoteEn: item.licenseNoteEn,
       formats: item.formats,
@@ -255,14 +257,29 @@ async function main() {
     };
   });
 
+  const normalizedCurated = curated.map((item) => ({
+    ...item,
+    noLogin: item.noLogin !== false,
+    licenseTier: item.licenseTier || (item.strictCC0 ? 'cc0' : 'mixed'),
+    fallbackImage: item.fallbackImage || ''
+  }));
+
   // Merge curated packs (prioritized at top by popularity) + fetched items
-  const merged = [...curated, ...enrichedFetched].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+  const merged = [...normalizedCurated, ...enrichedFetched].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+
+  const sourceCounts = new Map();
+  for (const item of merged) {
+    sourceCounts.set(item.source, (sourceCounts.get(item.source) || 0) + 1);
+  }
+  const sortedSources = [...sourceCounts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([src]) => src);
 
   const payload = {
     generatedAt: new Date().toISOString(),
     totalCount: merged.length,
     strictCC0Count: merged.filter((x) => x.strictCC0).length,
-    sources: [...new Set(merged.map((x) => x.source))],
+    sources: sortedSources,
     items: merged
   };
 

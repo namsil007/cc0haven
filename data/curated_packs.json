@@ -11,19 +11,49 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：可商用、免署名、可隨遊戲打包發行。",
     "licenseNoteEn": "100% CC0 Public Domain: Commercial use allowed with zero attribution.",
-    "formats": ["GLB", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 450,
     "categoryZh": "遊戲套件 / 地牢",
     "categoryEn": "Game Kit / Dungeon",
-    "tagsZh": ["低面數", "地牢", "模組化", "RPG", "遊戲套件", "關卡"],
-    "tagsEn": ["low-poly", "dungeon", "modular", "rpg", "game-kit", "level"],
+    "tagsZh": [
+      "低面數",
+      "地牢",
+      "模組化",
+      "RPG",
+      "遊戲套件",
+      "關卡"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "dungeon",
+      "modular",
+      "rpg",
+      "game-kit",
+      "level"
+    ],
     "url": "https://kenney.nl/assets/modular-dungeon-kit",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "lowpoly", "c1": "#5e6b7c", "c2": "#d98a36", "c3": "#3c4654" },
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#5e6b7c",
+      "c2": "#d98a36",
+      "c3": "#3c4654"
+    },
     "publishedAt": "2024-06-01",
-    "popularity": 95000
+    "popularity": 95000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kenney-city-kit-commercial",
@@ -37,19 +67,49 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：免署名商用。",
     "licenseNoteEn": "100% CC0 Public Domain: Commercial use without attribution.",
-    "formats": ["GLB", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 620,
     "categoryZh": "遊戲套件 / 城市",
     "categoryEn": "Game Kit / City",
-    "tagsZh": ["低面數", "城市", "建築", "街景", "模擬經營", "遊戲套件"],
-    "tagsEn": ["low-poly", "city", "buildings", "urban", "tycoon", "game-kit"],
+    "tagsZh": [
+      "低面數",
+      "城市",
+      "建築",
+      "街景",
+      "模擬經營",
+      "遊戲套件"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "city",
+      "buildings",
+      "urban",
+      "tycoon",
+      "game-kit"
+    ],
     "url": "https://kenney.nl/assets/city-kit-commercial",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "building", "c1": "#547aa5", "c2": "#385373", "c3": "#9db4c0" },
+    "visualHint": {
+      "kind": "building",
+      "c1": "#547aa5",
+      "c2": "#385373",
+      "c3": "#9db4c0"
+    },
     "publishedAt": "2024-08-15",
-    "popularity": 88000
+    "popularity": 88000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kenney-nature-kit",
@@ -63,19 +123,49 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：可商用免署名。",
     "licenseNoteEn": "100% CC0 Public Domain: Commercial use without attribution.",
-    "formats": ["GLB", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 320,
     "categoryZh": "遊戲套件 / 自然",
     "categoryEn": "Game Kit / Nature",
-    "tagsZh": ["低面數", "自然", "森林", "樹木", "地形", "露營"],
-    "tagsEn": ["low-poly", "nature", "forest", "trees", "terrain", "camping"],
+    "tagsZh": [
+      "低面數",
+      "自然",
+      "森林",
+      "樹木",
+      "地形",
+      "露營"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "nature",
+      "forest",
+      "trees",
+      "terrain",
+      "camping"
+    ],
     "url": "https://kenney.nl/assets/nature-kit",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "nature", "c1": "#3a7d5c", "c2": "#63a375", "c3": "#7a5230" },
+    "visualHint": {
+      "kind": "nature",
+      "c1": "#3a7d5c",
+      "c2": "#63a375",
+      "c3": "#7a5230"
+    },
     "publishedAt": "2024-05-10",
-    "popularity": 92000
+    "popularity": 92000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kenney-furniture-kit",
@@ -89,19 +179,47 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：可商用免署名。",
     "licenseNoteEn": "100% CC0 Public Domain: Free for commercial games and renders.",
-    "formats": ["GLB", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 280,
     "categoryZh": "遊戲套件 / 家具",
     "categoryEn": "Game Kit / Furniture",
-    "tagsZh": ["低面數", "家具", "室內", "沙發", "生活模擬"],
-    "tagsEn": ["low-poly", "furniture", "interior", "sofa", "cozy"],
+    "tagsZh": [
+      "低面數",
+      "家具",
+      "室內",
+      "沙發",
+      "生活模擬"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "furniture",
+      "interior",
+      "sofa",
+      "cozy"
+    ],
     "url": "https://kenney.nl/assets/furniture-kit",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "prop", "c1": "#c78c52", "c2": "#6e4728", "c3": "#d6cfc7" },
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#c78c52",
+      "c2": "#6e4728",
+      "c3": "#d6cfc7"
+    },
     "publishedAt": "2024-04-12",
-    "popularity": 84000
+    "popularity": 84000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kenney-car-kit",
@@ -115,19 +233,47 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：可商用免署名。",
     "licenseNoteEn": "100% CC0 Public Domain: No attribution needed.",
-    "formats": ["GLB", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 780,
     "categoryZh": "遊戲套件 / 載具",
     "categoryEn": "Game Kit / Vehicles",
-    "tagsZh": ["低面數", "汽車", "載具", "賽車", "街景"],
-    "tagsEn": ["low-poly", "car", "vehicles", "racing", "street"],
+    "tagsZh": [
+      "低面數",
+      "汽車",
+      "載具",
+      "賽車",
+      "街景"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "car",
+      "vehicles",
+      "racing",
+      "street"
+    ],
     "url": "https://kenney.nl/assets/car-kit",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "prop", "c1": "#c84b31", "c2": "#2d4263", "c3": "#ecdbba" },
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#c84b31",
+      "c2": "#2d4263",
+      "c3": "#ecdbba"
+    },
     "publishedAt": "2024-07-20",
-    "popularity": 79000
+    "popularity": 79000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "quaternius-stylized-nature",
@@ -139,21 +285,52 @@
     "descEn": "Vibrant stylized low-poly trees, boulders, flowers, and foliage loved by indie game developers.",
     "license": "CC0",
     "strictCC0": true,
-    "licenseNoteZh": "100% CC0 公眾領域：Steam / 手遊商業發行完全免費。",
-    "licenseNoteEn": "100% CC0 Public Domain: Safe for commercial Steam & mobile releases.",
-    "formats": ["GLTF", "FBX", "BLEND", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 520,
     "categoryZh": "遊戲套件 / 自然",
     "categoryEn": "Game Kit / Nature",
-    "tagsZh": ["低面數", "風格化", "森林", "自然", "奇幻", "Blender"],
-    "tagsEn": ["low-poly", "stylized", "forest", "nature", "fantasy", "blender"],
+    "tagsZh": [
+      "低面數",
+      "風格化",
+      "森林",
+      "自然",
+      "奇幻",
+      "Blender"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "stylized",
+      "forest",
+      "nature",
+      "fantasy",
+      "blender"
+    ],
     "url": "https://quaternius.com/packs/ultimatestylizednature.html",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "nature", "c1": "#2f855a", "c2": "#68d391", "c3": "#8b5a2b" },
+    "visualHint": {
+      "kind": "nature",
+      "c1": "#2f855a",
+      "c2": "#68d391",
+      "c3": "#8b5a2b"
+    },
     "publishedAt": "2024-09-01",
-    "popularity": 91000
+    "popularity": 91000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "quaternius-animated-monsters",
@@ -165,21 +342,51 @@
     "descEn": "Dozens of rigged stylized monsters with idle, run, attack, and death animations ready for gameplay.",
     "license": "CC0",
     "strictCC0": true,
-    "licenseNoteZh": "100% CC0 公眾領域：含骨架動畫皆可免費商用。",
-    "licenseNoteEn": "100% CC0 Public Domain: Rigged meshes and animations free for commercial games.",
-    "formats": ["GLTF", "FBX", "BLEND"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 1800,
     "categoryZh": "角色綁骨 / 怪物",
     "categoryEn": "Characters / Monsters",
-    "tagsZh": ["角色", "綁骨", "動畫", "怪物", "RPG", "低面數"],
-    "tagsEn": ["character", "rigged", "animated", "monsters", "rpg", "low-poly"],
+    "tagsZh": [
+      "角色",
+      "綁骨",
+      "動畫",
+      "怪物",
+      "RPG",
+      "低面數"
+    ],
+    "tagsEn": [
+      "character",
+      "rigged",
+      "animated",
+      "monsters",
+      "rpg",
+      "low-poly"
+    ],
     "url": "https://quaternius.com/packs/ultimatemonsters.html",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "lowpoly", "c1": "#7b4b94", "c2": "#d66853", "c3": "#3d2c4f" },
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#7b4b94",
+      "c2": "#d66853",
+      "c3": "#3d2c4f"
+    },
     "publishedAt": "2024-10-05",
-    "popularity": 87000
+    "popularity": 87000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "quaternius-modular-women-men",
@@ -191,21 +398,51 @@
     "descEn": "Standard humanoid characters with universal animation library for Unity, Godot, and Blender.",
     "license": "CC0",
     "strictCC0": true,
-    "licenseNoteZh": "100% CC0 公眾領域：免署名商用。",
-    "licenseNoteEn": "100% CC0 Public Domain: Commercial use without attribution.",
-    "formats": ["GLB", "FBX", "BLEND"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 2100,
     "categoryZh": "角色綁骨 / 人形",
     "categoryEn": "Characters / Humanoid",
-    "tagsZh": ["角色", "人形", "綁骨", "動畫", "Blender", "Unity"],
-    "tagsEn": ["character", "humanoid", "rigged", "animation", "blender", "unity"],
+    "tagsZh": [
+      "角色",
+      "人形",
+      "綁骨",
+      "動畫",
+      "Blender",
+      "Unity"
+    ],
+    "tagsEn": [
+      "character",
+      "humanoid",
+      "rigged",
+      "animation",
+      "blender",
+      "unity"
+    ],
     "url": "https://quaternius.com/packs/universalanimationlibrary.html",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "prop", "c1": "#3b82f6", "c2": "#1e3a8a", "c3": "#e2e8f0" },
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#3b82f6",
+      "c2": "#1e3a8a",
+      "c3": "#e2e8f0"
+    },
     "publishedAt": "2025-02-14",
-    "popularity": 94000
+    "popularity": 94000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kaykit-dungeon-remastered",
@@ -219,19 +456,49 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：KayKit 免費版皆為 CC0，可商用免署名。",
     "licenseNoteEn": "100% CC0 Public Domain: Free tier pack is CC0 with commercial rights.",
-    "formats": ["GLTF", "FBX", "OBJ"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLTF",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 850,
     "categoryZh": "遊戲套件 / 地牢",
     "categoryEn": "Game Kit / Dungeon",
-    "tagsZh": ["風格化", "地牢", "奇幻", "Roguelike", "RPG", "低面數"],
-    "tagsEn": ["stylized", "dungeon", "fantasy", "roguelike", "rpg", "low-poly"],
+    "tagsZh": [
+      "風格化",
+      "地牢",
+      "奇幻",
+      "Roguelike",
+      "RPG",
+      "低面數"
+    ],
+    "tagsEn": [
+      "stylized",
+      "dungeon",
+      "fantasy",
+      "roguelike",
+      "rpg",
+      "low-poly"
+    ],
     "url": "https://kaylousberg.itch.io/kaykit-dungeon-remastered",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "lowpoly", "c1": "#6c757d", "c2": "#e09f3e", "c3": "#343a40" },
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#6c757d",
+      "c2": "#e09f3e",
+      "c3": "#343a40"
+    },
     "publishedAt": "2025-01-18",
-    "popularity": 93000
+    "popularity": 93000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "kaykit-adventurers",
@@ -245,19 +512,48 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：免費版即可直接商用。",
     "licenseNoteEn": "100% CC0 Public Domain: Commercial use allowed.",
-    "formats": ["GLTF", "FBX"],
-    "engines": ["Unity", "Godot", "Unreal", "Blender"],
+    "formats": [
+      "GLTF",
+      "FBX"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 2400,
     "categoryZh": "角色綁骨 / 冒險者",
     "categoryEn": "Characters / Adventurers",
-    "tagsZh": ["角色", "奇幻", "騎士", "法師", "綁骨", "RPG"],
-    "tagsEn": ["character", "fantasy", "knight", "mage", "rigged", "rpg"],
+    "tagsZh": [
+      "角色",
+      "奇幻",
+      "騎士",
+      "法師",
+      "綁骨",
+      "RPG"
+    ],
+    "tagsEn": [
+      "character",
+      "fantasy",
+      "knight",
+      "mage",
+      "rigged",
+      "rpg"
+    ],
     "url": "https://kaylousberg.itch.io/kaykit-adventurers",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "prop", "c1": "#d97706", "c2": "#78350f", "c3": "#94a3b8" },
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#d97706",
+      "c2": "#78350f",
+      "c3": "#94a3b8"
+    },
     "publishedAt": "2025-03-02",
-    "popularity": 90000
+    "popularity": 90000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "thebasemesh-library",
@@ -271,19 +567,48 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：可直接拿來當雕刻、貼圖與商業專案底模。",
     "licenseNoteEn": "100% CC0 Public Domain: Use directly as sculpting or commercial project base meshes.",
-    "formats": ["BLEND", "FBX", "OBJ"],
-    "engines": ["Blender", "Unreal", "Unity"],
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
     "polyTier": "mid",
     "polycount": 3200,
     "categoryZh": "Blender 底模 / 道具",
     "categoryEn": "Blender Base Mesh",
-    "tagsZh": ["Blender", "底模", "四邊面", "武器", "道具", "雕刻"],
-    "tagsEn": ["blender", "base-mesh", "quad", "weapons", "props", "sculpting"],
+    "tagsZh": [
+      "Blender",
+      "底模",
+      "四邊面",
+      "武器",
+      "道具",
+      "雕刻"
+    ],
+    "tagsEn": [
+      "blender",
+      "base-mesh",
+      "quad",
+      "weapons",
+      "props",
+      "sculpting"
+    ],
     "url": "https://thebasemesh.com/",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "lowpoly", "c1": "#64748b", "c2": "#cbd5e1", "c3": "#334155" },
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#64748b",
+      "c2": "#cbd5e1",
+      "c3": "#334155"
+    },
     "publishedAt": "2025-04-10",
-    "popularity": 89000
+    "popularity": 89000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "blender-official-basemeshes",
@@ -297,19 +622,44 @@
     "strictCC0": true,
     "licenseNoteZh": "100% CC0 公眾領域：Blender 官方釋出，免署名商用。",
     "licenseNoteEn": "100% CC0 Public Domain: Official Blender release with zero restrictions.",
-    "formats": ["BLEND"],
-    "engines": ["Blender"],
+    "formats": [
+      "BLEND"
+    ],
+    "engines": [
+      "Blender"
+    ],
     "polyTier": "mid",
     "polycount": 8500,
     "categoryZh": "Blender 底模 / 人體雕刻",
     "categoryEn": "Blender Base Mesh / Anatomy",
-    "tagsZh": ["Blender", "人體", "雕刻", "底模", "官方", "角色"],
-    "tagsEn": ["blender", "anatomy", "sculpting", "base-mesh", "official", "character"],
+    "tagsZh": [
+      "Blender",
+      "人體",
+      "雕刻",
+      "底模",
+      "官方",
+      "角色"
+    ],
+    "tagsEn": [
+      "blender",
+      "anatomy",
+      "sculpting",
+      "base-mesh",
+      "official",
+      "character"
+    ],
     "url": "https://www.blender.org/download/demo-files/",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "sphere", "pattern": "concrete", "c1": "#b08968", "c2": "#7f5539" },
+    "visualHint": {
+      "kind": "sphere",
+      "pattern": "concrete",
+      "c1": "#b08968",
+      "c2": "#7f5539"
+    },
     "publishedAt": "2025-01-05",
-    "popularity": 96000
+    "popularity": 96000,
+    "noLogin": true,
+    "licenseTier": "cc0"
   },
   {
     "id": "polypizza-lowpoly-hub",
@@ -323,44 +673,842 @@
     "strictCC0": false,
     "licenseNoteZh": "授權提醒：Poly Pizza 同時包含 CC0 與 CC-BY 模型，下載前請務必在原站勾選 License = CC0，否則需署名原作者。",
     "licenseNoteEn": "License Radar Warning: Mixes CC0 and CC-BY uploads. Filter by CC0 on source site if you need no-credit commercial use.",
-    "formats": ["GLB", "OBJ", "FBX"],
-    "engines": ["Unity", "Godot", "Three.js", "Blender"],
+    "formats": [
+      "GLB",
+      "OBJ",
+      "FBX"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Three.js",
+      "Blender"
+    ],
     "polyTier": "low",
     "polycount": 500,
     "categoryZh": "道具 / 授權除雷",
     "categoryEn": "Props / License Check",
-    "tagsZh": ["低面數", "Three.js", "GLB", "道具", "授權除雷"],
-    "tagsEn": ["low-poly", "threejs", "glb", "props", "license-check"],
+    "tagsZh": [
+      "低面數",
+      "Three.js",
+      "GLB",
+      "道具",
+      "授權除雷"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "threejs",
+      "glb",
+      "props",
+      "license-check"
+    ],
     "url": "https://poly.pizza/",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "prop", "c1": "#d97706", "c2": "#92400e", "c3": "#fde68a" },
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#d97706",
+      "c2": "#92400e",
+      "c3": "#fde68a"
+    },
     "publishedAt": "2024-11-01",
+    "popularity": 82000,
+    "noLogin": true,
+    "licenseTier": "mixed"
+  },
+  {
+    "id": "3dmodelscc0-scifi-props",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 科幻基地道具包（9 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Sci-Fi Props Pack",
+    "descZh": "手工製作、無 AI 生成的 9 件低面數科幻道具：控制台、長椅、座椅、休眠艙、燈具、置物櫃、油桶、貨櫃與發電機，免登入直載。",
+    "descEn": "9 handmade (no-AI) low-poly sci-fi props: control panel, bench, chair, chamber, lamp, locker, barrel, container, and generator.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 1200,
+    "categoryZh": "武器與科幻 / 道具",
+    "categoryEn": "Weapons & Sci-Fi / Props",
+    "tagsZh": [
+      "科幻",
+      "道具",
+      "低面數",
+      "基地",
+      "CC0",
+      "Blender"
+    ],
+    "tagsEn": [
+      "scifi",
+      "sci-fi",
+      "props",
+      "low-poly",
+      "blender",
+      "cc0"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-scifi-props",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0NDE3NjEzLnBuZw==/original/775i0C.png",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#334155",
+      "c2": "#0ea5e9",
+      "c3": "#1e293b"
+    },
+    "publishedAt": "2024-11-10",
+    "popularity": 86500
+  },
+  {
+    "id": "3dmodelscc0-melee-weapons",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 近戰冷兵器包（21 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Melee Weapons Pack",
+    "descZh": "收錄 21 把手工建模近戰武器：戰術刀、鐵撬、匕首、消防斧、鐵鎚、武士刀、苦無、開山刀、釘頭鎚、戰鎚、長矛等。",
+    "descEn": "21 handmade melee weapons including combat knife, crowbar, dagger, fire axe, hammer, katana, kunai, machete, mace, warhammer, and spear.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 900,
+    "categoryZh": "武器與科幻 / 近戰武器",
+    "categoryEn": "Weapons & Sci-Fi / Melee",
+    "tagsZh": [
+      "武器",
+      "冷兵器",
+      "刀劍",
+      "斧頭",
+      "武士刀",
+      "低面數"
+    ],
+    "tagsEn": [
+      "weapons",
+      "melee",
+      "sword",
+      "axe",
+      "katana",
+      "low-poly"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-melee-weapons-pack",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzEzODc0NDg4LnBuZw==/original/EDe2KN.png",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#475569",
+      "c2": "#cbd5e1",
+      "c3": "#1e293b"
+    },
+    "publishedAt": "2024-09-20",
+    "popularity": 86000
+  },
+  {
+    "id": "3dmodelscc0-guns-explosives",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 槍械與爆裂物包（19 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Guns & Explosives Pack",
+    "descZh": "收錄 19 款手工製作槍械與爆裂物：AK-47、M4A1、霰彈槍、狙擊槍、Makarov、Luger、手榴彈、C4 與闊劍地雷等。",
+    "descEn": "19 handmade firearms and explosives: AK-47, M4A1, shotgun, sniper rifle, Makarov, Luger, grenades, C4, and claymore.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 1500,
+    "categoryZh": "武器與科幻 / 槍械",
+    "categoryEn": "Weapons & Sci-Fi / Firearms",
+    "tagsZh": [
+      "武器",
+      "槍械",
+      "射擊",
+      "FPS",
+      "爆裂物",
+      "低面數"
+    ],
+    "tagsEn": [
+      "weapons",
+      "guns",
+      "firearms",
+      "fps",
+      "explosives",
+      "low-poly"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzEzODc0MzAyLnBuZw==/original/JUPtgu.png",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#3f3f46",
+      "c2": "#f59e0b",
+      "c3": "#18181b"
+    },
+    "publishedAt": "2024-09-18",
+    "popularity": 85800
+  },
+  {
+    "id": "3dmodelscc0-industrial-1",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 工業廠房道具包 Vol.1（12 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Industrial Props Pack",
+    "descZh": "包含 12 件倉庫與工廠常見道具：電纜捲盤、千斤頂、配電箱、爆炸油桶、油壺、瓦斯桶、托板車、推車、水桶與工作燈。",
+    "descEn": "12 factory & warehouse props: cable drum, car jack, electrical box, explosive barrel, gas can, gas cylinder, pallet truck, trolley, water barrel, and work lights.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 1100,
+    "categoryZh": "場景道具 / 工業",
+    "categoryEn": "Props / Industrial",
+    "tagsZh": [
+      "工業",
+      "工廠",
+      "道具",
+      "倉庫",
+      "低面數",
+      "CC0"
+    ],
+    "tagsEn": [
+      "industrial",
+      "factory",
+      "props",
+      "warehouse",
+      "low-poly",
+      "cc0"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-industrial-3d-models",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0MDI5NDgwLnBuZw==/original/7SkQZN.png",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#52525b",
+      "c2": "#ea580c",
+      "c3": "#27272a"
+    },
+    "publishedAt": "2024-10-02",
+    "popularity": 83000
+  },
+  {
+    "id": "3dmodelscc0-industrial-2",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 工業工地道具包 Vol.2（9 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Industrial Props Pack 2",
+    "descZh": "9 件工地與機房道具：警示牌、水泥攪拌機、滅火器、發電機、鐵櫃、機油桶、太陽能板組、噴漆罐與木棧板。",
+    "descEn": "9 industrial & construction props: caution sign, cement mixer, fire extinguisher, generator, locker, motor oil, solar panel setup, spray can, and wooden pallet.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 1050,
+    "categoryZh": "場景道具 / 工業",
+    "categoryEn": "Props / Industrial",
+    "tagsZh": [
+      "工業",
+      "工地",
+      "發電機",
+      "道具",
+      "低面數",
+      "CC0"
+    ],
+    "tagsEn": [
+      "industrial",
+      "construction",
+      "generator",
+      "props",
+      "low-poly",
+      "cc0"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-3d-industrial-props-pack-2",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0NjU3ODA0LnBuZw==/original/E9UWaC.png",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#64748b",
+      "c2": "#eab308",
+      "c3": "#1e293b"
+    },
+    "publishedAt": "2024-12-02",
+    "popularity": 82500
+  },
+  {
+    "id": "3dmodelscc0-medieval-props",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 中世紀與奇幻道具包（10 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Medieval Props Pack",
+    "descZh": "10 件中世紀 RPG 道具：火砲、十字弓、絞刑架、斷頭台、市集攤位、高腳杯、啤酒杯、糧袋、卷軸與骷髏鑰匙。",
+    "descEn": "10 medieval RPG props: cannon, crossbow, gallows, guillotine, market stall, goblet, beer mug, sack of grain, scroll, and skeleton key.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 980,
+    "categoryZh": "建築與地牢 / 中世紀",
+    "categoryEn": "Architecture / Medieval",
+    "tagsZh": [
+      "中世紀",
+      "武器",
+      "地牢",
+      "奇幻",
+      "RPG",
+      "道具"
+    ],
+    "tagsEn": [
+      "medieval",
+      "weapons",
+      "dungeon",
+      "fantasy",
+      "rpg",
+      "props"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-medieval-props",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "visualHint": {
+      "kind": "lowpoly",
+      "c1": "#78350f",
+      "c2": "#d97706",
+      "c3": "#451a03"
+    },
+    "publishedAt": "2024-10-15",
     "popularity": 82000
   },
   {
-    "id": "sketchfab-ccby-warning",
-    "source": "Sketchfab Free",
+    "id": "3dmodelscc0-city-1",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 現代街景城市包 Vol.1（11 件）",
+    "nameEn": "3DModelsCC0 City Environment Pack",
+    "descZh": "11 件街頭環境道具：室外冷氣機、ATM、郵筒、路障、垃圾箱、公用電話、水塔、監視器、長椅、路燈與交通錐。",
+    "descEn": "11 urban street props: outdoor AC unit, ATM, mailbox, roadblock, dumpster, payphone, watertower, security camera, street bench, street light, and traffic cone.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 850,
+    "categoryZh": "建築與地牢 / 城市",
+    "categoryEn": "Architecture / City",
+    "tagsZh": [
+      "城市",
+      "街景",
+      "建築",
+      "道具",
+      "低面數",
+      "CC0"
+    ],
+    "tagsEn": [
+      "city",
+      "street",
+      "urban",
+      "props",
+      "low-poly",
+      "cc0"
+    ],
+    "url": "https://3dmodelscc0.itch.io/city-environment-pack",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzEzOTU0ODY5LmpwZw==/original/VP5%2Fu1.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "building",
+      "c1": "#475569",
+      "c2": "#94a3b8",
+      "c3": "#1e293b"
+    },
+    "publishedAt": "2024-09-25",
+    "popularity": 81500
+  },
+  {
+    "id": "3dmodelscc0-city-2",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 現代街景城市包 Vol.2（9 件）",
+    "nameEn": "3DModelsCC0 Free CC0 City Environment Pack 2",
+    "descZh": "9 件延伸街景道具：戶外配電箱、流動廁所、垃圾桶、停車收費錶、公車站牌、郵筒、路障與戶外桌椅。",
+    "descEn": "9 additional urban street props: outdoor electrical enclosure, portaloo, trash bin, parking meter, bus stop, mailbox, roadblock, and outdoor table/chair.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 820,
+    "categoryZh": "建築與地牢 / 城市",
+    "categoryEn": "Architecture / City",
+    "tagsZh": [
+      "城市",
+      "街景",
+      "公車站",
+      "道具",
+      "低面數",
+      "CC0"
+    ],
+    "tagsEn": [
+      "city",
+      "street",
+      "bus-stop",
+      "props",
+      "low-poly",
+      "cc0"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-city-environment-pack-2",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0OTI4MTkwLmpwZw==/original/PS8ZII.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "building",
+      "c1": "#334155",
+      "c2": "#64748b",
+      "c3": "#0f172a"
+    },
+    "publishedAt": "2024-12-18",
+    "popularity": 81000
+  },
+  {
+    "id": "3dmodelscc0-electronics",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 電子產品與科技配件包（10 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Electronics & Gadgets Pack",
+    "descZh": "10 件現代與近未來電子道具：遊戲主機、數位相機、手電筒、麥克風、收音機、路由器、監視器、隨身碟、VR 頭盔與無線電。",
+    "descEn": "10 electronics & gadget props: console, digital camera, flashlight, microphone, radio, router, security camera, USB stick, VR goggles, and radiophone.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 720,
+    "categoryZh": "武器與科幻 / 電子產品",
+    "categoryEn": "Weapons & Sci-Fi / Electronics",
+    "tagsZh": [
+      "科幻",
+      "電子",
+      "科技",
+      "VR",
+      "道具",
+      "低面數"
+    ],
+    "tagsEn": [
+      "scifi",
+      "electronics",
+      "gadgets",
+      "vr",
+      "props",
+      "low-poly"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-electronics-gadgets-pack",
+    "thumbnailUrl": "https://img.itch.zone/aW1hZ2UvMjQxMjg3MC8xNDI4MDUyNS5qcGc=/original/SW2znd.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#1e293b",
+      "c2": "#38bdf8",
+      "c3": "#0f172a"
+    },
+    "publishedAt": "2024-10-28",
+    "popularity": 80500
+  },
+  {
+    "id": "3dmodelscc0-food-drinks",
+    "source": "3DModelsCC0",
+    "type": "kit",
+    "nameZh": "3DModelsCC0 食物與飲料道具包（10 件）",
+    "nameEn": "3DModelsCC0 Free CC0 Food & Drinks Pack",
+    "descZh": "10 件日常餐飲道具：烤披薩、罐頭、鮪魚罐頭、咖啡、冷凍披薩、漢堡、熱狗、冰淇淋、牛奶與壽司，適合生存與餐廳遊戲。",
+    "descEn": "10 food & drink props: baked pizza, canned foods, canned tuna, coffee, frozen pizza, hamburger, hot dog, ice cream, milk, and sushi.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、無 AI 生成、可免費商用且免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, handmade without AI, commercial use with no attribution.",
+    "formats": [
+      "FBX",
+      "OBJ",
+      "BLEND"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 540,
+    "categoryZh": "場景道具 / 飲食",
+    "categoryEn": "Props / Food & Drinks",
+    "tagsZh": [
+      "食物",
+      "飲料",
+      "道具",
+      "生存",
+      "餐廳",
+      "低面數"
+    ],
+    "tagsEn": [
+      "food",
+      "drinks",
+      "props",
+      "survival",
+      "cafe",
+      "low-poly"
+    ],
+    "url": "https://3dmodelscc0.itch.io/free-cc0-food-drinks",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0MTgyNzY4LmpwZw==/original/50mkNF.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#b45309",
+      "c2": "#f59e0b",
+      "c3": "#78350f"
+    },
+    "publishedAt": "2024-10-12",
+    "popularity": 80000
+  },
+  {
+    "id": "threedscans-museum-sculptures",
+    "source": "Three D Scans",
     "type": "model",
-    "nameZh": "Sketchfab 免費區（授權除雷提醒範例）",
-    "nameEn": "Sketchfab Free Downloads (Attribution Warning Sample)",
-    "descZh": "提醒新手最常踩的坑：Sketchfab 免費下載模型大多是 CC-BY 或 CC-BY-NC（禁止商用），商用遊戲切勿直接套用。",
-    "descEn": "Common indie-dev pitfall: Most free Sketchfab downloads are CC-BY or CC-BY-NC (non-commercial). Always verify before shipping.",
-    "license": "多為 CC-BY / NC",
-    "strictCC0": false,
-    "licenseNoteZh": "授權警告：多數免費模型要求署名或禁止商業使用，商用專案建議開啟本站「只看 100% 真 CC0」過濾器。",
-    "licenseNoteEn": "License Warning: Many free items require credit or forbid commercial use. Enable 'Strict CC0 only' for commercial games.",
-    "formats": ["GLTF", "FBX", "USDZ"],
-    "engines": ["Blender", "Unreal", "Unity"],
+    "nameZh": "Three D Scans — 博物館古典雕像 3D 掃描庫",
+    "nameEn": "Three D Scans (Public Domain Museum Sculptures)",
+    "descZh": "匯集全球博物館經典大理石與青銅雕像高精度 STL 掃描檔，免登入直接下載，非常適合雕刻參考、寫實場景與 3D 列印。",
+    "descEn": "High-detail STL scans of classical museum sculptures worldwide. Direct download with no login—great for lookdev, sculpting ref, and 3D printing.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 / 公眾領域：無使用限制，可自由改作、商用與列印；原檔面數極高，遊戲專案請先於 Blender 減面。",
+    "licenseNoteEn": "100% Public Domain / CC0: Unrestricted commercial, remix, and 3D print use. High-poly STL—decimate in Blender for real-time games.",
+    "formats": [
+      "STL"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
     "polyTier": "high",
-    "polycount": 25000,
-    "categoryZh": "授權除雷提醒",
-    "categoryEn": "License Radar Sample",
-    "tagsZh": ["授權除雷", "CC-BY", "商用注意", "Blender"],
-    "tagsEn": ["license-check", "cc-by", "commercial-warning", "blender"],
-    "url": "https://sketchfab.com/features/free-3d-models",
+    "polycount": 250000,
+    "categoryZh": "雕像與博物館 / 掃描",
+    "categoryEn": "Sculptures & Museum / Scans",
+    "tagsZh": [
+      "雕像",
+      "博物館",
+      "掃描",
+      "STL",
+      "3D列印",
+      "公眾領域"
+    ],
+    "tagsEn": [
+      "sculpture",
+      "statue",
+      "museum",
+      "scan",
+      "stl",
+      "3d-print"
+    ],
+    "url": "https://threedscans.com/",
     "thumbnailUrl": "",
-    "visualHint": { "kind": "building", "c1": "#3b82f6", "c2": "#1d4ed8", "c3": "#93c5fd" },
-    "publishedAt": "2024-12-01",
-    "popularity": 70000
+    "fallbackImage": "col_museum_scans.jpg",
+    "visualHint": {
+      "kind": "sphere",
+      "pattern": "concrete",
+      "c1": "#d6d3d1",
+      "c2": "#78716c"
+    },
+    "publishedAt": "2025-02-01",
+    "popularity": 87500
+  },
+  {
+    "id": "smithsonian-3d-cc0",
+    "source": "Smithsonian 3D",
+    "type": "model",
+    "nameZh": "史密森尼博物館 3D CC0 掃描館藏（2,000+ 件）",
+    "nameEn": "Smithsonian 3D Digitization (CC0 Museum Scans)",
+    "descZh": "美國史密森尼博物館官方釋出 2,000+ 件恐龍化石、航太艙、文物與自然標本掃描檔（GLB / OBJ / STL），免登入直載。",
+    "descEn": "2,000+ official museum scans (fossils, Apollo capsules, artifacts, wildlife) in GLB, OBJ, and STL with zero login.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0（限標示 CC0 之館藏）：下載前請確認該頁面標記 CC0；原檔精度極高，用於即時遊戲建議先在 Blender Decimate 減面。",
+    "licenseNoteEn": "100% CC0 on marked items: Confirm CC0 badge on each artifact page. High-resolution scans—decimate in Blender for game use.",
+    "formats": [
+      "GLB",
+      "OBJ",
+      "STL"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity",
+      "Godot"
+    ],
+    "polyTier": "high",
+    "polycount": 180000,
+    "categoryZh": "雕像與博物館 / 化石文物",
+    "categoryEn": "Sculptures & Museum / Artifacts",
+    "tagsZh": [
+      "博物館",
+      "雕像",
+      "化石",
+      "文物",
+      "掃描",
+      "史密森尼"
+    ],
+    "tagsEn": [
+      "museum",
+      "sculpture",
+      "fossil",
+      "artifact",
+      "scan",
+      "smithsonian"
+    ],
+    "url": "https://3d.si.edu/cc0",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_museum_scans.jpg",
+    "visualHint": {
+      "kind": "sphere",
+      "pattern": "concrete",
+      "c1": "#a8a29e",
+      "c2": "#57534e"
+    },
+    "publishedAt": "2025-03-12",
+    "popularity": 88000
+  },
+  {
+    "id": "blenderboom-free-cc0",
+    "source": "BlenderBoom",
+    "type": "model",
+    "nameZh": "BlenderBoom 免費高畫質四邊面模型庫（63 件）",
+    "nameEn": "BlenderBoom Free 8K Quad Models (63+ Assets)",
+    "descZh": "專為 Blender 打造的 63 件免費四邊面寫實模型，最高附帶 8K PBR 貼圖，免登入直接下載（Custom CC0 商用免署名）。",
+    "descEn": "63 free quad-topology photoreal Blender models with up to 8K PBR maps. Zero login under Custom CC0 license.",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0：可免費商用、免署名、可修改用於遊戲與算圖作品；禁止將原始模型檔重新上傳或轉售至其他素材平台。",
+    "licenseNoteEn": "Custom CC0: Commercial use and modification allowed without attribution; re-uploading or reselling raw asset files to other stock sites is prohibited.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity"
+    ],
+    "polyTier": "mid",
+    "maxRes": "8K",
+    "polycount": 12000,
+    "categoryZh": "Blender 底模 / 寫實模型",
+    "categoryEn": "Blender / Photoreal Models",
+    "tagsZh": [
+      "Blender",
+      "四邊面",
+      "8K",
+      "寫實",
+      "商用OK",
+      "Custom CC0"
+    ],
+    "tagsEn": [
+      "blender",
+      "quad",
+      "8k",
+      "photoreal",
+      "commercial-ok",
+      "custom-cc0"
+    ],
+    "url": "https://www.blenderboom.com/product-category/free/",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_blender.jpg",
+    "visualHint": {
+      "kind": "prop",
+      "c1": "#44403c",
+      "c2": "#a8a29e",
+      "c3": "#1c1917"
+    },
+    "publishedAt": "2025-01-20",
+    "popularity": 85000
+  },
+  {
+    "id": "sharetextures-3d-models",
+    "source": "Share Textures",
+    "type": "model",
+    "nameZh": "Share Textures 免費 3D 模型庫（400+ 件）",
+    "nameEn": "Share Textures Free 3D Models (400+ Assets)",
+    "descZh": "免登入直載約 400+ 件室內家具、植物、建築構件與道具模型（不含 Early-Access 贊助區），最高 4K 貼圖。",
+    "descEn": "400+ zero-login furniture, foliage, architectural, and prop models (excluding Early-Access tier) with up to 4K textures.",
+    "license": "Custom CC0",
+    "strictCC0": false,
+    "licenseTier": "custom-cc0",
+    "noLogin": true,
+    "licenseNoteZh": "Custom CC0：用於遊戲、影片與商業算圖免署名且完全免費；禁止大量爬蟲抓取或將原始檔案重新散布到其他網站。",
+    "licenseNoteEn": "Custom CC0: Free commercial use with no credit inside games/renders; raw file redistribution or scraping is not allowed.",
+    "formats": [
+      "BLEND",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Blender",
+      "Unreal",
+      "Unity",
+      "Godot"
+    ],
+    "polyTier": "mid",
+    "maxRes": "4K",
+    "polycount": 9500,
+    "categoryZh": "家具與室內 / 寫實道具",
+    "categoryEn": "Furniture / Photoreal Props",
+    "tagsZh": [
+      "家具",
+      "室內",
+      "植物",
+      "道具",
+      "4K",
+      "商用OK"
+    ],
+    "tagsEn": [
+      "furniture",
+      "interior",
+      "nature",
+      "props",
+      "4k",
+      "commercial-ok"
+    ],
+    "url": "https://www.sharetextures.com/models",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_nature.jpg",
+    "visualHint": {
+      "kind": "nature",
+      "c1": "#57534e",
+      "c2": "#84a98c",
+      "c3": "#2f3e46"
+    },
+    "publishedAt": "2025-02-22",
+    "popularity": 87000
   }
 ]

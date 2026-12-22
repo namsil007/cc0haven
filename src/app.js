@@ -21,9 +21,11 @@
   const CAT_GROUPS = [
     { key: 'nature', zh: '自然與植物', en: '3D Plants & Nature', match: ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'] },
     { key: 'furniture', zh: '家具與室內', en: 'Furniture', match: ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'] },
-    { key: 'props', zh: '場景道具', en: 'Props', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', '道具', '裝飾', '書籍'] },
+    { key: 'props', zh: '場景道具', en: 'Props', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', 'food', 'drinks', 'industrial', '道具', '裝飾', '書籍', '食物', '飲料', '工業'] },
+    { key: 'weapons_scifi', zh: '武器與科幻', en: 'Weapons & Sci-Fi', match: ['weapon', 'gun', 'melee', 'firearm', 'scifi', 'sci-fi', 'electronic', 'gadget', 'sword', 'knife', 'axe', 'katana', 'rifle', '武器', '科幻', '槍械', '冷兵器', '電子', '科技', '刀劍'] },
+    { key: 'museum_scans', zh: '雕像與博物館', en: 'Sculptures & Museum', match: ['museum', 'sculpture', 'statue', 'fossil', 'artifact', 'smithsonian', '雕像', '博物館', '化石', '文物', '史密森尼'] },
     { key: 'rocks', zh: '岩石與地形', en: 'Rocks & Ground', match: ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'] },
-    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', '建築', '地牢', '城市', '模組化'] }
+    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', 'medieval', '建築', '地牢', '城市', '模組化', '中世紀'] }
   ];
 
   const COPY = {
@@ -40,9 +42,9 @@
       cc0Verified: '100% 真 CC0',
       favorites: '我的收藏',
       bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
-      heroDate: '2026 年 12 月 · 100% CC0 公眾領域',
+      heroDate: '2026 年 12 月 · 免登入直載 CC0',
       heroTitle: '工業場景與 3D 道具 VOL. 1',
-      heroSub: '免署名可商用，為 Blender、Unity、Godot 整理的 536 筆免費 3D 資產。',
+      heroSub: (n) => `全站免註冊登入、可商用免署名，為 Blender、Unity、Godot 整理的 ${n} 筆免費 3D 資產。`,
       heroCta: '瀏覽精選資產',
       col1Date: 'BLENDER 專用 · 900+ 底模',
       col1Title: '四邊面雕刻底模',
@@ -55,8 +57,9 @@
       polyLow: '低面數 (≤3K 遊戲)',
       polyMid: '中面數 (3K–20K)',
       polyHigh: '高精細 (>20K)',
-      allLicenses: '全部授權',
-      onlyCC0: '只看 100% 真 CC0',
+      allLicenses: '全部授權（全站免登入）',
+      onlyCC0: '100% 純 CC0',
+      commercialSafe: '全部可免署名商用（含 Custom CC0）',
       allEngines: '全部引擎',
       allSources: '全部來源',
       latestTitle: '全部資產',
@@ -70,7 +73,12 @@
       emptyTitle: (q) => `免費 CC0 資產庫目前找不到「${q}」`,
       emptySub: '已自動為你組好適合 Blender / 遊戲引擎的英文 3D Prompt，直接貼到下方 AI 工具即可生成：',
       tryFree: '免費試用 →',
-      langBtn: 'EN'
+      langBtn: 'EN',
+      badgeCustom: '商用OK',
+      badgeMixed: '需篩選',
+      licCC0: '100% CC0 · 免登入可商用',
+      licCustom: 'Custom CC0 · 免署名可商用（禁再散布原始檔）',
+      licMixed: '混合授權 · 請於原站篩選 CC0'
     },
     en: {
       searchPh: (n) => `Search ${n} assets`,
@@ -85,9 +93,9 @@
       cc0Verified: '100% CC0 Free',
       favorites: 'Favorites',
       bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
-      heroDate: 'DEC 22, 2026 · 100% CC0',
+      heroDate: 'DEC 22, 2026 · ZERO-LOGIN CC0',
       heroTitle: 'WORKSHOP & PROPS VOL. 1',
-      heroSub: '536 commercial-safe CC0 assets curated for Blender, Unity & Godot.',
+      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D assets curated for Blender, Unity & Godot.`,
       heroCta: 'GO TO COLLECTION',
       col1Date: 'BLENDER · CLEAN QUADS',
       col1Title: 'SCULPT BASE MESHES',
@@ -100,8 +108,9 @@
       polyLow: 'Low-Poly (≤3K)',
       polyMid: 'Mid-Poly (3K–20K)',
       polyHigh: 'High-Detail (>20K)',
-      allLicenses: 'All Licenses',
-      onlyCC0: '100% Strict CC0 Only',
+      allLicenses: 'All Licenses (No Login)',
+      onlyCC0: 'Pure CC0 Only',
+      commercialSafe: 'All Commercial No-Credit',
       allEngines: 'All Engines',
       allSources: 'All Sources',
       latestTitle: 'All Assets',
@@ -115,7 +124,12 @@
       emptyTitle: (q) => `No free CC0 asset found for "${q}"`,
       emptySub: 'Use this auto-crafted 3D prompt to generate a custom mesh in 30 seconds:',
       tryFree: 'Try Free →',
-      langBtn: '繁中'
+      langBtn: '繁中',
+      badgeCustom: 'Comm OK',
+      badgeMixed: 'Check',
+      licCC0: '100% CC0 · No Login · Commercial Safe',
+      licCustom: 'Custom CC0 · Commercial OK (No Raw Redistribution)',
+      licMixed: 'Mixed License · Filter CC0 at Source'
     }
   };
 
@@ -148,6 +162,7 @@
   }
 
   function getCuratedFallbackImg(item, basePrefix) {
+    if (item.fallbackImage) return `${basePrefix}images/${item.fallbackImage}`;
     if (item.type === 'kit') return `${basePrefix}images/col_gamekits.jpg`;
     if (item.type === 'character' || item.source === 'The Base Mesh' || item.source === 'Blender Studio') return `${basePrefix}images/col_blender.jpg`;
     return `${basePrefix}images/col_nature.jpg`;
@@ -167,6 +182,7 @@
       if (polyFilter !== 'all' && item.polyTier !== polyFilter) return false;
       if (engineFilter !== 'all' && !(item.engines || []).includes(engineFilter)) return false;
       if (licenseFilter === 'cc0' && !item.strictCC0) return false;
+      if (licenseFilter === 'commercial' && !item.strictCC0 && item.licenseTier !== 'custom-cc0') return false;
       if (!q) return true;
       const hay = [
         item.nameZh, item.nameEn, item.descZh, item.descEn,
@@ -183,7 +199,7 @@
     const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
 
     const si = $('searchInput');
-    if (si) si.placeholder = t.searchPh(catalog.length || 536);
+    if (si) si.placeholder = t.searchPh(catalog.length || 549);
 
     set('lblHome', t.home);
     set('lblCollections', t.collections);
@@ -194,7 +210,7 @@
 
     set('heroDate', t.heroDate);
     set('heroTitle', t.heroTitle);
-    set('heroSub', t.heroSub);
+    set('heroSub', t.heroSub(catalog.length || 549));
     set('heroCta', t.heroCta);
     set('col1Date', t.col1Date);
     set('col1Title', t.col1Title);
@@ -224,6 +240,7 @@
     if (selLic) {
       selLic.options[0].textContent = t.allLicenses;
       selLic.options[1].textContent = t.onlyCC0;
+      if (selLic.options[2]) selLic.options[2].textContent = t.commercialSafe;
     }
     const selEng = $('selEngine');
     if (selEng) selEng.options[0].textContent = t.allEngines;
@@ -286,11 +303,15 @@
 
     const srcBox = $('sidebarSources');
     if (srcBox) {
-      const topSources = ['Poly Haven', 'Kenney', 'Quaternius', 'KayKit', 'The Base Mesh', 'Blender Studio'];
+      const sourceCounts = new Map();
+      catalog.forEach((x) => {
+        if (!x.source) return;
+        sourceCounts.set(x.source, (sourceCounts.get(x.source) || 0) + 1);
+      });
+      const sortedSources = [...sourceCounts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       srcBox.innerHTML = '';
-      topSources.forEach((src) => {
-        const cnt = catalog.filter((x) => x.source === src).length;
-        if (!cnt) return;
+      sortedSources.forEach(([src, cnt]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `nav-row ${sourceFilter === src ? 'active' : ''}`;
@@ -361,15 +382,18 @@
       const tile = document.createElement('div');
       tile.className = `asset-tile ${selectedId === item.id ? 'selected' : ''}`;
       const title = lang === 'zh' ? item.nameZh : item.nameEn;
-      const thumbSrc = item.thumbnailUrl || getCuratedFallbackImg(item, basePrefix);
+      const fallbackSrc = getCuratedFallbackImg(item, basePrefix);
+      const thumbSrc = item.thumbnailUrl || fallbackSrc;
       const isFaved = favorites.has(item.id);
       const polyTxt = item.polycount ? `${item.polycount.toLocaleString()} tris` : (item.maxRes || 'CC0');
+      const isCustom = !item.strictCC0 && item.licenseTier === 'custom-cc0';
+      const badgeLabel = item.strictCC0 ? 'CC0' : (isCustom ? t.badgeCustom : t.badgeMixed);
 
       tile.innerHTML = `
         <img src="${thumbSrc}" alt="${title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
         <div class="tile-overlay">
           <div class="tile-top-bar">
-            <span class="${item.strictCC0 ? 'tile-dot-safe' : 'tile-dot-warn'}">${item.strictCC0 ? 'CC0' : 'Check'}</span>
+            <span class="${item.strictCC0 ? 'tile-dot-safe' : 'tile-dot-warn'}">${badgeLabel}</span>
             <button type="button" class="tile-fav-btn ${isFaved ? 'faved' : ''}" aria-label="Favorite">${isFaved ? '♥' : '♡'}</button>
           </div>
           <div>
@@ -378,6 +402,13 @@
           </div>
         </div>
       `;
+
+      const tileImg = tile.querySelector('img');
+      if (tileImg && item.thumbnailUrl) {
+        tileImg.addEventListener('error', () => {
+          tileImg.src = fallbackSrc;
+        }, { once: true });
+      }
 
       const favBtn = tile.querySelector('.tile-fav-btn');
       favBtn.addEventListener('click', (e) => {
@@ -414,7 +445,10 @@
     const t = COPY[lang];
     const basePrefix = document.documentElement.dataset.basePrefix || './';
     const safe = Boolean(item.strictCC0);
-    const thumbSrc = item.thumbnailUrl || getCuratedFallbackImg(item, basePrefix);
+    const isCustom = !safe && item.licenseTier === 'custom-cc0';
+    const licTitle = safe ? t.licCC0 : (isCustom ? t.licCustom : t.licMixed);
+    const fallbackSrc = getCuratedFallbackImg(item, basePrefix);
+    const thumbSrc = item.thumbnailUrl || fallbackSrc;
     const detailUrl = `${basePrefix}asset/${item.id}/index.html`;
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
@@ -444,7 +478,7 @@
 
         <div class="license-strip ${safe ? '' : 'warn'}">
           <div style="font-size:12px;font-weight:700;color:${safe ? 'var(--safe)' : 'var(--warn)'}">
-            ${safe ? '100% CC0 · Commercial Safe' : `License Notice: ${item.license}`}
+            ${licTitle}
           </div>
           <div style="font-size:11.5px;color:#9e9e9e;margin-top:3px">${lang === 'zh' ? item.licenseNoteZh : item.licenseNoteEn}</div>
         </div>
@@ -464,6 +498,13 @@
         </div>
       </div>
     `;
+
+    const insImg = panel.querySelector('.inspector-preview img');
+    if (insImg && item.thumbnailUrl) {
+      insImg.addEventListener('error', () => {
+        insImg.src = fallbackSrc;
+      }, { once: true });
+    }
 
     $('btnCloseIns')?.addEventListener('click', () => {
       panel.classList.add('hidden');
