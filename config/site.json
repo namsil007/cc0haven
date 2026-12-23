@@ -26,6 +26,11 @@
     "placeholderEn": "Enter email for weekly curated CC0 asset packs"
   },
   "seo": {
-    "maxDetailPages": 1000
+    "maxDetailPages": 1000,
+    "googleSiteVerification": "S3vSSmrki1IDTVrCWkAieBjmxIf4F1-eQ6cA1qPEKAU"
+  },
+  "analytics": {
+    "ga4MeasurementId": "",
+    "cloudflareToken": ""
   }
 }

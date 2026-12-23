@@ -81,6 +81,9 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, site,
   const canonicalUrl = cleanBase ? `${cleanBase}${canonicalPath}` : '';
   const altZh = cleanBase ? `${cleanBase}/zh/` : '';
   const altEn = cleanBase ? `${cleanBase}/en/` : '';
+  const gscCode = String(site?.seo?.googleSiteVerification || '').trim();
+  const ga4Id = String(site?.analytics?.ga4MeasurementId || '').trim();
+  const cfToken = String(site?.analytics?.cloudflareToken || '').trim();
 
   return `<!DOCTYPE html>
 <html lang="${lang === 'en' ? 'en' : 'zh-Hant'}" data-default-lang="${lang}" data-base-prefix="${basePrefix}">
@@ -89,6 +92,7 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, site,
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  ${gscCode ? `<meta name="google-site-verification" content="${esc(gscCode)}" />` : ''}
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="website" />
@@ -99,6 +103,8 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, site,
   <link rel="alternate" hreflang="x-default" href="${esc(cleanBase)}/" />` : ''}
   <link rel="stylesheet" href="${basePrefix}styles.css" />
   ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+  ${ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(ga4Id)}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${esc(ga4Id)}');</script>` : ''}
 </head>
 <body>
   <div class="app-shell">
@@ -108,6 +114,7 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, site,
     </div>
   </div>
   <script src="${basePrefix}app.js" defer></script>
+  ${cfToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${esc(cfToken)}"}'></script>` : ''}
 </body>
 </html>`;
 }
