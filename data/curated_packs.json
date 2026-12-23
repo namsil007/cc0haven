@@ -320,7 +320,7 @@
       "blender"
     ],
     "url": "https://quaternius.com/packs/ultimatestylizednature.html",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatestylizednature.jpg",
     "visualHint": {
       "kind": "nature",
       "c1": "#2f855a",
@@ -376,7 +376,7 @@
       "low-poly"
     ],
     "url": "https://quaternius.com/packs/ultimatemonsters.html",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatemonsters.jpg",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#7b4b94",
@@ -432,7 +432,7 @@
       "unity"
     ],
     "url": "https://quaternius.com/packs/universalanimationlibrary.html",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/universalanimationlibrary.jpg",
     "visualHint": {
       "kind": "prop",
       "c1": "#3b82f6",
@@ -1399,5 +1399,782 @@
     },
     "publishedAt": "2025-02-22",
     "popularity": 87000
+  },
+  {
+    "id": "kenney-space-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 太空基地與星艦 3D 套件",
+    "nameEn": "Kenney Space Kit",
+    "descZh": "150+ 款低面數太空船、登陸艇、月球基地模組、雷達、隕石與太空艙，適合科幻探索與射擊遊戲。",
+    "descEn": "150+ low-poly spaceships, moon base modules, rovers, radars, and craters for sci-fi games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 420,
+    "categoryZh": "武器與科幻 / 太空",
+    "categoryEn": "Weapons & Sci-Fi / Space",
+    "tagsZh": [
+      "科幻",
+      "太空",
+      "太空船",
+      "基地",
+      "低面數",
+      "遊戲套件"
+    ],
+    "tagsEn": [
+      "scifi",
+      "sci-fi",
+      "space",
+      "spaceship",
+      "rover",
+      "low-poly",
+      "game-kit"
+    ],
+    "url": "https://kenney.nl/assets/space-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "publishedAt": "2024-08-01",
+    "popularity": 89500
+  },
+  {
+    "id": "kenney-blaster-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 科幻雷射槍與武器 3D 套件",
+    "nameEn": "Kenney Blaster Kit",
+    "descZh": "數十款風格化科幻槍枝、狙擊步槍、瞄準鏡、彈匣與子彈零件，極低面數適合 FPS 與第三人稱射擊。",
+    "descEn": "Stylized low-poly sci-fi blasters, rifles, scopes, clips, and projectiles ready for FPS/TPS prototypes.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 350,
+    "categoryZh": "武器與科幻 / 槍械",
+    "categoryEn": "Weapons & Sci-Fi / Blasters",
+    "tagsZh": [
+      "武器",
+      "槍械",
+      "科幻",
+      "雷射槍",
+      "FPS",
+      "低面數"
+    ],
+    "tagsEn": [
+      "weapons",
+      "gun",
+      "blaster",
+      "scifi",
+      "fps",
+      "rifle",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/blaster-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "publishedAt": "2024-09-10",
+    "popularity": 87800
+  },
+  {
+    "id": "kenney-platformer-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 3D 平台跳躍關卡套件",
+    "nameEn": "Kenney Platformer Kit",
+    "descZh": "草地方塊、彈簧板、金幣、尖刺陷阱、移動平台與旗幟終點，快速製作馬力歐風格 3D 跳躍遊戲。",
+    "descEn": "180+ low-poly blocks, coins, springs, traps, ladders, and flags for 3D platformers.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 260,
+    "categoryZh": "遊戲套件 / 平台跳躍",
+    "categoryEn": "Game Kit / Platformer",
+    "tagsZh": [
+      "低面數",
+      "平台跳躍",
+      "關卡",
+      "金幣",
+      "遊戲套件",
+      "模組化"
+    ],
+    "tagsEn": [
+      "low-poly",
+      "platformer",
+      "level",
+      "coins",
+      "game-kit",
+      "modular"
+    ],
+    "url": "https://kenney.nl/assets/platformer-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-10-01",
+    "popularity": 90500
+  },
+  {
+    "id": "kenney-fantasy-town-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 奇幻小鎮與中世紀民宅套件",
+    "nameEn": "Kenney Fantasy Town Kit",
+    "descZh": "半木結構屋牆、斜屋頂、風車、噴泉、木車、圍欄與招牌，模組化拼出溫馨奇幻 RPG 城鎮。",
+    "descEn": "Modular half-timbered houses, roofs, windmills, fountains, carts, and fences for fantasy RPG towns.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 480,
+    "categoryZh": "建築與地牢 / 奇幻小鎮",
+    "categoryEn": "Architecture / Fantasy Town",
+    "tagsZh": [
+      "中世紀",
+      "奇幻",
+      "建築",
+      "小鎮",
+      "RPG",
+      "模組化"
+    ],
+    "tagsEn": [
+      "medieval",
+      "fantasy",
+      "town",
+      "village",
+      "architecture",
+      "rpg",
+      "modular"
+    ],
+    "url": "https://kenney.nl/assets/fantasy-town-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-11-05",
+    "popularity": 89200
+  },
+  {
+    "id": "kenney-castle-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 中世紀城堡與要塞套件",
+    "nameEn": "Kenney Castle Kit",
+    "descZh": "城牆、箭塔、吊橋、旗幟、投石機與城門模組，適合塔防、即時戰略與奇幻動作遊戲。",
+    "descEn": "Modular stone walls, towers, drawbridges, gates, and banners for castles, RTS, and tower defense.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 510,
+    "categoryZh": "建築與地牢 / 城堡",
+    "categoryEn": "Architecture / Castle",
+    "tagsZh": [
+      "城堡",
+      "中世紀",
+      "建築",
+      "塔防",
+      "模組化",
+      "低面數"
+    ],
+    "tagsEn": [
+      "castle",
+      "medieval",
+      "architecture",
+      "tower-defense",
+      "modular",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/castle-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-07-12",
+    "popularity": 86800
+  },
+  {
+    "id": "kenney-pirate-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 海盜船與熱帶島嶼套件",
+    "nameEn": "Kenney Pirate Kit",
+    "descZh": "海盜帆船、加農砲、藏寶箱、棕櫚樹、碼頭與酒桶，快速搭建航海冒險場景。",
+    "descEn": "Low-poly pirate ships, cannons, treasure chests, palm trees, docks, and barrels.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 460,
+    "categoryZh": "遊戲套件 / 海盜",
+    "categoryEn": "Game Kit / Pirate",
+    "tagsZh": [
+      "海盜",
+      "帆船",
+      "寶箱",
+      "武器",
+      "島嶼",
+      "低面數"
+    ],
+    "tagsEn": [
+      "pirate",
+      "ship",
+      "cannon",
+      "treasure",
+      "island",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/pirate-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-06-18",
+    "popularity": 84200
+  },
+  {
+    "id": "kenney-graveyard-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 墓園與哥德恐怖場景套件",
+    "nameEn": "Kenney Graveyard Kit",
+    "descZh": "墓碑、鐵柵欄、地窖、枯樹、南瓜燈、棺材與提燈，適合萬聖節與暗黑奇幻關卡。",
+    "descEn": "Tombstones, crypts, iron fences, dead trees, coffins, and lanterns for spooky or gothic levels.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 390,
+    "categoryZh": "建築與地牢 / 墓園",
+    "categoryEn": "Architecture / Graveyard",
+    "tagsZh": [
+      "墓園",
+      "地牢",
+      "萬聖節",
+      "恐怖",
+      "建築",
+      "低面數"
+    ],
+    "tagsEn": [
+      "graveyard",
+      "halloween",
+      "horror",
+      "crypt",
+      "dungeon",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/graveyard-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-10-20",
+    "popularity": 83800
+  },
+  {
+    "id": "kenney-mini-dungeon",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 迷你地牢與角色道具套件",
+    "nameEn": "Kenney Mini Dungeon",
+    "descZh": "極簡風格俯視角地牢地板、牆壁、陷阱、鑰匙與迷你角色，適合 Game Jam 24 小時衝刺。",
+    "descEn": "Compact top-down dungeon tiles, traps, keys, and mini characters built for fast Game Jams.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 290,
+    "categoryZh": "建築與地牢 / 迷你地牢",
+    "categoryEn": "Architecture / Mini Dungeon",
+    "tagsZh": [
+      "地牢",
+      "Roguelike",
+      "低面數",
+      "遊戲套件",
+      "Game Jam"
+    ],
+    "tagsEn": [
+      "dungeon",
+      "roguelike",
+      "low-poly",
+      "game-kit",
+      "game-jam"
+    ],
+    "url": "https://kenney.nl/assets/mini-dungeon",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-09-12",
+    "popularity": 84600
+  },
+  {
+    "id": "kenney-survival-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 荒野求生與露營工具套件",
+    "nameEn": "Kenney Survival Kit",
+    "descZh": "帳篷、營火、工作台、斧頭、魚竿、背包、木筏與箱子，獨立生存工藝遊戲必備。",
+    "descEn": "Tents, campfires, workbenches, axes, fishing rods, rafts, and crates for survival crafting games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 340,
+    "categoryZh": "自然與植物 / 生存露營",
+    "categoryEn": "Nature / Survival",
+    "tagsZh": [
+      "生存",
+      "露營",
+      "營火",
+      "自然",
+      "工具",
+      "低面數"
+    ],
+    "tagsEn": [
+      "survival",
+      "camping",
+      "campfire",
+      "nature",
+      "tools",
+      "crafting",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/survival-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_nature.jpg",
+    "publishedAt": "2024-05-22",
+    "popularity": 85400
+  },
+  {
+    "id": "kenney-food-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 美食與餐飲道具 3D 套件",
+    "nameEn": "Kenney Food Kit",
+    "descZh": "超過 150 種低面數漢堡、披薩、壽司、蛋糕、水果、飲料與餐具，餐廳經營與休閒遊戲首選。",
+    "descEn": "150+ stylized burgers, pizza, sushi, cakes, fruit, drinks, and utensils for cooking & cozy games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 220,
+    "categoryZh": "場景道具 / 食物",
+    "categoryEn": "Props / Food",
+    "tagsZh": [
+      "食物",
+      "餐廳",
+      "料理",
+      "道具",
+      "低面數",
+      "休閒"
+    ],
+    "tagsEn": [
+      "food",
+      "cooking",
+      "restaurant",
+      "burger",
+      "pizza",
+      "sushi",
+      "props",
+      "low-poly"
+    ],
+    "url": "https://kenney.nl/assets/food-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_nature.jpg",
+    "publishedAt": "2024-06-08",
+    "popularity": 85100
+  },
+  {
+    "id": "kenney-retro-urban-kit",
+    "source": "Kenney",
+    "type": "kit",
+    "nameZh": "Kenney 復古 PS1 風格城市街景套件",
+    "nameEn": "Kenney Retro Urban Kit",
+    "descZh": "低解析像素貼圖＋復古街屋、霓虹招牌、人行道、垃圾桶與汽車，一鍵做出 PS1 / 復古恐怖遊戲氛圍。",
+    "descEn": "PS1-inspired retro city buildings, signs, sidewalks, and street props for nostalgic & indie horror games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution.",
+    "formats": [
+      "GLB",
+      "FBX",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 310,
+    "categoryZh": "建築與地牢 / 復古城市",
+    "categoryEn": "Architecture / Retro Urban",
+    "tagsZh": [
+      "城市",
+      "復古",
+      "PS1",
+      "建築",
+      "街景",
+      "恐怖"
+    ],
+    "tagsEn": [
+      "city",
+      "retro",
+      "ps1",
+      "urban",
+      "architecture",
+      "street",
+      "horror"
+    ],
+    "url": "https://kenney.nl/assets/retro-urban-kit",
+    "thumbnailUrl": "",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-11-18",
+    "popularity": 86200
+  },
+  {
+    "id": "quaternius-modular-scifi",
+    "source": "Quaternius",
+    "type": "kit",
+    "nameZh": "Quaternius 模組化科幻太空站大包",
+    "nameEn": "Quaternius Ultimate Modular Sci-Fi Pack",
+    "descZh": "數十款可無縫拼接的科幻艙房走廊、氣密門、控制台、箱櫃與地板模組，附帶 Blender / FBX / GLTF。",
+    "descEn": "Seamless modular sci-fi corridors, airlock doors, panels, crates, and floors in GLTF, FBX, and BLEND.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 750,
+    "categoryZh": "武器與科幻 / 太空站",
+    "categoryEn": "Weapons & Sci-Fi / Modular Sci-Fi",
+    "tagsZh": [
+      "科幻",
+      "模組化",
+      "太空站",
+      "走廊",
+      "低面數",
+      "Blender"
+    ],
+    "tagsEn": [
+      "scifi",
+      "sci-fi",
+      "modular",
+      "corridor",
+      "space",
+      "low-poly",
+      "blender"
+    ],
+    "url": "https://quaternius.com/packs/ultimatemodularscifi.html",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatemodularscifi.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "publishedAt": "2024-08-22",
+    "popularity": 90200
+  },
+  {
+    "id": "quaternius-cyberpunk-kit",
+    "source": "Quaternius",
+    "type": "kit",
+    "nameZh": "Quaternius 賽博龐克未來都市套件",
+    "nameEn": "Quaternius Cyberpunk Game Kit",
+    "descZh": "霓虹招牌、全息看板、未來街頭建築、管線、自動販賣機與懸浮載具，打造鮮明賽博龐克場景。",
+    "descEn": "Neon signs, holograms, futuristic buildings, vending machines, and street props for cyberpunk games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 920,
+    "categoryZh": "武器與科幻 / 賽博龐克",
+    "categoryEn": "Weapons & Sci-Fi / Cyberpunk",
+    "tagsZh": [
+      "科幻",
+      "賽博龐克",
+      "城市",
+      "霓虹",
+      "建築",
+      "低面數"
+    ],
+    "tagsEn": [
+      "scifi",
+      "cyberpunk",
+      "neon",
+      "city",
+      "architecture",
+      "futuristic",
+      "low-poly"
+    ],
+    "url": "https://quaternius.com/packs/cyberpunkgamekit.html",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/cyberpunkgamekit.jpg",
+    "fallbackImage": "col_scifi_weapons.jpg",
+    "publishedAt": "2024-09-30",
+    "popularity": 89800
+  },
+  {
+    "id": "quaternius-medieval-village",
+    "source": "Quaternius",
+    "type": "kit",
+    "nameZh": "Quaternius 中世紀村莊與奇幻建築包",
+    "nameEn": "Quaternius Medieval Village Pack",
+    "descZh": "風格統一的中世紀民房、鐵匠鋪、酒館、鐘樓、市集帳篷與石橋，RPG 開場村莊直接套用。",
+    "descEn": "Cohesive medieval houses, blacksmith, tavern, bell tower, market stalls, and bridges for RPG villages.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 880,
+    "categoryZh": "建築與地牢 / 中世紀村莊",
+    "categoryEn": "Architecture / Medieval Village",
+    "tagsZh": [
+      "中世紀",
+      "村莊",
+      "建築",
+      "奇幻",
+      "RPG",
+      "低面數"
+    ],
+    "tagsEn": [
+      "medieval",
+      "village",
+      "architecture",
+      "fantasy",
+      "rpg",
+      "tavern",
+      "low-poly"
+    ],
+    "url": "https://quaternius.com/packs/medievalvillage.html",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/medievalvillage.jpg",
+    "fallbackImage": "col_gamekits.jpg",
+    "publishedAt": "2024-07-15",
+    "popularity": 88800
+  },
+  {
+    "id": "quaternius-ultimate-food",
+    "source": "Quaternius",
+    "type": "kit",
+    "nameZh": "Quaternius 風格化美食料理大包",
+    "nameEn": "Quaternius Ultimate Food Pack",
+    "descZh": "數十款色彩鮮明、造型討喜的低面數餐點、甜點、麵包、蔬果與飲品，適合料理模擬與溫馨系遊戲。",
+    "descEn": "Colorful stylized low-poly meals, desserts, breads, produce, and beverages for cozy & cooking games.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "經典包為 100% CC0 公眾領域；Quaternius 較新釋出改用 QAL 授權（免費商用免署名，但禁止將原始檔再散布至其他素材站）。下載時請留意原站標示。",
+    "licenseNoteEn": "Classic packs are 100% CC0 Public Domain; newer Quaternius releases use QAL (free commercial use without credit, no raw file redistribution). Check each pack page.",
+    "formats": [
+      "GLTF",
+      "FBX",
+      "BLEND",
+      "OBJ"
+    ],
+    "engines": [
+      "Unity",
+      "Godot",
+      "Unreal",
+      "Blender"
+    ],
+    "polyTier": "low",
+    "polycount": 340,
+    "categoryZh": "場景道具 / 飲食",
+    "categoryEn": "Props / Food",
+    "tagsZh": [
+      "食物",
+      "料理",
+      "甜點",
+      "道具",
+      "低面數",
+      "風格化"
+    ],
+    "tagsEn": [
+      "food",
+      "cooking",
+      "dessert",
+      "props",
+      "stylized",
+      "low-poly"
+    ],
+    "url": "https://quaternius.com/packs/ultimatefood.html",
+    "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatefood.jpg",
+    "fallbackImage": "col_nature.jpg",
+    "publishedAt": "2024-06-28",
+    "popularity": 84800
   }
 ]

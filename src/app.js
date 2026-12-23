@@ -10,6 +10,7 @@
   let polyFilter = 'all';
   let engineFilter = 'all';
   let licenseFilter = 'all';
+  let sortMode = 'popular';
   let favOnly = false;
   let query = '';
   let visibleCount = PAGE_SIZE;
@@ -22,15 +23,15 @@
     { key: 'nature', zh: '自然與植物', en: '3D Plants & Nature', match: ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'] },
     { key: 'furniture', zh: '家具與室內', en: 'Furniture', match: ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'] },
     { key: 'props', zh: '場景道具', en: 'Props', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', 'food', 'drinks', 'industrial', '道具', '裝飾', '書籍', '食物', '飲料', '工業'] },
-    { key: 'weapons_scifi', zh: '武器與科幻', en: 'Weapons & Sci-Fi', match: ['weapon', 'gun', 'melee', 'firearm', 'scifi', 'sci-fi', 'electronic', 'gadget', 'sword', 'knife', 'axe', 'katana', 'rifle', '武器', '科幻', '槍械', '冷兵器', '電子', '科技', '刀劍'] },
+    { key: 'weapons_scifi', zh: '武器與科幻', en: 'Weapons & Sci-Fi', match: ['weapon', 'gun', 'melee', 'firearm', 'scifi', 'sci-fi', 'electronic', 'gadget', 'sword', 'knife', 'axe', 'katana', 'rifle', 'space', 'spaceship', 'blaster', 'cyberpunk', '武器', '科幻', '槍械', '冷兵器', '電子', '科技', '刀劍', '太空', '賽博龐克'] },
     { key: 'museum_scans', zh: '雕像與博物館', en: 'Sculptures & Museum', match: ['museum', 'sculpture', 'statue', 'fossil', 'artifact', 'smithsonian', '雕像', '博物館', '化石', '文物', '史密森尼'] },
     { key: 'rocks', zh: '岩石與地形', en: 'Rocks & Ground', match: ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'] },
-    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', 'medieval', '建築', '地牢', '城市', '模組化', '中世紀'] }
+    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', 'medieval', 'castle', 'village', 'town', 'graveyard', '建築', '地牢', '城市', '模組化', '中世紀', '城堡', '村莊', '墓園'] }
   ];
 
   const COPY = {
     zh: {
-      searchPh: (n) => `搜尋 ${n} 筆 3D 資產（椅子、地牢、角色、chair...）`,
+      searchPh: (n) => `搜尋 ${n} 筆 3D 資產（按 / 快速搜尋：椅子、地牢、武器、chair...）`,
       home: '首頁',
       models: '3D 模型',
       kits: '遊戲套件',
@@ -62,6 +63,10 @@
       commercialSafe: '全部可免署名商用（含 Custom CC0）',
       allEngines: '全部引擎',
       allSources: '全部來源',
+      sortPopular: '排序：最受歡迎',
+      sortNewest: '排序：最新上架',
+      sortLowpoly: '排序：面數由低到高',
+      clearAll: '清除全部條件',
       latestTitle: '全部資產',
       countFmt: (s, t) => `顯示 ${s} / ${t} 筆`,
       loadMore: (r) => `載入更多（還有 ${r} 筆）`,
@@ -81,7 +86,7 @@
       licMixed: '混合授權 · 請於原站篩選 CC0'
     },
     en: {
-      searchPh: (n) => `Search ${n} assets`,
+      searchPh: (n) => `Search ${n} assets (press / to focus)`,
       home: 'Home',
       models: '3D Models',
       kits: 'Game Kits',
@@ -93,7 +98,7 @@
       cc0Verified: '100% CC0 Free',
       favorites: 'Favorites',
       bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
-      heroDate: 'DEC 22, 2026 · ZERO-LOGIN CC0',
+      heroDate: 'DEC 2026 · ZERO-LOGIN CC0',
       heroTitle: 'WORKSHOP & PROPS VOL. 1',
       heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D assets curated for Blender, Unity & Godot.`,
       heroCta: 'GO TO COLLECTION',
@@ -113,6 +118,10 @@
       commercialSafe: 'All Commercial No-Credit',
       allEngines: 'All Engines',
       allSources: 'All Sources',
+      sortPopular: 'Sort: Most Popular',
+      sortNewest: 'Sort: Newest',
+      sortLowpoly: 'Sort: Lowest Polycount',
+      clearAll: 'Clear all',
       latestTitle: 'All Assets',
       countFmt: (s, t) => `${s} of ${t} assets`,
       loadMore: (r) => `Load More (${r} remaining)`,
@@ -168,13 +177,47 @@
     return `${basePrefix}images/col_nature.jpg`;
   }
 
+  function readStateFromUrl() {
+    if (!$('assetGrid')) return;
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('q')) query = sp.get('q');
+    if (sp.get('type')) typeFilter = sp.get('type');
+    if (sp.get('cat')) catFilter = sp.get('cat');
+    if (sp.get('source')) sourceFilter = sp.get('source');
+    if (sp.get('poly')) polyFilter = sp.get('poly');
+    if (sp.get('engine')) engineFilter = sp.get('engine');
+    if (sp.get('license')) licenseFilter = sp.get('license');
+    if (sp.get('sort')) sortMode = sp.get('sort');
+    if (sp.get('fav') === '1') favOnly = true;
+    if (sp.get('asset')) selectedId = sp.get('asset');
+    if ($('searchInput') && query) $('searchInput').value = query;
+  }
+
+  function writeStateToUrl() {
+    if (!$('assetGrid') || !window.history?.replaceState) return;
+    const sp = new URLSearchParams();
+    if (query.trim()) sp.set('q', query.trim());
+    if (typeFilter !== 'all') sp.set('type', typeFilter);
+    if (catFilter !== 'all') sp.set('cat', catFilter);
+    if (sourceFilter !== 'all') sp.set('source', sourceFilter);
+    if (polyFilter !== 'all') sp.set('poly', polyFilter);
+    if (engineFilter !== 'all') sp.set('engine', engineFilter);
+    if (licenseFilter !== 'all') sp.set('license', licenseFilter);
+    if (sortMode !== 'popular') sp.set('sort', sortMode);
+    if (favOnly) sp.set('fav', '1');
+    if (selectedId) sp.set('asset', selectedId);
+    const qs = sp.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  }
+
   function isHomeView() {
-    return !query.trim() && typeFilter === 'all' && catFilter === 'all' && sourceFilter === 'all' && polyFilter === 'all' && engineFilter === 'all' && licenseFilter === 'all' && !favOnly;
+    return !query.trim() && typeFilter === 'all' && catFilter === 'all' && sourceFilter === 'all' && polyFilter === 'all' && engineFilter === 'all' && licenseFilter === 'all' && sortMode === 'popular' && !favOnly;
   }
 
   function getFiltered() {
     const q = query.trim().toLowerCase();
-    return catalog.filter((item) => {
+    const filtered = catalog.filter((item) => {
       if (favOnly && !favorites.has(item.id)) return false;
       if (typeFilter !== 'all' && item.type !== typeFilter) return false;
       if (catFilter !== 'all' && !itemMatchesCat(item, catFilter)) return false;
@@ -191,6 +234,20 @@
       ].join(' ').toLowerCase();
       return hay.includes(q);
     });
+
+    if (sortMode === 'newest') {
+      return [...filtered].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')) || (b.popularity || 0) - (a.popularity || 0));
+    }
+    if (sortMode === 'lowpoly') {
+      const rank = (item) => {
+        if (typeof item.polycount === 'number' && item.polycount > 0) return item.polycount;
+        if (item.polyTier === 'low') return 2500;
+        if (item.polyTier === 'mid') return 15000;
+        return 9999999;
+      };
+      return [...filtered].sort((a, b) => rank(a) - rank(b) || (b.popularity || 0) - (a.popularity || 0));
+    }
+    return filtered;
   }
 
   function applyCopy() {
@@ -199,7 +256,7 @@
     const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
 
     const si = $('searchInput');
-    if (si) si.placeholder = t.searchPh(catalog.length || 549);
+    if (si) si.placeholder = t.searchPh(catalog.length || 758);
 
     set('lblHome', t.home);
     set('lblCollections', t.collections);
@@ -210,7 +267,7 @@
 
     set('heroDate', t.heroDate);
     set('heroTitle', t.heroTitle);
-    set('heroSub', t.heroSub(catalog.length || 549));
+    set('heroSub', t.heroSub(catalog.length || 758));
     set('heroCta', t.heroCta);
     set('col1Date', t.col1Date);
     set('col1Title', t.col1Title);
@@ -246,6 +303,17 @@
     if (selEng) selEng.options[0].textContent = t.allEngines;
     const selSrc = $('selSource');
     if (selSrc) selSrc.options[0].textContent = t.allSources;
+    const selSort = $('selSort');
+    if (selSort) {
+      selSort.options[0].textContent = t.sortPopular;
+      selSort.options[1].textContent = t.sortNewest;
+      selSort.options[2].textContent = t.sortLowpoly;
+    }
+
+    // Translate static detail / category / AI pages that carry bilingual data attributes
+    document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
+      el.textContent = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+    });
   }
 
   function renderSidebar() {
@@ -339,6 +407,76 @@
     if ($('selLicense')) $('selLicense').value = licenseFilter;
     if ($('selEngine')) $('selEngine').value = engineFilter;
     if ($('selSource')) $('selSource').value = sourceFilter;
+    if ($('selSort')) $('selSort').value = sortMode;
+  }
+
+  function renderActiveChips() {
+    const box = $('activeChips');
+    if (!box) return;
+    const t = COPY[lang];
+    const chips = [];
+
+    if (query.trim()) chips.push({ label: `"${query.trim()}"`, clear: () => { query = ''; if ($('searchInput')) $('searchInput').value = ''; } });
+    if (favOnly) chips.push({ label: t.favorites, clear: () => { favOnly = false; } });
+    if (typeFilter !== 'all') {
+      const map = { model: t.models, kit: t.kits, character: t.chars };
+      chips.push({ label: map[typeFilter] || typeFilter, clear: () => { typeFilter = 'all'; } });
+    }
+    if (catFilter !== 'all') {
+      const g = CAT_GROUPS.find((x) => x.key === catFilter);
+      chips.push({ label: g ? (lang === 'zh' ? g.zh : g.en) : catFilter, clear: () => { catFilter = 'all'; } });
+    }
+    if (sourceFilter !== 'all') chips.push({ label: sourceFilter, clear: () => { sourceFilter = 'all'; } });
+    if (polyFilter !== 'all') {
+      const map = { low: t.polyLow, mid: t.polyMid, high: t.polyHigh };
+      chips.push({ label: map[polyFilter] || polyFilter, clear: () => { polyFilter = 'all'; } });
+    }
+    if (engineFilter !== 'all') chips.push({ label: engineFilter, clear: () => { engineFilter = 'all'; } });
+    if (licenseFilter !== 'all') {
+      chips.push({ label: licenseFilter === 'cc0' ? t.onlyCC0 : t.commercialSafe, clear: () => { licenseFilter = 'all'; } });
+    }
+    if (sortMode !== 'popular') {
+      chips.push({ label: sortMode === 'newest' ? t.sortNewest : t.sortLowpoly, clear: () => { sortMode = 'popular'; } });
+    }
+
+    if (chips.length === 0) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+
+    box.classList.remove('hidden');
+    box.innerHTML = '';
+    chips.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.innerHTML = `<span>${c.label}</span><span style="opacity:.65">×</span>`;
+      btn.onclick = () => {
+        c.clear();
+        syncSelects();
+        visibleCount = PAGE_SIZE;
+        renderSidebar();
+        renderGallery();
+      };
+      box.appendChild(btn);
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'filter-chip-clear';
+    resetBtn.textContent = t.clearAll;
+    resetBtn.onclick = () => {
+      typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all';
+      polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
+      sortMode = 'popular'; favOnly = false; query = '';
+      if ($('searchInput')) $('searchInput').value = '';
+      syncSelects();
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
+    };
+    box.appendChild(resetBtn);
   }
 
   function renderGallery() {
@@ -348,6 +486,9 @@
     const basePrefix = document.documentElement.dataset.basePrefix || './';
     const items = getFiltered();
     const slice = items.slice(0, visibleCount);
+
+    writeStateToUrl();
+    renderActiveChips();
 
     // Show cinematic Hero + 3 Photographic Collections on Home (just like classic Megascans!)
     const showShowcase = isHomeView();
@@ -453,6 +594,8 @@
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
+    selectedId = item.id;
+    writeStateToUrl();
     panel.classList.remove('hidden');
     panel.innerHTML = `
       <div class="inspector-head">
@@ -510,6 +653,7 @@
       panel.classList.add('hidden');
       selectedId = null;
       document.querySelectorAll('.asset-tile.selected').forEach((el) => el.classList.remove('selected'));
+      writeStateToUrl();
     });
 
     $('btnInsCopy')?.addEventListener('click', () => {
@@ -628,10 +772,18 @@
       console.error('Load error:', err);
     }
 
+    readStateFromUrl();
     applyCopy();
+    syncSelects();
     renderSidebar();
     renderGallery();
     initAiToolsPage();
+
+    if (selectedId && $('assetGrid')) {
+      const deepItem = catalog.find((x) => x.id === selectedId);
+      if (deepItem) openInspector(deepItem);
+      else selectedId = null;
+    }
 
     $('btnLang')?.addEventListener('click', () => {
       lang = lang === 'zh' ? 'en' : 'zh';
@@ -662,7 +814,7 @@
     const resetToHome = () => {
       typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all';
       polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
-      favOnly = false; query = '';
+      sortMode = 'popular'; favOnly = false; query = '';
       if ($('searchInput')) $('searchInput').value = '';
       syncSelects();
       visibleCount = PAGE_SIZE;
@@ -702,8 +854,26 @@
     $('selPoly')?.addEventListener('change', (e) => { polyFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
     $('selLicense')?.addEventListener('change', (e) => { licenseFilter = e.target.value; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
     $('selEngine')?.addEventListener('change', (e) => { engineFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
-    $('selSource')?.addEventListener('change', (e) => { sourceFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
+    $('selSource')?.addEventListener('change', (e) => { sourceFilter = e.target.value; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
+    $('selSort')?.addEventListener('change', (e) => { sortMode = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
     $('btnLoadMore')?.addEventListener('click', () => { visibleCount += PAGE_SIZE; renderGallery(); });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+        const si = $('searchInput');
+        if (si) {
+          e.preventDefault();
+          si.focus();
+          si.select();
+        }
+      } else if (e.key === 'Escape' && selectedId) {
+        $('inspector')?.classList.add('hidden');
+        selectedId = null;
+        document.querySelectorAll('.asset-tile.selected').forEach((el) => el.classList.remove('selected'));
+        writeStateToUrl();
+      }
+    });
 
     document.querySelectorAll('[data-collection]').forEach((el) => {
       el.addEventListener('click', () => {
