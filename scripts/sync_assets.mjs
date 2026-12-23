@@ -5,6 +5,7 @@ import { fetchPolyHavenItems } from './sources/polyhaven.mjs';
 import { fetchThreeDScansItems } from './sources/threedscans.mjs';
 import { fetchBlenderBoomItems } from './sources/blenderboom.mjs';
 import { fetchAmbientCGItems } from './sources/ambientcg.mjs';
+import { TAXONOMY_SECTIONS, LEGACY_CAT_ALIASES, classifyAsset } from './taxonomy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -220,10 +221,16 @@ async function main() {
     fallbackImage: item.fallbackImage || ''
   }));
 
-  // Deduplicate by id (curated overrides if same id), sort by descending popularity
+  // Deduplicate by id (curated overrides if same id), attach Megascans taxonomy, sort by descending popularity
   const byId = new Map();
   for (const item of [...enrichedFetched, ...normalizedCurated]) {
-    byId.set(item.id, item);
+    const tax = classifyAsset(item);
+    byId.set(item.id, {
+      ...item,
+      section: tax.section,
+      catKey: tax.catKey,
+      subCatKey: tax.subCatKey
+    });
   }
   const merged = [...byId.values()].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
 
@@ -240,6 +247,8 @@ async function main() {
     totalCount: merged.length,
     strictCC0Count: merged.filter((x) => x.strictCC0).length,
     sources: sortedSources,
+    taxonomy: TAXONOMY_SECTIONS,
+    legacyAliases: LEGACY_CAT_ALIASES,
     items: merged
   };
 

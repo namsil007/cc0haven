@@ -1,11 +1,15 @@
 (function () {
   const PAGE_SIZE = 36;
   let catalog = [];
+  let taxonomy = [];
+  let legacyAliases = {};
+  let taxonomyLabels = new Map();
   let affiliates = null;
   let siteConfig = null;
   let lang = document.documentElement.dataset.defaultLang || 'en';
   let typeFilter = 'all';
   let catFilter = 'all';
+  let subCatFilter = 'all';
   let sourceFilter = 'all';
   let polyFilter = 'all';
   let engineFilter = 'all';
@@ -15,28 +19,69 @@
   let query = '';
   let visibleCount = PAGE_SIZE;
   let selectedId = null;
+  let expandedSections = new Set();
   let favorites = new Set(JSON.parse(localStorage.getItem('cc0haven_favs') || '[]'));
 
   const $ = (id) => document.getElementById(id);
 
-  const CAT_GROUPS = [
-    { key: 'nature', zh: '自然與植物', en: '3D Plants & Nature', match: ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'] },
-    { key: 'furniture', zh: '家具與室內', en: 'Furniture', match: ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'] },
-    { key: 'props', zh: '場景道具', en: 'Props', match: ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', 'food', 'drinks', 'industrial', '道具', '裝飾', '書籍', '食物', '飲料', '工業'] },
-    { key: 'weapons_scifi', zh: '武器與科幻', en: 'Weapons & Sci-Fi', match: ['weapon', 'gun', 'melee', 'firearm', 'scifi', 'sci-fi', 'electronic', 'gadget', 'sword', 'knife', 'axe', 'katana', 'rifle', 'space', 'spaceship', 'blaster', 'cyberpunk', '武器', '科幻', '槍械', '冷兵器', '電子', '科技', '刀劍', '太空', '賽博龐克'] },
-    { key: 'museum_scans', zh: '雕像與博物館', en: 'Sculptures & Museum', match: ['museum', 'sculpture', 'statue', 'fossil', 'artifact', 'smithsonian', '雕像', '博物館', '化石', '文物', '史密森尼'] },
-    { key: 'rocks', zh: '岩石與地形', en: 'Rocks & Ground', match: ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'] },
-    { key: 'architecture', zh: '建築與地牢', en: 'Architecture', match: ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', 'medieval', 'castle', 'village', 'town', 'graveyard', '建築', '地牢', '城市', '模組化', '中世紀', '城堡', '村莊', '墓園'] }
-  ];
+  function buildTaxonomyIndex() {
+    taxonomyLabels = new Map();
+    for (const sec of taxonomy) {
+      taxonomyLabels.set(`sec:${sec.key}`, { en: sec.en, zh: sec.zh, node: sec });
+      for (const cat of sec.categories || []) {
+        taxonomyLabels.set(`cat:${sec.key}:${cat.key}`, { en: cat.en, zh: cat.zh, node: cat, secKey: sec.key });
+        taxonomyLabels.set(`catAny:${cat.key}`, { en: cat.en, zh: cat.zh, node: cat, secKey: sec.key });
+        for (const sub of cat.subs || []) {
+          taxonomyLabels.set(`sub:${sec.key}:${cat.key}:${sub.key}`, { en: sub.en, zh: sub.zh, node: sub });
+        }
+      }
+    }
+  }
+
+  function getSecObj(secKey) {
+    return taxonomyLabels.get(`sec:${secKey}`)?.node || null;
+  }
+
+  function getCatObj(secKey, catKey) {
+    if (secKey && secKey !== 'all') {
+      return taxonomyLabels.get(`cat:${secKey}:${catKey}`)?.node || null;
+    }
+    return taxonomyLabels.get(`catAny:${catKey}`)?.node || null;
+  }
+
+  function getSubObj(secKey, catKey, subKey) {
+    return taxonomyLabels.get(`sub:${secKey}:${catKey}:${subKey}`)?.node || null;
+  }
+
+  function lbl(obj, fallback = '') {
+    if (!obj) return fallback;
+    return lang === 'zh' ? (obj.zh || obj.en || fallback) : (obj.en || obj.zh || fallback);
+  }
+
+  function itemTaxText(item) {
+    const parts = [];
+    const sec = getSecObj(item.section);
+    if (sec) parts.push(sec.en, sec.zh);
+    if (item.catKey) {
+      const cat = getCatObj(item.section, item.catKey);
+      if (cat) parts.push(cat.en, cat.zh);
+      if (item.subCatKey) {
+        const sub = getSubObj(item.section, item.catKey, item.subCatKey);
+        if (sub) parts.push(sub.en, sub.zh);
+      }
+    }
+    return parts.join(' ');
+  }
 
   const COPY = {
     zh: {
-      searchPh: (n) => `搜尋 ${n} 筆 3D 資產（按 / 快速搜尋：椅子、地牢、武器、chair...）`,
+      searchPh: (n) => `搜尋 ${n} 筆 3D 模型與 PBR 材質（按 / 搜尋：紅磚、木地板、沙發、燈具、chair...）`,
       home: '首頁',
       models: '3D 模型',
+      plants: '3D 植物',
       kits: '遊戲套件',
-      chars: '角色綁骨',
-      surfaces: 'PBR 材質與貼圖',
+      chars: '角色與底模',
+      surfaces: 'PBR 材質',
       hdriSoon: 'HDRI 光照 (籌備中)',
       collections: '精選主題',
       aiTools: 'AI 3D 工具比較',
@@ -45,7 +90,7 @@
       bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
       heroDate: '2026 年 12 月 · 免登入直載 CC0',
       heroTitle: '工業場景與 3D 道具 VOL. 1',
-      heroSub: (n) => `全站免註冊登入、可商用免署名，為 Blender、Unity、Godot 整理的 ${n} 筆免費 3D 模型與 PBR 材質。`,
+      heroSub: (n) => `全站免註冊登入、可商用免署名，依 Megascans 邏輯精細分類的 ${n} 筆免費 3D 模型與 PBR 材質。`,
       heroCta: '瀏覽精選資產',
       col1Date: 'BLENDER 專用 · 900+ 底模',
       col1Title: '四邊面雕刻底模',
@@ -53,7 +98,7 @@
       col2Title: '獨立遊戲模組套件',
       col3Date: 'POLY HAVEN · AMBIENTCG · 8K',
       col3Title: '無縫 PBR 材質與貼圖',
-      allTypes: '全部類型',
+      allTypes: '全部大類',
       allPolys: '全部面數',
       polyLow: '低面數 (≤3K 遊戲)',
       polyMid: '中面數 (3K–20K)',
@@ -66,6 +111,7 @@
       sortPopular: '排序：最受歡迎',
       sortNewest: '排序：最新上架',
       sortLowpoly: '排序：面數由低到高',
+      allPrefix: '全部',
       clearAll: '清除全部條件',
       latestTitle: '全部資產',
       countFmt: (s, t) => `顯示 ${s} / ${t} 筆`,
@@ -86,12 +132,13 @@
       licMixed: '混合授權 · 請於原站篩選 CC0'
     },
     en: {
-      searchPh: (n) => `Search ${n} assets (press / to focus)`,
+      searchPh: (n) => `Search ${n} 3D assets & PBR surfaces (press / to focus)`,
       home: 'Home',
-      models: '3D Models',
+      models: '3D Assets',
+      plants: '3D Plants',
       kits: 'Game Kits',
       chars: 'Characters',
-      surfaces: 'PBR Surfaces',
+      surfaces: 'Surfaces',
       hdriSoon: 'HDRIs (Soon)',
       collections: 'Collections',
       aiTools: 'AI 3D Tools',
@@ -100,7 +147,7 @@
       bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
       heroDate: 'DEC 2026 · ZERO-LOGIN CC0',
       heroTitle: 'WORKSHOP & PROPS VOL. 1',
-      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D models & PBR surfaces for Blender, Unity & Godot.`,
+      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D assets, 3D plants & 8K PBR surfaces for Blender, Unity & Godot.`,
       heroCta: 'GO TO COLLECTION',
       col1Date: 'BLENDER · CLEAN QUADS',
       col1Title: 'SCULPT BASE MESHES',
@@ -121,6 +168,7 @@
       sortPopular: 'Sort: Most Popular',
       sortNewest: 'Sort: Newest',
       sortLowpoly: 'Sort: Lowest Polycount',
+      allPrefix: 'All',
       clearAll: 'Clear all',
       latestTitle: 'All Assets',
       countFmt: (s, t) => `${s} of ${t} assets`,
@@ -162,14 +210,6 @@
     if (el) el.textContent = favorites.size;
   }
 
-  function itemMatchesCat(item, key) {
-    if (key === 'all') return true;
-    const g = CAT_GROUPS.find((x) => x.key === key);
-    if (!g) return true;
-    const hay = [item.categoryZh, item.categoryEn, ...(item.tagsZh || []), ...(item.tagsEn || []), item.nameEn, item.nameZh].join(' ').toLowerCase();
-    return g.match.some((kw) => hay.includes(kw));
-  }
-
   function getCuratedFallbackImg(item) {
     const escXml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const src = escXml(item.source || 'CC0Haven');
@@ -186,6 +226,7 @@
     if (sp.get('q')) query = sp.get('q');
     if (sp.get('type')) typeFilter = sp.get('type');
     if (sp.get('cat')) catFilter = sp.get('cat');
+    if (sp.get('sub')) subCatFilter = sp.get('sub');
     if (sp.get('source')) sourceFilter = sp.get('source');
     if (sp.get('poly')) polyFilter = sp.get('poly');
     if (sp.get('engine')) engineFilter = sp.get('engine');
@@ -193,6 +234,21 @@
     if (sp.get('sort')) sortMode = sp.get('sort');
     if (sp.get('fav') === '1') favOnly = true;
     if (sp.get('asset')) selectedId = sp.get('asset');
+
+    // Resolve legacy ?cat=... URLs (e.g. ?cat=weapons_scifi, ?cat=museum_scans, ?cat=nature)
+    if (catFilter !== 'all' && typeFilter === 'all') {
+      const alias = legacyAliases[catFilter];
+      if (alias) {
+        typeFilter = alias.section;
+        catFilter = alias.catKey || 'all';
+      } else {
+        const found = taxonomyLabels.get(`catAny:${catFilter}`);
+        if (found) typeFilter = found.secKey;
+      }
+    }
+    if (typeFilter !== 'all') {
+      expandedSections.add(typeFilter);
+    }
     if ($('searchInput') && query) $('searchInput').value = query;
   }
 
@@ -202,6 +258,7 @@
     if (query.trim()) sp.set('q', query.trim());
     if (typeFilter !== 'all') sp.set('type', typeFilter);
     if (catFilter !== 'all') sp.set('cat', catFilter);
+    if (subCatFilter !== 'all') sp.set('sub', subCatFilter);
     if (sourceFilter !== 'all') sp.set('source', sourceFilter);
     if (polyFilter !== 'all') sp.set('poly', polyFilter);
     if (engineFilter !== 'all') sp.set('engine', engineFilter);
@@ -215,27 +272,34 @@
   }
 
   function isHomeView() {
-    return !query.trim() && typeFilter === 'all' && catFilter === 'all' && sourceFilter === 'all' && polyFilter === 'all' && engineFilter === 'all' && licenseFilter === 'all' && sortMode === 'popular' && !favOnly;
+    return !query.trim() && typeFilter === 'all' && catFilter === 'all' && subCatFilter === 'all' && sourceFilter === 'all' && polyFilter === 'all' && engineFilter === 'all' && licenseFilter === 'all' && sortMode === 'popular' && !favOnly;
+  }
+
+  function matchesBaseFilters(item) {
+    if (favOnly && !favorites.has(item.id)) return false;
+    if (sourceFilter !== 'all' && item.source !== sourceFilter) return false;
+    if (polyFilter !== 'all' && item.polyTier !== polyFilter) return false;
+    if (engineFilter !== 'all' && !(item.engines || []).includes(engineFilter)) return false;
+    if (licenseFilter === 'cc0' && !item.strictCC0) return false;
+    if (licenseFilter === 'commercial' && !item.strictCC0 && item.licenseTier !== 'custom-cc0') return false;
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      item.nameZh, item.nameEn, item.descZh, item.descEn,
+      item.source, item.categoryZh, item.categoryEn, itemTaxText(item),
+      ...(item.tagsZh || []), ...(item.tagsEn || []), ...(item.formats || [])
+    ].join(' ').toLowerCase();
+    return hay.includes(q);
   }
 
   function getFiltered() {
-    const q = query.trim().toLowerCase();
     const filtered = catalog.filter((item) => {
-      if (favOnly && !favorites.has(item.id)) return false;
-      if (typeFilter !== 'all' && item.type !== typeFilter) return false;
-      if (catFilter !== 'all' && !itemMatchesCat(item, catFilter)) return false;
-      if (sourceFilter !== 'all' && item.source !== sourceFilter) return false;
-      if (polyFilter !== 'all' && item.polyTier !== polyFilter) return false;
-      if (engineFilter !== 'all' && !(item.engines || []).includes(engineFilter)) return false;
-      if (licenseFilter === 'cc0' && !item.strictCC0) return false;
-      if (licenseFilter === 'commercial' && !item.strictCC0 && item.licenseTier !== 'custom-cc0') return false;
-      if (!q) return true;
-      const hay = [
-        item.nameZh, item.nameEn, item.descZh, item.descEn,
-        item.source, item.categoryZh, item.categoryEn,
-        ...(item.tagsZh || []), ...(item.tagsEn || []), ...(item.formats || [])
-      ].join(' ').toLowerCase();
-      return hay.includes(q);
+      if (!matchesBaseFilters(item)) return false;
+      const sec = item.section || item.type;
+      if (typeFilter !== 'all' && sec !== typeFilter) return false;
+      if (catFilter !== 'all' && item.catKey !== catFilter) return false;
+      if (subCatFilter !== 'all' && item.subCatKey !== subCatFilter) return false;
+      return true;
     });
 
     if (sortMode === 'newest') {
@@ -284,11 +348,20 @@
 
     const selType = $('selType');
     if (selType) {
-      selType.options[0].textContent = t.allTypes;
-      selType.options[1].textContent = t.models;
-      selType.options[2].textContent = t.kits;
-      selType.options[3].textContent = t.chars;
-      if (selType.options[4]) selType.options[4].textContent = t.surfaces;
+      const opts = [
+        ['all', t.allTypes],
+        ['model', t.models],
+        ['plant', t.plants],
+        ['kit', t.kits],
+        ['character', t.chars],
+        ['texture', t.surfaces]
+      ];
+      opts.forEach(([val, text], idx) => {
+        if (selType.options[idx]) {
+          selType.options[idx].value = val;
+          selType.options[idx].textContent = text;
+        }
+      });
     }
     const selPoly = $('selPoly');
     if (selPoly) {
@@ -320,6 +393,25 @@
     });
   }
 
+  function computeTaxonomyCounts() {
+    const secCounts = new Map();
+    const catCounts = new Map();
+    const subCounts = new Map();
+    for (const item of catalog) {
+      const sec = item.section || item.type;
+      secCounts.set(sec, (secCounts.get(sec) || 0) + 1);
+      if (item.catKey) {
+        const ck = `${sec}:${item.catKey}`;
+        catCounts.set(ck, (catCounts.get(ck) || 0) + 1);
+        if (item.subCatKey) {
+          const sk = `${ck}:${item.subCatKey}`;
+          subCounts.set(sk, (subCounts.get(sk) || 0) + 1);
+        }
+      }
+    }
+    return { secCounts, catCounts, subCounts };
+  }
+
   function renderSidebar() {
     const sub = $('sidebarSubtree');
     if (!sub) return;
@@ -329,42 +421,97 @@
     if ($('navCC0Count')) $('navCC0Count').textContent = catalog.filter((x) => x.strictCC0).length.toLocaleString();
     if ($('navFavCount')) $('navFavCount').textContent = favorites.size;
 
-    const entries = [
-      { kind: 'type', key: 'model', label: t.models },
-      { kind: 'type', key: 'kit', label: t.kits },
-      { kind: 'type', key: 'character', label: t.chars },
-      { kind: 'type', key: 'texture', label: t.surfaces },
-      ...CAT_GROUPS.map((g) => ({ kind: 'cat', key: g.key, label: lang === 'zh' ? g.zh : g.en })),
-      { kind: 'soon', key: 'hdri', label: t.hdriSoon }
+    const { secCounts, catCounts } = computeTaxonomyCounts();
+    const sections = taxonomy.length > 0 ? taxonomy : [
+      { key: 'model', en: t.models, zh: t.models, categories: [] },
+      { key: 'plant', en: t.plants, zh: t.plants, categories: [] },
+      { key: 'kit', en: t.kits, zh: t.kits, categories: [] },
+      { key: 'character', en: t.chars, zh: t.chars, categories: [] },
+      { key: 'texture', en: t.surfaces, zh: t.surfaces, categories: [] }
     ];
 
     sub.innerHTML = '';
-    entries.forEach((e) => {
+    const caretSvg = '<svg class="sub-caret" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+
+    sections.forEach((sec) => {
+      const hasCats = (sec.categories || []).length > 0;
+      const isExpanded = hasCats && expandedSections.has(sec.key);
+      const isSecActive = typeFilter === sec.key;
+      const secCount = secCounts.get(sec.key) || 0;
+
       const btn = document.createElement('button');
       btn.type = 'button';
-      const isAct = (e.kind === 'type' && typeFilter === e.key) || (e.kind === 'cat' && catFilter === e.key);
-      btn.className = `sub-item ${isAct ? 'active' : ''} ${e.kind === 'soon' ? 'soon' : ''}`;
-      btn.textContent = e.label;
-      if (e.kind !== 'soon') {
-        btn.onclick = () => {
-          favOnly = false;
-          sourceFilter = 'all';
-          if (e.kind === 'type') {
-            typeFilter = typeFilter === e.key ? 'all' : e.key;
-            catFilter = 'all';
+      btn.className = `sub-item ${isSecActive ? 'active' : ''} ${isExpanded ? 'expanded' : ''}`;
+      btn.innerHTML = `
+        <span class="sub-item-left">${hasCats ? caretSvg : '<span style="width:11px;display:inline-block"></span>'}<span>${lbl(sec)}</span></span>
+        <span class="sub-count">${secCount.toLocaleString()}</span>
+      `;
+      btn.onclick = () => {
+        favOnly = false;
+        sourceFilter = 'all';
+        if (typeFilter === sec.key && catFilter === 'all' && subCatFilter === 'all') {
+          // Clicking the already-selected top section toggles it closed and returns to All
+          expandedSections.delete(sec.key);
+          typeFilter = 'all';
+        } else {
+          typeFilter = sec.key;
+          catFilter = 'all';
+          subCatFilter = 'all';
+          if (hasCats) {
+            expandedSections = new Set([sec.key]);
           } else {
-            catFilter = catFilter === e.key ? 'all' : e.key;
-            typeFilter = 'all';
+            expandedSections.clear();
           }
-          syncSelects();
-          visibleCount = PAGE_SIZE;
-          $('sidebar')?.classList.remove('mobile-open');
-          renderSidebar();
-          renderGallery();
-        };
-      }
+        }
+        syncSelects();
+        visibleCount = PAGE_SIZE;
+        if (!hasCats) $('sidebar')?.classList.remove('mobile-open');
+        renderSidebar();
+        renderGallery();
+      };
       sub.appendChild(btn);
+
+      if (isExpanded) {
+        const branch = document.createElement('div');
+        branch.className = 'sub-branch';
+        sec.categories.forEach((cat) => {
+          const cnt = catCounts.get(`${sec.key}:${cat.key}`) || 0;
+          if (cnt === 0) return;
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          const isCatAct = typeFilter === sec.key && catFilter === cat.key;
+          cBtn.className = `sub-cat-btn ${isCatAct ? 'active' : ''}`;
+          cBtn.innerHTML = `<span>${lbl(cat)}</span><span class="sub-count">${cnt}</span>`;
+          cBtn.onclick = () => {
+            favOnly = false;
+            sourceFilter = 'all';
+            typeFilter = sec.key;
+            if (catFilter === cat.key) {
+              catFilter = 'all';
+              subCatFilter = 'all';
+            } else {
+              catFilter = cat.key;
+              subCatFilter = 'all';
+            }
+            expandedSections = new Set([sec.key]);
+            syncSelects();
+            visibleCount = PAGE_SIZE;
+            $('sidebar')?.classList.remove('mobile-open');
+            renderSidebar();
+            renderGallery();
+          };
+          branch.appendChild(cBtn);
+        });
+        sub.appendChild(branch);
+      }
     });
+
+    // HDRIs (Soon) — stays disabled as requested
+    const hdriBtn = document.createElement('button');
+    hdriBtn.type = 'button';
+    hdriBtn.className = 'sub-item soon';
+    hdriBtn.innerHTML = `<span class="sub-item-left"><span style="width:11px;display:inline-block"></span><span>${t.hdriSoon}</span></span>`;
+    sub.appendChild(hdriBtn);
 
     $('navHomeBtn')?.classList.toggle('active', isHomeView());
     $('navCC0Btn')?.classList.toggle('active', licenseFilter === 'cc0' && !favOnly);
@@ -393,6 +540,7 @@
           favOnly = false;
           typeFilter = 'all';
           catFilter = 'all';
+          subCatFilter = 'all';
           sourceFilter = sourceFilter === src ? 'all' : src;
           syncSelects();
           visibleCount = PAGE_SIZE;
@@ -414,6 +562,176 @@
     if ($('selSort')) $('selSort').value = sortMode;
   }
 
+  function renderSubcatBar() {
+    const bar = $('subcatBar');
+    if (!bar) return;
+    const t = COPY[lang];
+
+    if (typeFilter === 'all' || favOnly) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+
+    const sec = getSecObj(typeFilter);
+    if (!sec || !sec.categories || sec.categories.length === 0) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+
+    // Count items respecting active search / license / engine / poly / source filters
+    const baseMatched = catalog.filter((item) => matchesBaseFilters(item) && (item.section || item.type) === typeFilter);
+    bar.innerHTML = '';
+
+    if (catFilter === 'all') {
+      // Level-2 Megascans category pills right above grid (great for quick scanning & mobile)
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'subcat-pill active';
+      allBtn.innerHTML = `<span>${t.allPrefix} ${lbl(sec)}</span><span class="subcat-count">${baseMatched.length}</span>`;
+      bar.appendChild(allBtn);
+
+      let added = 0;
+      sec.categories.forEach((cat) => {
+        const cnt = baseMatched.filter((x) => x.catKey === cat.key).length;
+        if (cnt === 0) return;
+        added++;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'subcat-pill';
+        pill.innerHTML = `<span>${lbl(cat)}</span><span class="subcat-count">${cnt}</span>`;
+        pill.onclick = () => {
+          catFilter = cat.key;
+          subCatFilter = 'all';
+          expandedSections = new Set([typeFilter]);
+          visibleCount = PAGE_SIZE;
+          renderSidebar();
+          renderGallery();
+        };
+        bar.appendChild(pill);
+      });
+      bar.classList.toggle('hidden', added === 0);
+      return;
+    }
+
+    // Level-3 fine-grained Megascans subcategory pills inside the selected Category!
+    const cat = getCatObj(typeFilter, catFilter);
+    const subs = cat?.subs || [];
+    if (!cat || subs.length === 0) {
+      bar.classList.add('hidden');
+      bar.innerHTML = '';
+      return;
+    }
+
+    const catMatched = baseMatched.filter((x) => x.catKey === catFilter);
+    const allCatBtn = document.createElement('button');
+    allCatBtn.type = 'button';
+    allCatBtn.className = `subcat-pill ${subCatFilter === 'all' ? 'active' : ''}`;
+    allCatBtn.innerHTML = `<span>${t.allPrefix} ${lbl(cat)}</span><span class="subcat-count">${catMatched.length}</span>`;
+    allCatBtn.onclick = () => {
+      subCatFilter = 'all';
+      visibleCount = PAGE_SIZE;
+      renderGallery();
+    };
+    bar.appendChild(allCatBtn);
+
+    let added = 0;
+    subs.forEach((sub) => {
+      const cnt = catMatched.filter((x) => x.subCatKey === sub.key).length;
+      if (cnt === 0) return;
+      added++;
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = `subcat-pill ${subCatFilter === sub.key ? 'active' : ''}`;
+      pill.innerHTML = `<span>${lbl(sub)}</span><span class="subcat-count">${cnt}</span>`;
+      pill.onclick = () => {
+        subCatFilter = subCatFilter === sub.key ? 'all' : sub.key;
+        visibleCount = PAGE_SIZE;
+        renderGallery();
+      };
+      bar.appendChild(pill);
+    });
+    bar.classList.toggle('hidden', added === 0);
+  }
+
+  function renderGalleryHeading() {
+    const h = $('galleryTitle');
+    if (!h) return;
+    const t = COPY[lang];
+    h.innerHTML = '';
+
+    if (favOnly) {
+      h.textContent = t.favorites;
+      return;
+    }
+    if (sourceFilter !== 'all') {
+      h.textContent = sourceFilter;
+      return;
+    }
+    if (typeFilter === 'all') {
+      h.textContent = t.latestTitle;
+      return;
+    }
+
+    const sec = getSecObj(typeFilter);
+    const secLabel = sec ? lbl(sec) : typeFilter;
+
+    if (catFilter === 'all') {
+      h.textContent = secLabel;
+      return;
+    }
+
+    const cat = getCatObj(typeFilter, catFilter);
+    const catLabel = cat ? lbl(cat) : catFilter;
+
+    const secBtn = document.createElement('button');
+    secBtn.type = 'button';
+    secBtn.className = 'gallery-crumb-btn';
+    secBtn.textContent = secLabel;
+    secBtn.onclick = () => {
+      catFilter = 'all';
+      subCatFilter = 'all';
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
+    };
+    h.appendChild(secBtn);
+
+    const sep1 = document.createElement('span');
+    sep1.className = 'gallery-crumb-sep';
+    sep1.textContent = '/';
+    h.appendChild(sep1);
+
+    if (subCatFilter === 'all') {
+      const cur = document.createElement('span');
+      cur.textContent = catLabel;
+      h.appendChild(cur);
+      return;
+    }
+
+    const catBtn = document.createElement('button');
+    catBtn.type = 'button';
+    catBtn.className = 'gallery-crumb-btn';
+    catBtn.textContent = catLabel;
+    catBtn.onclick = () => {
+      subCatFilter = 'all';
+      visibleCount = PAGE_SIZE;
+      renderGallery();
+    };
+    h.appendChild(catBtn);
+
+    const sep2 = document.createElement('span');
+    sep2.className = 'gallery-crumb-sep';
+    sep2.textContent = '/';
+    h.appendChild(sep2);
+
+    const sub = getSubObj(typeFilter, catFilter, subCatFilter);
+    const curSub = document.createElement('span');
+    curSub.textContent = sub ? lbl(sub) : subCatFilter;
+    h.appendChild(curSub);
+  }
+
   function renderActiveChips() {
     const box = $('activeChips');
     if (!box) return;
@@ -423,12 +741,16 @@
     if (query.trim()) chips.push({ label: `"${query.trim()}"`, clear: () => { query = ''; if ($('searchInput')) $('searchInput').value = ''; } });
     if (favOnly) chips.push({ label: t.favorites, clear: () => { favOnly = false; } });
     if (typeFilter !== 'all') {
-      const map = { model: t.models, kit: t.kits, character: t.chars, texture: t.surfaces };
-      chips.push({ label: map[typeFilter] || typeFilter, clear: () => { typeFilter = 'all'; } });
+      const sec = getSecObj(typeFilter);
+      chips.push({ label: sec ? lbl(sec) : typeFilter, clear: () => { typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; expandedSections.clear(); } });
     }
     if (catFilter !== 'all') {
-      const g = CAT_GROUPS.find((x) => x.key === catFilter);
-      chips.push({ label: g ? (lang === 'zh' ? g.zh : g.en) : catFilter, clear: () => { catFilter = 'all'; } });
+      const cat = getCatObj(typeFilter, catFilter);
+      chips.push({ label: cat ? lbl(cat) : catFilter, clear: () => { catFilter = 'all'; subCatFilter = 'all'; } });
+    }
+    if (subCatFilter !== 'all') {
+      const sub = getSubObj(typeFilter, catFilter, subCatFilter);
+      chips.push({ label: sub ? lbl(sub) : subCatFilter, clear: () => { subCatFilter = 'all'; } });
     }
     if (sourceFilter !== 'all') chips.push({ label: sourceFilter, clear: () => { sourceFilter = 'all'; } });
     if (polyFilter !== 'all') {
@@ -471,9 +793,9 @@
     resetBtn.className = 'filter-chip-clear';
     resetBtn.textContent = t.clearAll;
     resetBtn.onclick = () => {
-      typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all';
+      typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; sourceFilter = 'all';
       polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
-      sortMode = 'popular'; favOnly = false; query = '';
+      sortMode = 'popular'; favOnly = false; query = ''; expandedSections.clear();
       if ($('searchInput')) $('searchInput').value = '';
       syncSelects();
       visibleCount = PAGE_SIZE;
@@ -492,6 +814,8 @@
     const slice = items.slice(0, visibleCount);
 
     writeStateToUrl();
+    renderGalleryHeading();
+    renderSubcatBar();
     renderActiveChips();
 
     // Show cinematic Hero + 3 Photographic Collections on Home (just like classic Megascans!)
@@ -499,18 +823,6 @@
     $('homeShowcase')?.classList.toggle('hidden', !showShowcase);
     $('btnClearSearch')?.classList.toggle('hidden', !query.trim());
 
-    let heading = t.latestTitle;
-    if (favOnly) heading = t.favorites;
-    else if (sourceFilter !== 'all') heading = sourceFilter;
-    else if (catFilter !== 'all') {
-      const g = CAT_GROUPS.find((x) => x.key === catFilter);
-      heading = g ? (lang === 'zh' ? g.zh : g.en) : heading;
-    } else if (typeFilter === 'model') heading = t.models;
-    else if (typeFilter === 'kit') heading = t.kits;
-    else if (typeFilter === 'character') heading = t.chars;
-    else if (typeFilter === 'texture') heading = t.surfaces;
-
-    if ($('galleryTitle')) $('galleryTitle').textContent = heading;
     if ($('galleryCount')) $('galleryCount').textContent = t.countFmt(slice.length, items.length);
 
     grid.innerHTML = '';
@@ -599,6 +911,14 @@
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
+    const secObj = getSecObj(item.section || item.type);
+    const catObj = item.catKey ? getCatObj(item.section || item.type, item.catKey) : null;
+    const subObj = (item.catKey && item.subCatKey) ? getSubObj(item.section || item.type, item.catKey, item.subCatKey) : null;
+    const crumbParts = [];
+    if (secObj) crumbParts.push(`<button type="button" data-jump-sec="${secObj.key}">${lbl(secObj)}</button>`);
+    if (catObj) crumbParts.push(`<span>›</span><button type="button" data-jump-sec="${secObj.key}" data-jump-cat="${catObj.key}">${lbl(catObj)}</button>`);
+    if (subObj) crumbParts.push(`<span>›</span><button type="button" data-jump-sec="${secObj.key}" data-jump-cat="${catObj.key}" data-jump-sub="${subObj.key}">${lbl(subObj)}</button>`);
+
     selectedId = item.id;
     writeStateToUrl();
     panel.classList.remove('hidden');
@@ -612,6 +932,7 @@
       </div>
       <div class="inspector-body">
         <div>
+          ${crumbParts.length ? `<div class="inspector-crumb">${crumbParts.join('')}</div>` : ''}
           <h2 style="margin:0 0 3px;font-size:16px;font-weight:700;color:#fff">${lang === 'zh' ? item.nameZh : item.nameEn}</h2>
           <div class="mono" style="font-size:11px;color:#7d7d7d">${item.nameEn}</div>
           <p style="margin:8px 0 0;font-size:12.5px;color:#a8a8a8">${lang === 'zh' ? item.descZh : item.descEn}</p>
@@ -646,6 +967,21 @@
         </div>
       </div>
     `;
+
+    panel.querySelectorAll('[data-jump-sec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        favOnly = false;
+        sourceFilter = 'all';
+        typeFilter = btn.dataset.jumpSec || 'all';
+        catFilter = btn.dataset.jumpCat || 'all';
+        subCatFilter = btn.dataset.jumpSub || 'all';
+        expandedSections = typeFilter !== 'all' ? new Set([typeFilter]) : new Set();
+        syncSelects();
+        visibleCount = PAGE_SIZE;
+        renderSidebar();
+        renderGallery();
+      });
+    });
 
     const insImg = panel.querySelector('.inspector-preview img');
     if (insImg && item.thumbnailUrl) {
@@ -771,6 +1107,9 @@
         if (catRes.ok) {
           const data = await catRes.json();
           catalog = data.items || [];
+          taxonomy = data.taxonomy || [];
+          legacyAliases = data.legacyAliases || {};
+          buildTaxonomyIndex();
         }
       }
     } catch (err) {
@@ -817,9 +1156,9 @@
     });
 
     const resetToHome = () => {
-      typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all';
+      typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; sourceFilter = 'all';
       polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
-      sortMode = 'popular'; favOnly = false; query = '';
+      sortMode = 'popular'; favOnly = false; query = ''; expandedSections.clear();
       if ($('searchInput')) $('searchInput').value = '';
       syncSelects();
       visibleCount = PAGE_SIZE;
@@ -855,7 +1194,15 @@
       renderGallery();
     });
 
-    $('selType')?.addEventListener('change', (e) => { typeFilter = e.target.value; catFilter = 'all'; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
+    $('selType')?.addEventListener('change', (e) => {
+      typeFilter = e.target.value;
+      catFilter = 'all';
+      subCatFilter = 'all';
+      expandedSections = typeFilter !== 'all' ? new Set([typeFilter]) : new Set();
+      visibleCount = PAGE_SIZE;
+      renderSidebar();
+      renderGallery();
+    });
     $('selPoly')?.addEventListener('change', (e) => { polyFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
     $('selLicense')?.addEventListener('change', (e) => { licenseFilter = e.target.value; visibleCount = PAGE_SIZE; renderSidebar(); renderGallery(); });
     $('selEngine')?.addEventListener('change', (e) => { engineFilter = e.target.value; visibleCount = PAGE_SIZE; renderGallery(); });
@@ -883,11 +1230,12 @@
     document.querySelectorAll('[data-collection]').forEach((el) => {
       el.addEventListener('click', () => {
         const c = el.dataset.collection;
-        typeFilter = 'all'; catFilter = 'all'; sourceFilter = 'all'; polyFilter = 'all'; favOnly = false;
-        if (c === 'hero') catFilter = 'props';
-        else if (c === 'blender') typeFilter = 'character';
-        else if (c === 'gamekits') typeFilter = 'kit';
-        else if (c === 'nature') typeFilter = 'texture';
+        typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; sourceFilter = 'all'; polyFilter = 'all'; favOnly = false;
+        if (c === 'hero') { typeFilter = 'model'; catFilter = 'industrial'; }
+        else if (c === 'blender') { typeFilter = 'character'; }
+        else if (c === 'gamekits') { typeFilter = 'kit'; }
+        else if (c === 'nature') { typeFilter = 'texture'; }
+        expandedSections = typeFilter !== 'all' ? new Set([typeFilter]) : new Set();
         syncSelects();
         visibleCount = PAGE_SIZE;
         renderSidebar();

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TAXONOMY_SECTIONS } from './taxonomy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -14,6 +15,14 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function lookupTaxLabels(item) {
+  const secKey = item.section || item.type;
+  const sec = TAXONOMY_SECTIONS.find((s) => s.key === secKey);
+  const cat = sec?.categories?.find((c) => c.key === item.catKey);
+  const sub = cat?.subs?.find((s) => s.key === item.subCatKey);
+  return { sec, cat, sub };
+}
+
 const ICONS = {
   home: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>',
   globe: '<svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
@@ -25,6 +34,27 @@ const ICONS = {
 };
 
 const SEO_CATEGORIES = [
+  // ---- Top-Level Sections ----
+  {
+    slug: 'surfaces',
+    query: 'type=texture',
+    titleEn: 'Free CC0 PBR Surfaces & Textures (Up to 8K)',
+    titleZh: '免費 CC0 PBR 材質與實拍貼圖（最高 8K）',
+    descEn: 'Seamless 8K PBR surfaces from Poly Haven and ambientCG plus public-domain 2D photo textures — zero login, commercial-safe CC0.',
+    descZh: '匯集 Poly Haven、ambientCG 最高 8K 無縫 PBR 材質組，以及 Texture Ninja 2D 實拍貼圖照片，全站免登入可商用免署名。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.section === 'texture'
+  },
+  {
+    slug: '3d-plants',
+    query: 'type=plant',
+    titleEn: 'Free CC0 3D Plants, Trees & Foliage Scans',
+    titleZh: '免費 CC0 3D 植物、樹木、草叢與枯木掃描',
+    descEn: 'Megascans-style 3D plants, trees, saplings, potted flowers, grass tufts, moss, logs, and stumps with 8K PBR textures — zero login CC0.',
+    descZh: '免登入直載 8K 寫實樹木、樹苗、灌木蕨類、盆栽花卉、苔蘚草叢與枯木樹樁 3D 掃描資產。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.section === 'plant'
+  },
   {
     slug: 'game-kits',
     query: 'type=kit',
@@ -33,7 +63,7 @@ const SEO_CATEGORIES = [
     descEn: 'Modular low-poly dungeon, city, space, medieval, and survival 3D game kits with zero login and commercial-safe CC0 licenses.',
     descZh: '免登入直載低面數模組化地牢、城市、太空、中世紀與生存遊戲 3D 套件，全數可商用免署名。',
     cover: 'images/col_gamekits.jpg',
-    matchFn: (item) => item.type === 'kit'
+    matchFn: (item) => item.section === 'kit'
   },
   {
     slug: 'characters',
@@ -43,98 +73,223 @@ const SEO_CATEGORIES = [
     descEn: 'Rigged & animated low-poly characters, monsters, adventurers, and Blender Studio quad anatomy base meshes under CC0.',
     descZh: '含骨架動畫的風格化怪物、冒險者角色與 Blender 官方四邊面人體雕刻底模，免登入免費商用。',
     cover: 'images/col_blender.jpg',
-    matchFn: (item) => item.type === 'character'
+    matchFn: (item) => item.section === 'character'
   },
+
+  // ---- Fine-Grained 3D Model Categories ----
   {
-    slug: 'surfaces',
-    query: 'type=texture',
-    titleEn: 'Free CC0 PBR Textures & 2D Surface Materials (8K)',
-    titleZh: '免費 CC0 PBR 材質與 2D 實拍貼圖（最高 8K）',
-    descEn: 'Seamless 8K PBR textures from Poly Haven and ambientCG plus public-domain 2D photo textures from Texture Ninja — zero login, commercial-safe CC0.',
-    descZh: '匯集 Poly Haven、ambientCG 最高 8K 無縫 PBR 材質組，以及 Texture Ninja 2D 實拍貼圖照片，全站免登入可商用免署名。',
-    cover: 'images/col_nature.jpg',
-    matchFn: (item) => item.type === 'texture'
-  },
-  {
-    slug: 'weapons-scifi',
-    query: 'cat=weapons_scifi',
-    titleEn: 'Free CC0 3D Weapons, Guns & Sci-Fi Props',
-    titleZh: '免費 CC0 3D 武器、槍械與科幻道具',
-    descEn: 'Handmade zero-login CC0 firearms, melee weapons, blasters, modular sci-fi stations, and cyberpunk props for Blender and indie games.',
-    descZh: '免登入直載手工建模冷兵器、槍械、科幻基地與賽博龐克道具，支援 FBX / GLB / BLEND。',
-    cover: 'images/col_scifi_weapons.jpg',
-    matchFn: (item) => matchesKeywords(item, ['weapon', 'gun', 'melee', 'firearm', 'scifi', 'sci-fi', 'electronic', 'gadget', 'sword', 'knife', 'axe', 'katana', 'rifle', 'space', 'spaceship', 'blaster', 'cyberpunk', '武器', '科幻', '槍械', '冷兵器', '太空', '賽博龐克'])
+    slug: 'furniture',
+    query: 'type=model&cat=furniture',
+    titleEn: 'Free CC0 3D Furniture & Interior Models',
+    titleZh: '免費 CC0 3D 家具與室內設計模型',
+    descEn: 'Seating, sofas, tables, cabinets, shelves, and beds with clean quad topology and PBR textures for Blender and Unreal.',
+    descZh: '沙發、椅子、餐桌、櫥櫃、層架與床組 3D 模型，支援 Blender 與 Unreal 室內設計與遊戲場景。',
+    cover: 'images/col_blender.jpg',
+    matchFn: (item) => item.section === 'model' && item.catKey === 'furniture'
   },
   {
     slug: 'museum-scans',
-    query: 'cat=museum_scans',
-    titleEn: 'Free CC0 Museum Sculpture 3D Scans (STL / GLB)',
-    titleZh: '免費 CC0 博物館古典雕像 3D 掃描檔',
+    query: 'type=model&cat=historical',
+    titleEn: 'Free CC0 Museum Sculpture & Historical 3D Scans',
+    titleZh: '免費 CC0 博物館古典雕像與文物 3D 掃描檔',
     descEn: 'High-resolution Public Domain CC0 3D scans of museum marble & bronze sculptures, fossils, and historical artifacts ready for Blender and 3D printing.',
     descZh: '匯集全球博物館公眾領域古典雕像、浮雕與化石高精度 3D 掃描檔，免登入直載 STL / GLB。',
     cover: 'images/col_museum_scans.jpg',
-    matchFn: (item) => matchesKeywords(item, ['museum', 'sculpture', 'statue', 'fossil', 'artifact', 'smithsonian', '雕像', '博物館', '化石', '文物'])
-  },
-  {
-    slug: 'furniture',
-    query: 'cat=furniture',
-    titleEn: 'Free CC0 3D Furniture & Interior Models for Blender',
-    titleZh: '免費 CC0 3D 家具與室內設計模型（Blender 專用）',
-    descEn: 'Photorealistic & stylized 3D chairs, sofas, tables, lamps, cabinets, and interior archviz models with up to 8K PBR textures.',
-    descZh: '寫實與低面數沙發、扶手椅、餐桌、燈具、櫥櫃與室內佈景模型，最高支援 8K PBR 貼圖。',
-    cover: 'images/col_blender.jpg',
-    matchFn: (item) => matchesKeywords(item, ['furniture', 'seating', 'chair', 'table', 'sofa', 'desk', 'interior', '家具', '椅子', '沙發', '室內'])
-  },
-  {
-    slug: 'nature',
-    query: 'cat=nature',
-    titleEn: 'Free CC0 3D Plants, Trees & Nature Assets',
-    titleZh: '免費 CC0 3D 植物、樹木與自然生態資產',
-    descEn: 'Photoreal 8K scanned foliage and stylized low-poly trees, grass, flowers, and forest packs for Blender, Unity, and Godot.',
-    descZh: '包含 8K 寫實植物掃描與風格化低面數森林、花草、蘑菇與地形套件，免署名可商用。',
-    cover: 'images/col_nature.jpg',
-    matchFn: (item) => matchesKeywords(item, ['nature', 'plants', 'trees', 'grass', 'fern', 'flower', '自然', '植物', '森林', '草叢', '樹木'])
-  },
-  {
-    slug: 'architecture',
-    query: 'cat=architecture',
-    titleEn: 'Free CC0 3D Architecture, Dungeon & City Assets',
-    titleZh: '免費 CC0 3D 建築、地牢與城市街景模型',
-    descEn: 'Modular castles, medieval villages, commercial city blocks, retro PS1 streets, and dungeon kits ready for game engines.',
-    descZh: '模組化城堡、中世紀村莊、現代街景、復古 PS1 城市與地牢場景套件，直接匯入遊戲引擎。',
-    cover: 'images/col_gamekits.jpg',
-    matchFn: (item) => matchesKeywords(item, ['architecture', 'dungeon', 'city', 'building', 'modular', 'factory', 'medieval', 'castle', 'village', 'town', 'graveyard', '建築', '地牢', '城市', '模組化', '中世紀', '城堡', '村莊'])
+    matchFn: (item) => item.section === 'model' && item.catKey === 'historical'
   },
   {
     slug: 'props',
-    query: 'cat=props',
-    titleEn: 'Free CC0 3D Props, Food & Industrial Models',
-    titleZh: '免費 CC0 3D 場景道具、飲食與工業物件',
-    descEn: 'Industrial warehouse props, tools, food & drink models, barrels, lanterns, and everyday decor assets with zero login required.',
-    descZh: '工廠倉庫道具、工具、飲食料理、燈籠與日常擺飾 3D 模型，全站免登入免費下載。',
+    query: 'type=model&cat=industrial',
+    titleEn: 'Free CC0 3D Industrial, Tools & Workshop Models',
+    titleZh: '免費 CC0 3D 工業設備、手工具與工坊道具',
+    descEn: 'Hand tools, power tools, workshop equipment, industrial pipes, electrical boxes, and safety props — zero login CC0.',
+    descZh: '手工具、電動工具、工坊設備、工業管線、配電箱與警示道具 3D 模型，免登入直載。',
     cover: 'images/hero_banner.jpg',
-    matchFn: (item) => matchesKeywords(item, ['props', 'decorative', 'tools', 'containers', 'kitchen', 'books', 'barrel', 'lantern', 'food', 'drinks', 'industrial', '道具', '裝飾', '書籍', '食物', '飲料', '工業'])
+    matchFn: (item) => item.section === 'model' && item.catKey === 'industrial'
+  },
+  {
+    slug: 'food-kitchen',
+    query: 'type=model&cat=food',
+    titleEn: 'Free CC0 3D Food, Fruit & Kitchen Models',
+    titleZh: '免費 CC0 3D 食物、蔬果與廚房餐具模型',
+    descEn: 'Photoscanned 3D bread, pastries, fruits, produce, cookware, tableware, and drink models under CC0 with zero login.',
+    descZh: '實物掃描麵包、甜點、蔬果、鍋具、餐具與飲品 3D 模型，免登入免費商用。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'model' && item.catKey === 'food'
+  },
+  {
+    slug: 'lighting',
+    query: 'type=model&cat=lighting',
+    titleEn: 'Free CC0 3D Lighting, Lamps & Lantern Models',
+    titleZh: '免費 CC0 3D 燈具、吊燈、街燈與提燈模型',
+    descEn: 'Chandeliers, modern lamps, lanterns, flashlights, street lights, and candles ready for Blender Cycles & Unreal Engine.',
+    descZh: '吊燈、現代立燈、提燈、手電筒、街燈與蠟燭 3D 模型，支援 Blender 與遊戲引擎。',
+    cover: 'images/col_blender.jpg',
+    matchFn: (item) => item.section === 'model' && item.catKey === 'lighting'
+  },
+  {
+    slug: 'containers',
+    query: 'type=model&cat=containers',
+    titleEn: 'Free CC0 3D Containers, Crates, Barrels & Bottles',
+    titleZh: '免費 CC0 3D 容器、木箱、油桶與瓶罐模型',
+    descEn: 'Wooden crates, cardboard boxes, metal barrels, jerrycans, spray cans, and storage baskets for game environments.',
+    descZh: '木箱、紙箱、鐵油桶、油壺、噴漆罐與提籃等遊戲環境必備儲物道具 3D 模型。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'model' && item.catKey === 'containers'
+  },
+  {
+    slug: 'electronics',
+    query: 'type=model&cat=electronics',
+    titleEn: 'Free CC0 3D Electronics, Audio & Appliance Models',
+    titleZh: '免費 CC0 3D 電子儀器、音響與家電模型',
+    descEn: 'Cameras, TVs, Hi-Fi systems, vintage radios, lab instruments, home appliances, and clocks with PBR textures.',
+    descZh: '相機、電視、音響、復古收音機、實驗儀器、家電與時鐘 3D 模型，附帶 PBR 貼圖。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'model' && item.catKey === 'electronics'
   },
   {
     slug: 'rocks',
-    query: 'cat=rocks',
-    titleEn: 'Free CC0 3D Rocks, Boulders & Ground Scans',
-    titleZh: '免費 CC0 3D 岩石、巨石與地形掃描模型',
-    descEn: 'Photogrammetry rock formations, mossy boulders, stones, and cliff assets with PBR textures for realistic environments.',
-    descZh: '高精細寫實岩石、巨石、碎石與懸崖 3D 掃描模型，附帶 PBR 貼圖支援 Blender 與 Unreal。',
+    query: 'type=model&cat=nature_rock',
+    titleEn: 'Free CC0 3D Rocks, Boulders & Cliff Scans',
+    titleZh: '免費 CC0 3D 岩石、巨石與峭壁掃描模型',
+    descEn: 'Photogrammetry rock formations, mossy boulders, stone sets, and coastal cliffs with up to 8K PBR textures.',
+    descZh: '高精細寫實岩石、巨石、青苔石組與海岸峭壁 3D 掃描模型，支援 Blender 與 Unreal。',
     cover: 'images/col_nature.jpg',
-    matchFn: (item) => matchesKeywords(item, ['rocks', 'boulder', 'stone', 'cliff', 'ground', '岩石', '巨石', '地形'])
+    matchFn: (item) => item.section === 'model' && item.catKey === 'nature_rock'
+  },
+  {
+    slug: 'nature',
+    query: 'type=plant',
+    titleEn: 'Free CC0 3D Plants, Trees & Nature Assets',
+    titleZh: '免費 CC0 3D 植物、樹木與自然生態資產',
+    descEn: 'Photoreal 8K scanned foliage, trees, ferns, moss, logs, and stylized nature packs for Blender, Unity, and Godot.',
+    descZh: '包含 8K 寫實植物掃描、樹木、蕨類、苔蘚枯木與自然套件，免署名可商用。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.section === 'plant' || (item.section === 'kit' && item.catKey === 'kit_nature')
+  },
+  {
+    slug: 'weapons-scifi',
+    query: 'type=kit&cat=kit_scifi',
+    titleEn: 'Free CC0 3D Weapons, Guns & Sci-Fi Assets',
+    titleZh: '免費 CC0 3D 武器、槍械與科幻資產',
+    descEn: 'Zero-login CC0 swords, firearms, blasters, modular sci-fi stations, and cyberpunk props for Blender and indie games.',
+    descZh: '免登入直載冷兵器、槍械、科幻基地與賽博龐克道具套件，支援 FBX / GLB / BLEND。',
+    cover: 'images/col_scifi_weapons.jpg',
+    matchFn: (item) => (item.section === 'model' && item.catKey === 'weapons') || (item.section === 'kit' && item.catKey === 'kit_scifi')
+  },
+  {
+    slug: 'architecture',
+    query: 'type=model&cat=architecture',
+    titleEn: 'Free CC0 3D Architecture, Doors, Facades & Dungeons',
+    titleZh: '免費 CC0 3D 建築結構、門窗、立面與地牢套件',
+    descEn: 'Modular building facades, castle doors, gates, windows, piers, and low-poly medieval & city kits.',
+    descZh: '模組化建築立面、城堡大門、鐵閘門、捲門窗戶與中世紀／城市場景套件。',
+    cover: 'images/col_gamekits.jpg',
+    matchFn: (item) => (item.section === 'model' && item.catKey === 'architecture') || (item.section === 'kit' && (item.catKey === 'kit_architecture' || item.catKey === 'kit_city'))
+  },
+
+  // ---- Fine-Grained Megascans PBR Surface Categories ----
+  {
+    slug: 'brick-textures',
+    query: 'type=texture&cat=brick',
+    titleEn: 'Free CC0 Brick & Block PBR Textures (8K)',
+    titleZh: '免費 CC0 紅磚、水泥磚與石磚 PBR 材質（8K）',
+    descEn: 'Seamless clay brick, concrete blocks, interlocking pavers, and stone ashlar PBR texture sets with diffuse, normal, roughness & displacement.',
+    descZh: '無縫紅磚、黏土磚、水泥連鎖磚與砌石 PBR 材質貼圖，免登入下載最高 8K 解析度。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'brick'
+  },
+  {
+    slug: 'wood-textures',
+    query: 'type=texture&cat=wood',
+    titleEn: 'Free CC0 Wood, Planks & Veneer PBR Textures (8K)',
+    titleZh: '免費 CC0 木材、木板、木皮與木地板 PBR 材質',
+    descEn: 'Seamless wood planks, oak & walnut veneer, herringbone parquet wood floors, and weathered timber PBR materials.',
+    descZh: '無縫木板條板、橡木胡桃木皮、人字拼木地板與風化木材 PBR 材質，免署名可商用。',
+    cover: 'images/col_blender.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'wood'
+  },
+  {
+    slug: 'concrete-textures',
+    query: 'type=texture&cat=concrete',
+    titleEn: 'Free CC0 Concrete & Cast Wall PBR Textures (8K)',
+    titleZh: '免費 CC0 混凝土與清水模水泥 PBR 材質',
+    descEn: 'Cast concrete floors, weathered industrial walls, and exposed aggregate PBR texture packs for Blender and Unreal.',
+    descZh: '清水模澆築水泥牆、磨損水泥地與露骨料混凝土 PBR 材質貼圖，免登入直載。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'concrete'
+  },
+  {
+    slug: 'stone-textures',
+    query: 'type=texture&cat=stone',
+    titleEn: 'Free CC0 Stone, Cobblestone & Paving PBR Textures',
+    titleZh: '免費 CC0 石材、鵝卵石與鋪路石 PBR 材質',
+    descEn: 'Cobblestone streets, castle rubble walls, slate slabs, flagstones, and paving stone PBR materials under CC0.',
+    descZh: '鵝卵石路面、城堡亂石牆、板岩石板與人行道鋪路石 PBR 材質組。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'stone'
+  },
+  {
+    slug: 'ground-textures',
+    query: 'type=texture&cat=ground',
+    titleEn: 'Free CC0 Ground, Soil, Mud & Forest Floor PBR Textures',
+    titleZh: '免費 CC0 泥土、森林落葉與岩地地表 PBR 材質',
+    descEn: 'Seamless soil, mud, leaf litter forest floor, rocky trails, and lunar regolith terrain PBR textures.',
+    descZh: '無縫泥土、泥濘、森林落葉、碎石步道與荒地地形 PBR 貼圖，適用地形混合材質。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.section === 'texture' && (item.catKey === 'ground' || item.catKey === 'gravel_sand')
+  },
+  {
+    slug: 'metal-textures',
+    query: 'type=texture&cat=metal',
+    titleEn: 'Free CC0 Metal, Rust & Corrugated Steel PBR Textures',
+    titleZh: '免費 CC0 金屬、浪板、鋼板與鏽蝕 PBR 材質',
+    descEn: 'Corrugated iron, diamond plate, metal grating, rusted steel, brushed sheets, and painted cladding PBR maps.',
+    descZh: '金屬浪板、花紋鋼板、工業格柵、鏽蝕鐵皮與金屬包板 PBR 材質貼圖。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'metal'
+  },
+  {
+    slug: 'fabric-textures',
+    query: 'type=texture&cat=fabric',
+    titleEn: 'Free CC0 Fabric, Leather, Denim & Carpet PBR Textures',
+    titleZh: '免費 CC0 布料、皮革、丹寧與地毯 PBR 材質',
+    descEn: 'Woven cloth, knit textiles, upholstery leather, denim, velvet, and carpet PBR materials with micro-detail normals.',
+    descZh: '平織布料、針織紋理、沙發皮革、丹寧布、絨布與地毯 PBR 材質組。',
+    cover: 'images/col_blender.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'fabric'
+  },
+  {
+    slug: 'plaster-textures',
+    query: 'type=texture&cat=plaster',
+    titleEn: 'Free CC0 Plaster, Stucco & Building Facade PBR Textures',
+    titleZh: '免費 CC0 灰泥、粉刷牆面與建築立面 PBR 材質',
+    descEn: 'Bare plaster, painted stucco, distressed brick-under-plaster walls, and modular building facades under CC0.',
+    descZh: '原始灰泥、上漆牆面、斑駁紅磚灰泥與建築外牆立面 PBR 材質貼圖。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'plaster'
+  },
+  {
+    slug: 'tile-textures',
+    query: 'type=texture&cat=tile',
+    titleEn: 'Free CC0 Tile, Terracotta & Roofing PBR Textures',
+    titleZh: '免費 CC0 磁磚、陶土磚與屋瓦 PBR 材質',
+    descEn: 'Glazed interior tiles, terracotta floors, roofing tiles, terrazzo, and porcelain PBR materials.',
+    descZh: '釉面地磚、陶土紅磚、屋瓦、磨石子與瓷面 PBR 材質，全數免登入 CC0。',
+    cover: 'images/col_blender.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'tile'
+  },
+  {
+    slug: 'asphalt-textures',
+    query: 'type=texture&cat=asphalt',
+    titleEn: 'Free CC0 Asphalt & Road PBR Textures (8K)',
+    titleZh: '免費 CC0 柏油路與馬路標線 PBR 材質',
+    descEn: 'Worn asphalt roads, cracked pavement, tire tracks, and road markings PBR textures for urban scenes.',
+    descZh: '磨損柏油路面、裂縫馬路、輪痕與道路標線 PBR 材質貼圖。',
+    cover: 'images/hero_banner.jpg',
+    matchFn: (item) => item.section === 'texture' && item.catKey === 'asphalt'
   }
 ];
-
-function matchesKeywords(item, keywords) {
-  const hay = [
-    item.categoryZh, item.categoryEn,
-    ...(item.tagsZh || []), ...(item.tagsEn || []),
-    item.nameEn, item.nameZh
-  ].join(' ').toLowerCase();
-  return keywords.some((kw) => hay.includes(kw));
-}
 
 function getItemFallbackPath(item) {
   const src = esc(item.source || 'CC0Haven');
@@ -151,11 +306,12 @@ function findRelatedItems(target, allItems, limit = 6) {
   for (const cand of allItems) {
     if (cand.id === target.id) continue;
     let score = 0;
-    if (cand.type === target.type) score += 2;
-    if (cand.categoryEn && cand.categoryEn === target.categoryEn) score += 4;
-    if (cand.source === target.source) score += 1.5;
+    if (cand.section && cand.section === target.section) score += 3;
+    if (cand.catKey && cand.catKey === target.catKey) score += 6;
+    if (cand.subCatKey && cand.subCatKey === target.subCatKey) score += 5;
+    if (cand.source === target.source) score += 1;
     for (const tag of cand.tagsEn || []) {
-      if (targetTags.has(String(tag).toLowerCase())) score += 2;
+      if (targetTags.has(String(tag).toLowerCase())) score += 1.5;
     }
     if (cand.thumbnailUrl) score += 0.5;
     if (score > 0) scored.push({ cand, score });
@@ -294,10 +450,11 @@ function catalogMainHtml(basePrefix, lang, catalog) {
     <div class="filter-select-wrap">
       <select id="selType" class="flat-select" aria-label="Type">
         <option value="all">All Types</option>
-        <option value="model">3D Models</option>
+        <option value="model">3D Assets</option>
+        <option value="plant">3D Plants</option>
         <option value="kit">Game Kits</option>
         <option value="character">Characters</option>
-        <option value="texture">PBR Surfaces</option>
+        <option value="texture">Surfaces</option>
       </select>
       ${ICONS.caret}
     </div>
@@ -399,6 +556,7 @@ function catalogMainHtml(basePrefix, lang, catalog) {
           <h2 id="galleryTitle" class="gallery-title"></h2>
           <span id="galleryCount" class="gallery-count mono"></span>
         </div>
+        <div id="subcatBar" class="subcat-bar hidden"></div>
         <div id="activeChips" class="active-chips hidden"></div>
         <div id="assetGrid" class="asset-grid"></div>
         <div id="loadMoreWrap" class="load-more-wrap hidden">
@@ -500,6 +658,18 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
       : '混合授權 · 請於原站篩選 CC0';
   const promptText = `Game-ready 3D model inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
+  const { sec: taxSec, cat: taxCat, sub: taxSub } = lookupTaxLabels(item);
+  const crumbLinks = [];
+  if (taxSec) {
+    crumbLinks.push(`<a href="../../index.html?type=${encodeURIComponent(taxSec.key)}" data-zh="${esc(taxSec.zh)}" data-en="${esc(taxSec.en)}">${esc(isEn ? taxSec.en : taxSec.zh)}</a>`);
+  }
+  if (taxSec && taxCat) {
+    crumbLinks.push(`<span>›</span><a href="../../index.html?type=${encodeURIComponent(taxSec.key)}&cat=${encodeURIComponent(taxCat.key)}" data-zh="${esc(taxCat.zh)}" data-en="${esc(taxCat.en)}">${esc(isEn ? taxCat.en : taxCat.zh)}</a>`);
+  }
+  if (taxSec && taxCat && taxSub) {
+    crumbLinks.push(`<span>›</span><a href="../../index.html?type=${encodeURIComponent(taxSec.key)}&cat=${encodeURIComponent(taxCat.key)}&sub=${encodeURIComponent(taxSub.key)}" data-zh="${esc(taxSub.zh)}" data-en="${esc(taxSub.en)}">${esc(isEn ? taxSub.en : taxSub.zh)}</a>`);
+  }
+
   return `
   <header class="search-header">
     <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
@@ -521,6 +691,7 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
 
       <div class="dark-panel" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px">
         <div>
+          ${crumbLinks.length ? `<div class="inspector-crumb">${crumbLinks.join('')}</div>` : ''}
           <div class="mono" style="font-size:11px;color:#8a8a8a;margin-bottom:4px">
             <a href="../../index.html?source=${encodeURIComponent(item.source)}" style="color:#a8a8a8">${esc(item.source)}</a> · ${esc(item.publishedAt || '')}
           </div>
