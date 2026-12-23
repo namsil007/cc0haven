@@ -67,6 +67,7 @@ jobs:
             data/threedscans_media_cache.json \
             data/threedscans_items_cache.json \
             data/blenderboom_items_cache.json \
+            data/ambientcg_items_cache.json \
             2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new assets found this week."

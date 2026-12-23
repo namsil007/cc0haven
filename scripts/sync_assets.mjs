@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchPolyHavenItems } from './sources/polyhaven.mjs';
 import { fetchThreeDScansItems } from './sources/threedscans.mjs';
 import { fetchBlenderBoomItems } from './sources/blenderboom.mjs';
+import { fetchAmbientCGItems } from './sources/ambientcg.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -15,6 +16,7 @@ const CACHE_PATH = path.join(ROOT, 'data/zh_translations_cache.json');
 const TDS_MEDIA_CACHE_PATH = path.join(ROOT, 'data/threedscans_media_cache.json');
 const TDS_ITEMS_CACHE_PATH = path.join(ROOT, 'data/threedscans_items_cache.json');
 const BB_ITEMS_CACHE_PATH = path.join(ROOT, 'data/blenderboom_items_cache.json');
+const ACG_ITEMS_CACHE_PATH = path.join(ROOT, 'data/ambientcg_items_cache.json');
 const CATALOG_PATH = path.join(ROOT, 'data/catalog.json');
 
 const REQUEST_HEADERS = {
@@ -144,8 +146,12 @@ async function main() {
   const cache = await readJsonSafe(CACHE_PATH, {});
 
   // Run modular API sources independently (errors in one source won't break others)
-  const [phItems, tdsItems, bbItems] = await Promise.all([
+  const [phItems, acgItems, tdsItems, bbItems] = await Promise.all([
     fetchPolyHavenItems(site?.sources?.polyhaven, { headers: REQUEST_HEADERS }),
+    fetchAmbientCGItems(site?.sources?.ambientcg, {
+      headers: REQUEST_HEADERS,
+      itemsCachePath: ACG_ITEMS_CACHE_PATH
+    }),
     fetchThreeDScansItems(site?.sources?.threedscans, {
       headers: REQUEST_HEADERS,
       mediaCachePath: TDS_MEDIA_CACHE_PATH,
@@ -157,7 +163,7 @@ async function main() {
     })
   ]);
 
-  const fetchedItems = [...phItems, ...tdsItems, ...bbItems];
+  const fetchedItems = [...phItems, ...acgItems, ...tdsItems, ...bbItems];
 
   // Optional LLM delta translation for uncached items
   const uncached = fetchedItems.filter((item) => !cache[item.id]);

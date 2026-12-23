@@ -46,6 +46,16 @@ const SEO_CATEGORIES = [
     matchFn: (item) => item.type === 'character'
   },
   {
+    slug: 'surfaces',
+    query: 'type=texture',
+    titleEn: 'Free CC0 PBR Textures & 2D Surface Materials (8K)',
+    titleZh: '免費 CC0 PBR 材質與 2D 實拍貼圖（最高 8K）',
+    descEn: 'Seamless 8K PBR textures from Poly Haven and ambientCG plus public-domain 2D photo textures from Texture Ninja — zero login, commercial-safe CC0.',
+    descZh: '匯集 Poly Haven、ambientCG 最高 8K 無縫 PBR 材質組，以及 Texture Ninja 2D 實拍貼圖照片，全站免登入可商用免署名。',
+    cover: 'images/col_nature.jpg',
+    matchFn: (item) => item.type === 'texture'
+  },
+  {
     slug: 'weapons-scifi',
     query: 'cat=weapons_scifi',
     titleEn: 'Free CC0 3D Weapons, Guns & Sci-Fi Props',
@@ -287,6 +297,7 @@ function catalogMainHtml(basePrefix, lang, catalog) {
         <option value="model">3D Models</option>
         <option value="kit">Game Kits</option>
         <option value="character">Characters</option>
+        <option value="texture">PBR Surfaces</option>
       </select>
       ${ICONS.caret}
     </div>

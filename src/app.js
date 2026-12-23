@@ -36,7 +36,7 @@
       models: '3D 模型',
       kits: '遊戲套件',
       chars: '角色綁骨',
-      surfacesSoon: 'PBR 材質 (籌備中)',
+      surfaces: 'PBR 材質與貼圖',
       hdriSoon: 'HDRI 光照 (籌備中)',
       collections: '精選主題',
       aiTools: 'AI 3D 工具比較',
@@ -45,14 +45,14 @@
       bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
       heroDate: '2026 年 12 月 · 免登入直載 CC0',
       heroTitle: '工業場景與 3D 道具 VOL. 1',
-      heroSub: (n) => `全站免註冊登入、可商用免署名，為 Blender、Unity、Godot 整理的 ${n} 筆免費 3D 資產。`,
+      heroSub: (n) => `全站免註冊登入、可商用免署名，為 Blender、Unity、Godot 整理的 ${n} 筆免費 3D 模型與 PBR 材質。`,
       heroCta: '瀏覽精選資產',
       col1Date: 'BLENDER 專用 · 900+ 底模',
       col1Title: '四邊面雕刻底模',
       col2Date: 'UNITY / GODOT · 低面數',
       col2Title: '獨立遊戲模組套件',
-      col3Date: 'POLY HAVEN · 8K 掃描',
-      col3Title: '寫實自然與場景道具',
+      col3Date: 'POLY HAVEN · AMBIENTCG · 8K',
+      col3Title: '無縫 PBR 材質與貼圖',
       allTypes: '全部類型',
       allPolys: '全部面數',
       polyLow: '低面數 (≤3K 遊戲)',
@@ -91,7 +91,7 @@
       models: '3D Models',
       kits: 'Game Kits',
       chars: 'Characters',
-      surfacesSoon: 'Surfaces (Soon)',
+      surfaces: 'PBR Surfaces',
       hdriSoon: 'HDRIs (Soon)',
       collections: 'Collections',
       aiTools: 'AI 3D Tools',
@@ -100,14 +100,14 @@
       bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
       heroDate: 'DEC 2026 · ZERO-LOGIN CC0',
       heroTitle: 'WORKSHOP & PROPS VOL. 1',
-      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D assets curated for Blender, Unity & Godot.`,
+      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D models & PBR surfaces for Blender, Unity & Godot.`,
       heroCta: 'GO TO COLLECTION',
       col1Date: 'BLENDER · CLEAN QUADS',
       col1Title: 'SCULPT BASE MESHES',
       col2Date: 'UNITY & GODOT · LOW-POLY',
       col2Title: 'MODULAR GAME KITS',
-      col3Date: 'POLY HAVEN · 8K SCANS',
-      col3Title: 'PHOTOREAL NATURE',
+      col3Date: 'POLY HAVEN · AMBIENTCG · 8K',
+      col3Title: 'PBR SURFACES & TEXTURES',
       allTypes: 'All Types',
       allPolys: 'All Polycounts',
       polyLow: 'Low-Poly (≤3K)',
@@ -288,6 +288,7 @@
       selType.options[1].textContent = t.models;
       selType.options[2].textContent = t.kits;
       selType.options[3].textContent = t.chars;
+      if (selType.options[4]) selType.options[4].textContent = t.surfaces;
     }
     const selPoly = $('selPoly');
     if (selPoly) {
@@ -332,8 +333,8 @@
       { kind: 'type', key: 'model', label: t.models },
       { kind: 'type', key: 'kit', label: t.kits },
       { kind: 'type', key: 'character', label: t.chars },
+      { kind: 'type', key: 'texture', label: t.surfaces },
       ...CAT_GROUPS.map((g) => ({ kind: 'cat', key: g.key, label: lang === 'zh' ? g.zh : g.en })),
-      { kind: 'soon', key: 'surfaces', label: t.surfacesSoon },
       { kind: 'soon', key: 'hdri', label: t.hdriSoon }
     ];
 
@@ -422,7 +423,7 @@
     if (query.trim()) chips.push({ label: `"${query.trim()}"`, clear: () => { query = ''; if ($('searchInput')) $('searchInput').value = ''; } });
     if (favOnly) chips.push({ label: t.favorites, clear: () => { favOnly = false; } });
     if (typeFilter !== 'all') {
-      const map = { model: t.models, kit: t.kits, character: t.chars };
+      const map = { model: t.models, kit: t.kits, character: t.chars, texture: t.surfaces };
       chips.push({ label: map[typeFilter] || typeFilter, clear: () => { typeFilter = 'all'; } });
     }
     if (catFilter !== 'all') {
@@ -507,6 +508,7 @@
     } else if (typeFilter === 'model') heading = t.models;
     else if (typeFilter === 'kit') heading = t.kits;
     else if (typeFilter === 'character') heading = t.chars;
+    else if (typeFilter === 'texture') heading = t.surfaces;
 
     if ($('galleryTitle')) $('galleryTitle').textContent = heading;
     if ($('galleryCount')) $('galleryCount').textContent = t.countFmt(slice.length, items.length);
@@ -885,7 +887,7 @@
         if (c === 'hero') catFilter = 'props';
         else if (c === 'blender') typeFilter = 'character';
         else if (c === 'gamekits') typeFilter = 'kit';
-        else if (c === 'nature') catFilter = 'nature';
+        else if (c === 'nature') typeFilter = 'texture';
         syncSelects();
         visibleCount = PAGE_SIZE;
         renderSidebar();

@@ -2189,5 +2189,306 @@
     "fallbackImage": "",
     "publishedAt": "2024-06-28",
     "popularity": 84800
+  },
+  {
+    "id": "textureninja-brick",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 紅磚牆面 2D 實拍貼圖集（136 張）",
+    "nameEn": "Texture Ninja — Brick 2D Photo Textures (136 Photos)",
+    "descZh": "136 張高解析紅磚與老舊磚牆 2D 實拍照片（非整套多通道 PBR 材質球），適合貼圖底圖、遮罩與 Blender 材質混合。",
+    "descEn": "136 high-res public-domain 2D brick wall photo textures (JPG, non-PBR map set) ideal for texture painting, decals, and overlays.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 磚牆",
+    "categoryEn": "2D Photo Textures / Brick",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "磚牆",
+      "紅磚",
+      "建築",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "brick",
+      "wall",
+      "architecture",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Brick",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-brick.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 41000
+  },
+  {
+    "id": "textureninja-concrete",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 混凝土與水泥 2D 實拍貼圖集（202 張）",
+    "nameEn": "Texture Ninja — Concrete 2D Photo Textures (202 Photos)",
+    "descZh": "202 張寫實斑駁水泥、牆面與地面 2D 實拍照片（非多通道 PBR），適合建築舊化與表面細節疊加。",
+    "descEn": "202 weathered concrete surface 2D photo textures (JPG, non-PBR) for architectural grunge, overlays, and texture authoring.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 混凝土",
+    "categoryEn": "2D Photo Textures / Concrete",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "混凝土",
+      "水泥",
+      "舊化",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "concrete",
+      "grunge",
+      "wall",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Concrete",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-concrete.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 40500
+  },
+  {
+    "id": "textureninja-metal",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 金屬與鐵鏽 2D 實拍貼圖集（120 張）",
+    "nameEn": "Texture Ninja — Metal 2D Photo Textures (120 Photos)",
+    "descZh": "120 張工業金屬板、生鏽鐵皮與磨損鋼面 2D 實拍照片（非多通道 PBR），適合工業風場景與貼圖繪製。",
+    "descEn": "120 industrial metal sheet, oxidized iron, and scratched steel 2D photo textures (JPG, non-PBR).",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 金屬",
+    "categoryEn": "2D Photo Textures / Metal",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "金屬",
+      "生鏽",
+      "工業",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "metal",
+      "rust",
+      "industrial",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Metal",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-metal.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 40000
+  },
+  {
+    "id": "textureninja-doors",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 門窗與建築立面 2D 實拍貼圖集（259 張）",
+    "nameEn": "Texture Ninja — Doors 2D Photo Textures (259 Photos)",
+    "descZh": "259 張真實木門、鐵捲門、老舊大門正面實拍照片（非多通道 PBR），製作建築低面數投影貼圖超方便。",
+    "descEn": "259 front-facing wooden, industrial, and weathered door photo textures (JPG, non-PBR) for low-poly building projections.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 門窗建築",
+    "categoryEn": "2D Photo Textures / Doors",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "門",
+      "建築",
+      "街景",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "doors",
+      "architecture",
+      "urban",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Doors",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-doors.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 39500
+  },
+  {
+    "id": "textureninja-wood",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 木紋與舊木板 2D 實拍貼圖集",
+    "nameEn": "Texture Ninja — Wood 2D Photo Textures",
+    "descZh": "大量天然木紋、舊木板與腐蝕原木 2D 實拍照片（非多通道 PBR），免登入自由下載做材質疊加與投影。",
+    "descEn": "Public-domain natural wood grain, weathered planks, and bark 2D photo textures (JPG, non-PBR) with zero login.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 木紋",
+    "categoryEn": "2D Photo Textures / Wood",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "木頭",
+      "木板",
+      "自然",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "wood",
+      "planks",
+      "nature",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Wood",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-wood.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 39000
+  },
+  {
+    "id": "textureninja-signs",
+    "source": "Texture Ninja",
+    "type": "texture",
+    "nameZh": "Texture Ninja 街頭招牌與警示標誌 2D 貼花集（241 張）",
+    "nameEn": "Texture Ninja — Signs & Decals 2D Photo Textures (241 Photos)",
+    "descZh": "241 張交通號誌、工廠警告牌與街頭塗鴉 2D 實拍照片，最適合都市與末日遊戲製作 Decal 貼花。",
+    "descEn": "241 street signs, industrial warning plates, and urban decal photo textures (JPG, non-PBR) for realistic city scenes.",
+    "license": "CC0",
+    "strictCC0": true,
+    "licenseTier": "cc0",
+    "noLogin": true,
+    "licenseNoteZh": "100% CC0 公眾領域：免登入直載、可商用免署名。註：此為單張 2D 實拍貼圖（非完整 PBR 貼圖組）。",
+    "licenseNoteEn": "100% CC0 Public Domain: Zero login, commercial use without attribution. Note: Single 2D photo textures (not multi-map PBR sets).",
+    "formats": [
+      "JPG (2D Photo)"
+    ],
+    "engines": [
+      "Blender",
+      "Unity",
+      "Unreal",
+      "Godot"
+    ],
+    "polyTier": "na",
+    "polycount": null,
+    "maxRes": "2D Photo JPG",
+    "categoryZh": "2D 實拍貼圖 / 招牌貼花",
+    "categoryEn": "2D Photo Textures / Signs & Decals",
+    "tagsZh": [
+      "貼圖",
+      "2D實拍",
+      "貼花",
+      "招牌",
+      "城市",
+      "CC0"
+    ],
+    "tagsEn": [
+      "texture",
+      "2d-photo",
+      "signs",
+      "decal",
+      "urban",
+      "street",
+      "cc0"
+    ],
+    "url": "https://texture.ninja/textures/Signs",
+    "thumbnailUrl": "https://d1wumrtbuo797i.cloudfront.net/cat-signs.jpg",
+    "fallbackImage": "",
+    "publishedAt": "2024-06-01",
+    "popularity": 38500
   }
 ]

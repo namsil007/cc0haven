@@ -7,8 +7,15 @@
   "sources": {
     "polyhaven": {
       "models": true,
-      "textures": false,
+      "textures": true,
       "hdris": false
+    },
+    "ambientcg": {
+      "enabled": true,
+      "models": true,
+      "textures": true,
+      "hdris": false,
+      "maxTextures": 400
     },
     "threedscans": {
       "enabled": true,
@@ -26,7 +33,7 @@
     "placeholderEn": "Enter email for weekly curated CC0 asset packs"
   },
   "seo": {
-    "maxDetailPages": 1000,
+    "maxDetailPages": 3000,
     "googleSiteVerification": "S3vSSmrki1IDTVrCWkAieBjmxIf4F1-eQ6cA1qPEKAU"
   },
   "analytics": {
