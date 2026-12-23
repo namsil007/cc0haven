@@ -719,6 +719,38 @@
         renderGallery();
       });
     });
+
+    // Lightweight GA4 event tracking (no-op if GA4 is absent or blocked)
+    const trackEvent = (name, params) => {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+      } catch (_) {}
+    };
+
+    document.addEventListener('click', (e) => {
+      const link = e.target?.closest?.('a[href]');
+      if (link) {
+        const rel = link.getAttribute('rel') || '';
+        if (rel.includes('sponsored')) {
+          trackEvent('affiliate_tool_click', {
+            tool_name: (link.textContent || '').trim().slice(0, 80),
+            destination_url: link.href
+          });
+          return;
+        }
+        if (link.classList.contains('pill-cta') && link.target === '_blank') {
+          trackEvent('asset_download_click', {
+            asset_id: selectedId || window.location.pathname,
+            destination_url: link.href
+          });
+          return;
+        }
+      }
+      const btn = e.target?.closest?.('#btnInsCopy, #btnCopyEmpty');
+      if (btn) {
+        trackEvent('copy_ai_prompt', { asset_id: selectedId || 'empty_search' });
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', boot);
