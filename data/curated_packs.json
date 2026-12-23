@@ -43,7 +43,7 @@
       "level"
     ],
     "url": "https://kenney.nl/assets/modular-dungeon-kit",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/modular-dungeon-kit/fe4b7d1cba-1797791765/sample.png",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#5e6b7c",
@@ -53,7 +53,8 @@
     "publishedAt": "2024-06-01",
     "popularity": 95000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kenney-city-kit-commercial",
@@ -99,7 +100,7 @@
       "game-kit"
     ],
     "url": "https://kenney.nl/assets/city-kit-commercial",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/city-kit-commercial/ca60ea54ef-1797791979/sample.png",
     "visualHint": {
       "kind": "building",
       "c1": "#547aa5",
@@ -109,7 +110,8 @@
     "publishedAt": "2024-08-15",
     "popularity": 88000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kenney-nature-kit",
@@ -155,7 +157,7 @@
       "camping"
     ],
     "url": "https://kenney.nl/assets/nature-kit",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/nature-kit/656a90532f-1797791637/sample.png",
     "visualHint": {
       "kind": "nature",
       "c1": "#3a7d5c",
@@ -165,7 +167,8 @@
     "publishedAt": "2024-05-10",
     "popularity": 92000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kenney-furniture-kit",
@@ -209,7 +212,7 @@
       "cozy"
     ],
     "url": "https://kenney.nl/assets/furniture-kit",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/furniture-kit/4573c6a40b-1797792028/sample.png",
     "visualHint": {
       "kind": "prop",
       "c1": "#c78c52",
@@ -219,7 +222,8 @@
     "publishedAt": "2024-04-12",
     "popularity": 84000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kenney-car-kit",
@@ -263,7 +267,7 @@
       "street"
     ],
     "url": "https://kenney.nl/assets/car-kit",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/car-kit/81f9d77bc7-1797792022/preview.png",
     "visualHint": {
       "kind": "prop",
       "c1": "#c84b31",
@@ -273,7 +277,8 @@
     "publishedAt": "2024-07-20",
     "popularity": 79000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "quaternius-stylized-nature",
@@ -330,7 +335,8 @@
     "publishedAt": "2024-09-01",
     "popularity": 91000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "quaternius-animated-monsters",
@@ -386,7 +392,8 @@
     "publishedAt": "2024-10-05",
     "popularity": 87000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "quaternius-modular-women-men",
@@ -442,7 +449,8 @@
     "publishedAt": "2025-02-14",
     "popularity": 94000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kaykit-dungeon-remastered",
@@ -488,7 +496,7 @@
       "low-poly"
     ],
     "url": "https://kaylousberg.itch.io/kaykit-dungeon-remastered",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzI4NTI5NzA1LnBuZw==/original/dFv80t.png",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#6c757d",
@@ -498,7 +506,8 @@
     "publishedAt": "2025-01-18",
     "popularity": 93000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "kaykit-adventurers",
@@ -543,7 +552,7 @@
       "rpg"
     ],
     "url": "https://kaylousberg.itch.io/kaykit-adventurers",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzEyODExNzM4LnBuZw==/original/pGaSc4.png",
     "visualHint": {
       "kind": "prop",
       "c1": "#d97706",
@@ -553,7 +562,8 @@
     "publishedAt": "2025-03-02",
     "popularity": 90000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "thebasemesh-library",
@@ -598,7 +608,7 @@
       "sculpting"
     ],
     "url": "https://thebasemesh.com/",
-    "thumbnailUrl": "",
+    "thumbnailUrl": "https://static.wixstatic.com/media/b36d2d_080f2dd3e7cc497cba4f0152b7fefcf5%7Emv2.png/v1/fit/w_800,h_600,al_c/b36d2d_080f2dd3e7cc497cba4f0152b7fefcf5%7Emv2.png",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#64748b",
@@ -608,7 +618,8 @@
     "publishedAt": "2025-04-10",
     "popularity": 89000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "blender-official-basemeshes",
@@ -659,7 +670,8 @@
     "publishedAt": "2025-01-05",
     "popularity": 96000,
     "noLogin": true,
-    "licenseTier": "cc0"
+    "licenseTier": "cc0",
+    "fallbackImage": ""
   },
   {
     "id": "polypizza-lowpoly-hub",
@@ -713,7 +725,8 @@
     "publishedAt": "2024-11-01",
     "popularity": 82000,
     "noLogin": true,
-    "licenseTier": "mixed"
+    "licenseTier": "mixed",
+    "fallbackImage": ""
   },
   {
     "id": "3dmodelscc0-scifi-props",
@@ -762,7 +775,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-scifi-props",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzE0NDE3NjEzLnBuZw==/original/775i0C.png",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#334155",
@@ -819,7 +832,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-melee-weapons-pack",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzEzODc0NDg4LnBuZw==/original/EDe2KN.png",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#475569",
@@ -876,7 +889,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzEzODc0MzAyLnBuZw==/original/JUPtgu.png",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#3f3f46",
@@ -933,7 +946,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-industrial-3d-models",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzE0MDI5NDgwLnBuZw==/original/7SkQZN.png",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "prop",
       "c1": "#52525b",
@@ -990,7 +1003,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-3d-industrial-props-pack-2",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzE0NjU3ODA0LnBuZw==/original/E9UWaC.png",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "prop",
       "c1": "#64748b",
@@ -1046,8 +1059,8 @@
       "props"
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-medieval-props",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://img.itch.zone/aW1nLzE0MTA4MjcwLnBuZw==/315x250%23c/DdJsMJ.png",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "lowpoly",
       "c1": "#78350f",
@@ -1104,7 +1117,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/city-environment-pack",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzEzOTU0ODY5LmpwZw==/original/VP5%2Fu1.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "building",
       "c1": "#475569",
@@ -1161,7 +1174,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-city-environment-pack-2",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzE0OTI4MTkwLmpwZw==/original/PS8ZII.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "building",
       "c1": "#334155",
@@ -1218,7 +1231,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-electronics-gadgets-pack",
     "thumbnailUrl": "https://img.itch.zone/aW1hZ2UvMjQxMjg3MC8xNDI4MDUyNS5qcGc=/original/SW2znd.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "prop",
       "c1": "#1e293b",
@@ -1275,7 +1288,7 @@
     ],
     "url": "https://3dmodelscc0.itch.io/free-cc0-food-drinks",
     "thumbnailUrl": "https://img.itch.zone/aW1nLzE0MTgyNzY4LmpwZw==/original/50mkNF.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "prop",
       "c1": "#b45309",
@@ -1332,7 +1345,7 @@
     ],
     "url": "https://3d.si.edu/cc0",
     "thumbnailUrl": "",
-    "fallbackImage": "col_museum_scans.jpg",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "sphere",
       "pattern": "concrete",
@@ -1389,8 +1402,8 @@
       "commercial-ok"
     ],
     "url": "https://www.sharetextures.com/models",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_nature.jpg",
+    "thumbnailUrl": "https://api2.sharetextures.com/api/v0/gallery/to/png?imageKey=u/b2f25ff9-599f-40a3-9e5d-14569b130741.webp",
+    "fallbackImage": "",
     "visualHint": {
       "kind": "nature",
       "c1": "#57534e",
@@ -1447,8 +1460,8 @@
       "game-kit"
     ],
     "url": "https://kenney.nl/assets/space-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/space-kit/28e67de6d9-1797791640/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-08-01",
     "popularity": 89500
   },
@@ -1499,8 +1512,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/blaster-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/blaster-kit/7f0e90a313-1797792003/preview.png",
+    "fallbackImage": "",
     "publishedAt": "2024-09-10",
     "popularity": 87800
   },
@@ -1550,8 +1563,8 @@
       "modular"
     ],
     "url": "https://kenney.nl/assets/platformer-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/platformer-kit/12fa6cafde-1797791833/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-10-01",
     "popularity": 90500
   },
@@ -1602,8 +1615,8 @@
       "modular"
     ],
     "url": "https://kenney.nl/assets/fantasy-town-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/fantasy-town-kit/c13eafebab-1797792015/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-11-05",
     "popularity": 89200
   },
@@ -1653,8 +1666,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/castle-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/castle-kit/b047abca12-1797792031/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-07-12",
     "popularity": 86800
   },
@@ -1704,8 +1717,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/pirate-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/pirate-kit/32cfbe372c-1797792018/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-06-18",
     "popularity": 84200
   },
@@ -1755,8 +1768,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/graveyard-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/graveyard-kit/9f3be82eb6-1797792006/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-10-20",
     "popularity": 83800
   },
@@ -1804,8 +1817,8 @@
       "game-jam"
     ],
     "url": "https://kenney.nl/assets/mini-dungeon",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/mini-dungeon/5b23e91c6e-1797791996/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-09-12",
     "popularity": 84600
   },
@@ -1856,8 +1869,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/survival-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_nature.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/survival-kit/4c1d761236-1797791982/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-05-22",
     "popularity": 85400
   },
@@ -1909,8 +1922,8 @@
       "low-poly"
     ],
     "url": "https://kenney.nl/assets/food-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_nature.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/food-kit/7a37477a9c-1797792025/preview.png",
+    "fallbackImage": "",
     "publishedAt": "2024-06-08",
     "popularity": 85100
   },
@@ -1961,8 +1974,8 @@
       "horror"
     ],
     "url": "https://kenney.nl/assets/retro-urban-kit",
-    "thumbnailUrl": "",
-    "fallbackImage": "col_gamekits.jpg",
+    "thumbnailUrl": "https://kenney.nl/media/pages/assets/retro-urban-kit/b9c649752d-1797791988/sample.png",
+    "fallbackImage": "",
     "publishedAt": "2024-11-18",
     "popularity": 86200
   },
@@ -2015,7 +2028,7 @@
     ],
     "url": "https://quaternius.com/packs/ultimatemodularscifi.html",
     "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatemodularscifi.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "publishedAt": "2024-08-22",
     "popularity": 90200
   },
@@ -2068,7 +2081,7 @@
     ],
     "url": "https://quaternius.com/packs/cyberpunkgamekit.html",
     "thumbnailUrl": "https://quaternius.com/assets/images/fullres/cyberpunkgamekit.jpg",
-    "fallbackImage": "col_scifi_weapons.jpg",
+    "fallbackImage": "",
     "publishedAt": "2024-09-30",
     "popularity": 89800
   },
@@ -2121,7 +2134,7 @@
     ],
     "url": "https://quaternius.com/packs/medievalvillage.html",
     "thumbnailUrl": "https://quaternius.com/assets/images/fullres/medievalvillage.jpg",
-    "fallbackImage": "col_gamekits.jpg",
+    "fallbackImage": "",
     "publishedAt": "2024-07-15",
     "popularity": 88800
   },
@@ -2173,7 +2186,7 @@
     ],
     "url": "https://quaternius.com/packs/ultimatefood.html",
     "thumbnailUrl": "https://quaternius.com/assets/images/fullres/ultimatefood.jpg",
-    "fallbackImage": "col_nature.jpg",
+    "fallbackImage": "",
     "publishedAt": "2024-06-28",
     "popularity": 84800
   }

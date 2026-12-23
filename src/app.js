@@ -170,11 +170,14 @@
     return g.match.some((kw) => hay.includes(kw));
   }
 
-  function getCuratedFallbackImg(item, basePrefix) {
-    if (item.fallbackImage) return `${basePrefix}images/${item.fallbackImage}`;
-    if (item.type === 'kit') return `${basePrefix}images/col_gamekits.jpg`;
-    if (item.type === 'character' || item.source === 'The Base Mesh' || item.source === 'Blender Studio') return `${basePrefix}images/col_blender.jpg`;
-    return `${basePrefix}images/col_nature.jpg`;
+  function getCuratedFallbackImg(item) {
+    const escXml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const src = escXml(item.source || 'CC0Haven');
+    const name = escXml((item.nameEn || item.nameZh || '3D Asset').slice(0, 34));
+    const fmts = escXml((item.formats || ['3D']).slice(0, 4).join(' · '));
+    const badge = item.strictCC0 ? '100% CC0 · ZERO LOGIN' : 'EXTERNAL LIBRARY';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#181818"/><rect x="18" y="18" width="364" height="364" rx="8" fill="#1f1f1f" stroke="#2f2f2f" stroke-width="1.5"/><text x="200" y="146" text-anchor="middle" fill="#46c86b" font-family="system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">${badge}</text><text x="200" y="196" text-anchor="middle" fill="#f0f0f0" font-family="system-ui,sans-serif" font-size="24" font-weight="800">${src}</text><text x="200" y="232" text-anchor="middle" fill="#9a9a9a" font-family="system-ui,sans-serif" font-size="13">${name}</text><text x="200" y="274" text-anchor="middle" fill="#6f6f6f" font-family="monospace" font-size="12">${fmts}</text></svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
 
   function readStateFromUrl() {
