@@ -38,6 +38,7 @@ const ICONS = {
   spark: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20 12l-5.8 2.8L12 21l-2.2-6.2L4 12l5.8-2.8z"/></svg>',
   info: '<svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   book: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22.5v-17z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
+  flag: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M5 4v17"/><path d="M5 5h11l-1.5 4L16 13H5"/></svg>',
   shield: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>',
   heart: '<svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.5C1.5 8.3 3.7 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.3 0 5.5 3.3 4 6.5-2 4.1-9 8.5-9 8.5z"/></svg>',
   search: '<svg class="pill-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>',
@@ -537,6 +538,9 @@ function sidebarHtml(basePrefix, site, lang, isCatalog, catalog = null) {
       <a class="nav-row" href="${basePrefix}about/">
         <span class="nav-row-left">${ICONS.info}<span data-zh="關於本站與致謝" data-en="About &amp; Credits">${isEn ? 'About &amp; Credits' : '關於本站與致謝'}</span></span>
       </a>
+      <a class="nav-row" href="${basePrefix}report/">
+        <span class="nav-row-left">${ICONS.flag}<span data-zh="問題回報與建議" data-en="Report / Feedback">${isEn ? 'Report / Feedback' : '問題回報與建議'}</span></span>
+      </a>
       ${isCatalog ? `
       <button id="navCC0Btn" type="button" class="nav-row">
         <span class="nav-row-left">${ICONS.shield}<span id="lblCC0Free">${isEn ? '100% CC0 Free' : '100% 真 CC0'}</span></span>
@@ -582,6 +586,7 @@ function siteFooterHtml(basePrefix, lang) {
       </div>
       <div class="footer-links">
         <a href="${basePrefix}about/" data-zh="關於本站與致謝" data-en="About &amp; CC0 Credits">${isEn ? 'About &amp; CC0 Credits' : '關於本站與致謝'}</a>
+        <a href="${basePrefix}report/" data-zh="問題回報" data-en="Report Issue">${isEn ? 'Report Issue' : '問題回報'}</a>
         <a href="${basePrefix}guides/free-8k-pbr-textures/" data-zh="8K PBR 材質指南" data-en="8K PBR Guide">${isEn ? '8K PBR Guide' : '8K PBR 材質指南'}</a>
         <a href="${basePrefix}guides/game-jam-cc0-starter-pack/" data-zh="Game Jam 免費包" data-en="Game Jam Starter Pack">${isEn ? 'Game Jam Starter Pack' : 'Game Jam 免費包'}</a>
         <a href="${basePrefix}ai-tools/" data-zh="AI 3D 工具比較" data-en="AI 3D Matrix">${isEn ? 'AI 3D Matrix' : 'AI 3D 工具比較'}</a>
@@ -594,8 +599,8 @@ function siteFooterHtml(basePrefix, lang) {
   </footer>`;
 }
 
-function layoutHtml({ title, description, lang, basePrefix, canonicalPath, canonicalOverride, site, isCatalog, mainContent, jsonLd, ogImage, catalog }) {
-  const cleanBase = String(site.baseUrl || '').replace(/\/+$/, '');
+function layoutHtml({ title, description, lang, basePrefix, canonicalPath, canonicalOverride, site, isCatalog, mainContent, jsonLd, ogImage, catalog, extraScript = '' }) {
+  const cleanBase = String(process.env.SITE_BASE_URL || site.baseUrl || '').replace(/\/+$/, '');
   const defaultLang = site?.defaultLang === 'en' ? 'en' : 'zh';
   const canonicalUrl = canonicalOverride || (cleanBase ? `${cleanBase}${canonicalPath}` : '');
   const altEn = cleanBase ? (defaultLang === 'en' ? `${cleanBase}/` : `${cleanBase}/en/`) : '';
@@ -648,6 +653,7 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, canon
     </div>
   </div>
   <script src="${basePrefix}app.js" defer></script>
+  ${extraScript}
   ${cfToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${esc(cfToken)}"}'></script>` : ''}
 </body>
 </html>`;
@@ -802,7 +808,10 @@ function catalogMainHtml(basePrefix, lang, catalog) {
         <div class="index-notice-bar">
           <span class="index-notice-badge" data-zh="彙整索引聲明" data-en="Curated Index">${isEn ? 'Curated Index' : '彙整索引聲明'}</span>
           <span class="index-notice-text" data-zh="本站絕不搬運、盜版或託管任何檔案，所有下載皆直連原作者官網。永遠感謝每位將作品無私釋出為 CC0 的創作者與團隊！" data-en="CC0Haven never copies or re-hosts files — every download links straight to the original creator’s official site. Forever grateful to everyone sharing assets under CC0!">${isEn ? 'CC0Haven never copies or re-hosts files — every download links straight to the original creator’s official site. Forever grateful to everyone sharing assets under CC0!' : '本站絕不搬運、盜版或託管任何檔案，所有下載皆直連原作者官網。永遠感謝每位將作品無私釋出為 CC0 的創作者與團隊！'}</span>
-          <a class="index-notice-link" href="${basePrefix}about/" data-zh="聲明與創作者致謝清單 →" data-en="Credits &amp; Disclaimer →">${isEn ? 'Credits &amp; Disclaimer →' : '聲明與創作者致謝清單 →'}</a>
+          <div class="notice-actions">
+            <a class="index-notice-link" href="${basePrefix}about/" data-zh="聲明與創作者致謝清單 →" data-en="Credits &amp; Disclaimer →">${isEn ? 'Credits &amp; Disclaimer →' : '聲明與創作者致謝清單 →'}</a>
+            <a class="index-notice-link" href="${basePrefix}report/" data-zh="問題回報 →" data-en="Report Issue →">${isEn ? 'Report Issue →' : '問題回報 →'}</a>
+          </div>
         </div>
 
         <!-- 3-Column Photographic Collections -->
@@ -1057,7 +1066,10 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
 
         <div class="source-credit-note">
           <span data-zh="彙整索引聲明：CC0Haven 不託管、不搬運任何原始檔案。本資產由 ${esc(item.source)} 原站提供，點擊上方將直連原作者官方頁面。永遠感謝 ${esc(item.source)} 與創作者無私分享免費 3D 資源！" data-en="Index Note: CC0Haven does not host or mirror this file. This asset is created and hosted by ${esc(item.source)} — clicking above sends you directly to their official page. Forever grateful to ${esc(item.source)} for sharing open 3D resources!">${isEn ? `Index Note: CC0Haven does not host or mirror this file. This asset is created and hosted by ${esc(item.source)} — clicking above sends you directly to their official page. Forever grateful to ${esc(item.source)} for sharing open 3D resources!` : `彙整索引聲明：CC0Haven 不託管、不搬運任何原始檔案。本資產由 ${esc(item.source)} 原站提供，點擊上方將直連原作者官方頁面。永遠感謝 ${esc(item.source)} 與創作者無私分享免費 3D 資源！`}</span>
-          <a href="../../about/" data-zh="查看本站聲明與完整來源致謝 →" data-en="Read our Index Policy &amp; Creator Credits →">${isEn ? 'Read our Index Policy &amp; Creator Credits →' : '查看本站聲明與完整來源致謝 →'}</a>
+          <div class="credit-links">
+            <a href="../../about/" data-zh="查看本站聲明與完整來源致謝 →" data-en="Read our Index Policy &amp; Creator Credits →">${isEn ? 'Read our Index Policy &amp; Creator Credits →' : '查看本站聲明與完整來源致謝 →'}</a>
+            <a href="../../report/?category=broken_link&amp;asset=${encodeURIComponent(item.id)}&amp;url=${encodeURIComponent(item.url)}" data-zh="回報失效連結 / 授權勘誤 →" data-en="Report Broken Link / License Issue →">${isEn ? 'Report Broken Link / License Issue →' : '回報失效連結 / 授權勘誤 →'}</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1229,8 +1241,11 @@ function aboutMainHtml(catalog, basePrefix, lang) {
 
     <section class="dark-panel" style="margin-top:26px">
       <h2 style="margin:0 0 8px;font-size:16px" data-zh="創作者勘誤與下架請求" data-en="Creator Corrections &amp; Removal Requests">${isEn ? 'Creator Corrections &amp; Removal Requests' : '創作者勘誤與下架請求'}</h2>
-      <p style="margin:0 0 12px;font-size:13px;color:#b0b0b0;line-height:1.6" data-zh="如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。" data-en="If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via GitHub Issues and we will update or remove it promptly.">${isEn ? 'If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via GitHub Issues and we will update or remove it promptly.' : '如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。'}</p>
-      <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:34px" href="https://github.com/namsil007/cc0haven/issues" target="_blank" rel="noopener noreferrer" data-zh="前往 GitHub Issues 聯繫我們 ↗" data-en="Contact via GitHub Issues ↗">${isEn ? 'Contact via GitHub Issues ↗' : '前往 GitHub Issues 聯繫我們 ↗'}</a>
+      <p style="margin:0 0 12px;font-size:13px;color:#b0b0b0;line-height:1.6" data-zh="如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。" data-en="If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our report form (no account required) or GitHub Issues and we will update or remove it promptly.">${isEn ? 'If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our report form (no account required) or GitHub Issues and we will update or remove it promptly.' : '如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。'}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="pill-cta" href="${basePrefix}report/?category=creator_removal" data-zh="前往問題回報與下架表單 →" data-en="Open Report &amp; Removal Form →">${isEn ? 'Open Report &amp; Removal Form →' : '前往問題回報與下架表單 →'}</a>
+        <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="https://github.com/namsil007/cc0haven/issues" target="_blank" rel="noopener noreferrer" data-zh="GitHub Issues 備用管道 ↗" data-en="GitHub Issues Backup ↗">${isEn ? 'GitHub Issues Backup ↗' : 'GitHub Issues 備用管道 ↗'}</a>
+      </div>
     </section>
   </main>`;
 }
@@ -1506,6 +1521,146 @@ ${entries}
 `;
 }
 
+function reportMainHtml(site, basePrefix, lang) {
+  const isEn = lang === 'en';
+  const ghFallback = site?.report?.githubIssuesUrl || 'https://github.com/namsil007/cc0haven/issues';
+  return `
+  <header class="search-header">
+    <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
+    <div style="flex:1;font-size:13px;color:#9a9a9a">
+      <a href="${basePrefix}" data-zh="← 返回 CC0Haven 資產庫" data-en="← Back to CC0Haven Library">${isEn ? '← Back to CC0Haven Library' : '← 返回 CC0Haven 資產庫'}</a>
+    </div>
+    <div class="header-util-btns">
+      <button id="btnLang" type="button" class="util-btn">${isEn ? '繁中' : 'EN'}</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="dark-panel">
+      <div class="mono" style="font-size:11px;color:var(--safe);margin-bottom:6px">
+        ZERO-LOGIN SUPPORT · CREATOR CORRECTIONS &amp; FEEDBACK
+      </div>
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:900;line-height:1.2" data-zh="問題回報、授權勘誤與創作者聯繫" data-en="Report an Issue, License Correction or Creator Request">${isEn ? 'Report an Issue, License Correction or Creator Request' : '問題回報、授權勘誤與創作者聯繫'}</h1>
+      <p style="margin:0;color:#b8b8b8;font-size:14px;line-height:1.6" data-zh="發現失效下載連結、授權標註錯誤、想推薦新的免費 CC0 來源，或是你是原作者希望修改／移除索引內容？歡迎免登入直接透過下方管道聯繫我們。" data-en="Found a broken download link, inaccurate license note, or a great CC0 source to suggest — or are you a creator requesting an update or removal? Let us know below (no account needed).">${isEn ? 'Found a broken download link, inaccurate license note, or a great CC0 source to suggest — or are you a creator requesting an update or removal? Let us know below (no account needed).' : '發現失效下載連結、授權標註錯誤、想推薦新的免費 CC0 來源，或是你是原作者希望修改／移除索引內容？歡迎免登入直接透過下方管道聯繫我們。'}</p>
+
+      <div id="googleFormCard" class="gratitude-box hidden" style="margin-top:18px">
+        <h2 data-zh="前往 Google 表單填寫回報" data-en="Submit via Google Form">${isEn ? 'Submit via Google Form' : '前往 Google 表單填寫回報'}</h2>
+        <p data-zh="點擊下方按鈕即可免登入填寫回報表單，我們會第一時間收到通知並處理。" data-en="Click below to open our Google Form (no account required). We receive notifications right away.">${isEn ? 'Click below to open our Google Form (no account required). We receive notifications right away.' : '點擊下方按鈕即可免登入填寫回報表單，我們會第一時間收到通知並處理。'}</p>
+        <div id="googleFormAssetRef" class="source-credit-note hidden" style="margin:10px 0">
+          <span class="mono" id="googleFormAssetRefText"></span>
+        </div>
+        <div style="margin-top:12px">
+          <a id="googleFormBtn" class="pill-cta" href="#" target="_blank" rel="noopener noreferrer" data-zh="開啟 Google 回報表單 ↗" data-en="Open Google Report Form ↗">${isEn ? 'Open Google Report Form ↗' : '開啟 Google 回報表單 ↗'}</a>
+        </div>
+      </div>
+
+      <form id="reportForm" class="report-form" novalidate>
+        <input id="repBotcheck" name="botcheck" type="text" class="sr-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="form-field">
+          <label class="form-label" for="repCategory" data-zh="回報類型" data-en="Category">${isEn ? 'Category' : '回報類型'}</label>
+          <select id="repCategory" class="form-select" required>
+            <option value="broken_link" data-zh="連結失效 / 縮圖異常" data-en="Broken Link / Thumbnail">${isEn ? 'Broken Link / Thumbnail' : '連結失效 / 縮圖異常'}</option>
+            <option value="license_issue" data-zh="授權標註勘誤" data-en="License Correction">${isEn ? 'License Correction' : '授權標註勘誤'}</option>
+            <option value="creator_removal" data-zh="創作者請求修改 / 下架" data-en="Creator Update / Removal Request">${isEn ? 'Creator Update / Removal Request' : '創作者請求修改 / 下架'}</option>
+            <option value="suggest_source" data-zh="推薦新的免費 CC0 來源" data-en="Suggest a Free CC0 Source">${isEn ? 'Suggest a Free CC0 Source' : '推薦新的免費 CC0 來源'}</option>
+            <option value="bug_or_feedback" data-zh="網站功能錯誤 / 建議" data-en="Bug / General Feedback">${isEn ? 'Bug / General Feedback' : '網站功能錯誤 / 建議'}</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="repAsset" data-zh="資產 ID 或名稱（選填）" data-en="Asset ID or Name (optional)">${isEn ? 'Asset ID or Name (optional)' : '資產 ID 或名稱（選填）'}</label>
+            <input id="repAsset" class="form-input" type="text" maxlength="120" placeholder="e.g. ph-plywood" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="repUrl" data-zh="相關資產或官網網址（選填）" data-en="Asset or Official URL (optional)">${isEn ? 'Asset or Official URL (optional)' : '相關資產或官網網址（選填）'}</label>
+            <input id="repUrl" class="form-input" type="url" maxlength="500" placeholder="https://..." />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="repMessage" data-zh="詳細說明 *" data-en="Details *">${isEn ? 'Details *' : '詳細說明 *'}</label>
+          <textarea id="repMessage" class="form-textarea" required minlength="5" maxlength="2000" rows="5" placeholder="Describe the broken link, license fix, source suggestion, or removal request..."></textarea>
+          <div class="form-hint-row">
+            <span id="repModeHint" data-zh="所有回報皆由站長親自確認處理。" data-en="All reports are reviewed directly by the site maintainer.">${isEn ? 'All reports are reviewed directly by the site maintainer.' : '所有回報皆由站長親自確認處理。'}</span>
+            <span id="repCharCount" class="mono">0 / 2000</span>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="repEmail" data-zh="聯繫 Email（選填，如需回覆）" data-en="Contact Email (optional, if you want a reply)">${isEn ? 'Contact Email (optional, if you want a reply)' : '聯繫 Email（選填，如需回覆）'}</label>
+          <input id="repEmail" class="form-input" type="email" maxlength="254" placeholder="you@example.com" />
+        </div>
+
+        <div id="repStatus" class="form-alert hidden" role="status"></div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px">
+          <button id="repSubmitBtn" type="submit" class="pill-cta" data-zh="送出回報 →" data-en="Submit Report →">${isEn ? 'Submit Report →' : '送出回報 →'}</button>
+          <a id="repBackupGithub" class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="${esc(ghFallback)}" target="_blank" rel="noopener noreferrer" data-zh="GitHub Issues 備用管道 ↗" data-en="GitHub Issues Backup ↗">${isEn ? 'GitHub Issues Backup ↗' : 'GitHub Issues 備用管道 ↗'}</a>
+        </div>
+      </form>
+    </section>
+  </main>`;
+}
+
+function build404Html(site, cleanBase) {
+  const siteName = esc(site.siteName || 'CC0Haven');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | ${siteName}</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141414;color:#f0f0f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;padding:24px;box-sizing:border-box}
+    .card{max-width:480px;width:100%;background:#1b1b1b;border:1px solid #2a2a2a;border-radius:8px;padding:28px;text-align:center}
+    .badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:6px;background:#53b838;color:#fff;font-weight:900;font-size:16px;margin-bottom:14px}
+    h1{margin:0 0 8px;font-size:24px;font-weight:900}
+    p{margin:0 0 18px;color:#a8a8a8;font-size:14px;line-height:1.55}
+    .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    a{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700}
+    .primary{background:#2ab6f6;color:#06161f}
+    .ghost{border:1px solid #383838;color:#d6d6d6}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">C0</div>
+    <h1>404 · Page Not Found</h1>
+    <p>Sorry, this page doesn’t exist or may have moved.<br/>找不到這個頁面，網址可能已移動或輸入有誤。</p>
+    <div class="btns">
+      <a class="primary" href="${esc(cleanBase)}/">Back to Library</a>
+      <a class="ghost" href="${esc(cleanBase)}/zh/">繁體中文首頁</a>
+      <a class="ghost" href="${esc(cleanBase)}/report/">Report Link</a>
+    </div>
+  </div>
+</body>
+</html>
+`;
+}
+
+function buildCloudflareHeaders() {
+  return `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/images/*
+  Cache-Control: public, max-age=86400
+
+/*.css
+  Cache-Control: public, max-age=3600
+
+/*.js
+  Cache-Control: public, max-age=3600
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+`;
+}
+
 async function writeFileEnsured(target, content) {
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, content, 'utf8');
@@ -1528,20 +1683,23 @@ async function main() {
   const catalog = JSON.parse(await fs.readFile(path.join(ROOT, 'data/catalog.json'), 'utf8'));
   const styles = await fs.readFile(path.join(ROOT, 'src/styles.css'), 'utf8');
   const appJs = await fs.readFile(path.join(ROOT, 'src/app.js'), 'utf8');
+  const reportJs = await fs.readFile(path.join(ROOT, 'src/report.js'), 'utf8');
 
   await fs.rm(DIST, { recursive: true, force: true });
   await fs.mkdir(DIST, { recursive: true });
 
   await writeFileEnsured(path.join(DIST, 'styles.css'), styles);
   await writeFileEnsured(path.join(DIST, 'app.js'), appJs);
+  await writeFileEnsured(path.join(DIST, 'report.js'), reportJs);
   await writeFileEnsured(path.join(DIST, 'data/catalog.json'), JSON.stringify(catalog));
   await writeFileEnsured(path.join(DIST, 'data/affiliates.json'), JSON.stringify(affiliates));
   await writeFileEnsured(path.join(DIST, 'data/site.json'), JSON.stringify(site));
   await writeFileEnsured(path.join(DIST, 'favicon.svg'), buildFaviconSvg());
+  await writeFileEnsured(path.join(DIST, '_headers'), buildCloudflareHeaders());
   await writeFileEnsured(path.join(DIST, '.nojekyll'), '');
   await copyDir(path.join(ROOT, 'src/images'), path.join(DIST, 'images'));
 
-  const cleanBase = String(site.baseUrl || 'https://example.com').replace(/\/+$/, '');
+  const cleanBase = String(process.env.SITE_BASE_URL || site.baseUrl || 'https://example.com').replace(/\/+$/, '');
   const defaultLang = site.defaultLang === 'en' ? 'en' : 'zh';
   const isDefaultEn = defaultLang === 'en';
   const defaultTagline = isDefaultEn ? site.taglineEn : site.taglineZh;
@@ -1626,6 +1784,38 @@ async function main() {
       breadcrumbJsonLd(cleanBase, [
         { name: site.siteName, path: '/' },
         { name: isDefaultEn ? 'About & Credits' : '關於本站與致謝', path: '/about/' }
+      ])
+    ]
+  }));
+
+  // Dedicated Zero-Login Issue Report & Creator Contact Page
+  const repTitle = isDefaultEn
+    ? `Report Issue, License Correction or Creator Request | ${site.siteName}`
+    : `問題回報、授權勘誤與創作者聯繫 | ${site.siteName}`;
+  const repDesc = isDefaultEn
+    ? 'Report a broken download link, license correction, suggest a new CC0 source, or submit a creator update/removal request — no login required.'
+    : '免登入回報失效下載連結、授權勘誤、推薦免費 CC0 來源，或提交創作者更新與下架請求。';
+  await writeFileEnsured(path.join(DIST, 'report/index.html'), layoutHtml({
+    title: repTitle,
+    description: repDesc,
+    lang: defaultLang,
+    basePrefix: '../',
+    canonicalPath: '/report/',
+    site,
+    isCatalog: false,
+    mainContent: reportMainHtml(site, '../', defaultLang),
+    extraScript: '<script src="../report.js" defer></script>',
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: repTitle,
+        description: repDesc,
+        url: `${cleanBase}/report/`
+      },
+      breadcrumbJsonLd(cleanBase, [
+        { name: site.siteName, path: '/' },
+        { name: isDefaultEn ? 'Report / Feedback' : '問題回報與建議', path: '/report/' }
       ])
     ]
   }));
@@ -1754,6 +1944,7 @@ async function main() {
     { path: '/zh/', lastmod: today },
     ...(isDefaultEn ? [] : [{ path: '/en/', lastmod: today }]),
     { path: '/about/', lastmod: today },
+    { path: '/report/', lastmod: today },
     { path: '/ai-tools/', lastmod: today },
     { path: '/guides/free-8k-pbr-textures/', lastmod: today },
     { path: '/guides/game-jam-cc0-starter-pack/', lastmod: today }
@@ -1848,8 +2039,9 @@ ${sitemapEntries.map((u) => `  <url><loc>${escXml(cleanBase + u.path)}</loc><las
 `;
   await writeFileEnsured(path.join(DIST, 'sitemap.xml'), sitemapXml);
   await writeFileEnsured(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${cleanBase}/sitemap.xml\n`);
+  await writeFileEnsured(path.join(DIST, '404.html'), build404Html(site, cleanBase));
 
-  console.log(`[build] Generated CC0Haven static site in dist/ (${sitemapEntries.length} sitemap URLs + feed.xml + favicon.svg)`);
+  console.log(`[build] Generated CC0Haven static site in dist/ (${sitemapEntries.length} sitemap URLs + feed.xml + favicon.svg + _headers + 404.html)`);
 }
 
 main().catch((err) => {

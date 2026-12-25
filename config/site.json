@@ -39,5 +39,11 @@
   "analytics": {
     "ga4MeasurementId": "G-E1JTM3ZTNB",
     "cloudflareToken": ""
+  },
+  "report": {
+    "provider": "web3forms",
+    "web3formsAccessKey": "",
+    "googleFormUrl": "",
+    "githubIssuesUrl": "https://github.com/namsil007/cc0haven/issues"
   }
 }

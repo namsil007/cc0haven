@@ -120,6 +120,7 @@
       fullPage: '開啟獨立資訊頁',
       inspectorCredit: (src) => `索引說明：本資產由 ${src} 原站提供，點擊上方將直連原作者頁面。感謝 ${src} 無私分享！`,
       aboutLink: '關於本站與致謝',
+      reportIssue: '回報此資產問題',
       aiTitle: '需要不同造型變體？用 AI 30 秒生成',
       copyPrompt: '複製 Prompt',
       copied: '已複製 3D Prompt',
@@ -179,6 +180,7 @@
       fullPage: 'Open Full Page',
       inspectorCredit: (src) => `Index Note: Hosted by ${src}, not CC0Haven. Clicking above opens the official creator page. Thank you ${src} for sharing CC0!`,
       aboutLink: 'About & Credits',
+      reportIssue: 'Report Issue',
       aiTitle: 'Need a custom variant? Generate with AI',
       copyPrompt: 'Copy Prompt',
       copied: 'Prompt copied',
@@ -965,7 +967,10 @@
 
         <div class="source-credit-note">
           <span>${t.inspectorCredit(item.source)}</span>
-          <a href="${basePrefix}about/">${t.aboutLink} →</a>
+          <div class="credit-links">
+            <a href="${basePrefix}about/">${t.aboutLink} →</a>
+            <a href="${basePrefix}report/?category=broken_link&asset=${encodeURIComponent(item.id)}&url=${encodeURIComponent(item.url)}">${t.reportIssue} →</a>
+          </div>
         </div>
 
         <div class="ai-mini-panel">

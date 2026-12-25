@@ -1691,6 +1691,124 @@ tr:last-child td {
   line-height: 1.55;
 }
 
+.notice-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 2px;
+}
+
+/* ==================== REPORT FORM PAGE ==================== */
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #dcdcdc;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid #303030;
+  border-radius: 5px;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 9px 12px;
+  transition: border-color 140ms ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.form-select option {
+  background: #1b1b1b;
+  color: #f0f0f0;
+}
+
+.form-hint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--fg-muted);
+}
+
+.form-alert {
+  padding: 11px 14px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid #303030;
+  background: #141414;
+  color: #e4e4e4;
+}
+
+.form-alert.success {
+  border-color: rgba(70, 200, 107, 0.45);
+  background: rgba(70, 200, 107, 0.1);
+  color: #9bf0b3;
+}
+
+.form-alert.error {
+  border-color: rgba(240, 100, 80, 0.5);
+  background: rgba(240, 100, 80, 0.12);
+  color: #ffb3a8;
+}
+
+.form-alert.info {
+  border-color: rgba(42, 182, 246, 0.45);
+  background: rgba(42, 182, 246, 0.1);
+  color: #9edfff;
+}
+
+.sr-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1080px) {
   .inspector {
@@ -1738,7 +1856,8 @@ tr:last-child td {
     padding: 20px 16px;
   }
   .pillar-grid,
-  .guide-cards-row {
+  .guide-cards-row,
+  .form-grid {
     grid-template-columns: 1fr;
   }
   .hero-banner {
