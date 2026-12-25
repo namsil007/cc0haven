@@ -7,7 +7,7 @@ Bilingual (Traditional Chinese & English) search index aggregating **2,075+ zero
 - **Live Site (GitHub Pages)**: https://namsil007.github.io/cc0haven/
 - **繁體中文版**: https://namsil007.github.io/cc0haven/zh/
 - **About, Disclaimer & CC0 Creator Credits**: https://namsil007.github.io/cc0haven/about/
-- **Free Quixel Megascans Alternatives Guide**: https://namsil007.github.io/cc0haven/guides/free-megascans-alternatives/
+- **Free 8K CC0 PBR Textures & 3D Scans Guide**: https://namsil007.github.io/cc0haven/guides/free-8k-pbr-textures/
 - **Game Jam CC0 3D Starter Pack Guide**: https://namsil007.github.io/cc0haven/guides/game-jam-cc0-starter-pack/
 - **AI 3D Generator Matrix**: https://namsil007.github.io/cc0haven/ai-tools/
 - **RSS Feed**: https://namsil007.github.io/cc0haven/feed.xml

@@ -61,7 +61,7 @@ const SEO_CATEGORIES = [
     query: 'type=plant',
     titleEn: 'Free CC0 3D Plants, Trees & Foliage Scans',
     titleZh: '免費 CC0 3D 植物、樹木、草叢與枯木掃描',
-    descEn: 'Megascans-style 3D plants, trees, saplings, potted flowers, grass tufts, moss, logs, and stumps with 8K PBR textures — zero login CC0.',
+    descEn: 'Photoreal 3D plants, trees, saplings, potted flowers, grass tufts, moss, logs, and stumps with 8K PBR textures — zero login CC0.',
     descZh: '免登入直載 8K 寫實樹木、樹苗、灌木蕨類、盆栽花卉、苔蘚草叢與枯木樹樁 3D 掃描資產。',
     cover: 'images/col_nature.jpg',
     matchFn: (item) => item.section === 'plant'
@@ -451,13 +451,13 @@ function findRelatedItems(target, allItems, limit = 6) {
 
 const GUIDE_LINKS = [
   {
-    slug: 'free-megascans-alternatives',
-    kickerEn: 'GUIDE · PBR & SCANS',
-    kickerZh: '精選指南 · PBR 與植物',
-    titleEn: 'Free Quixel Megascans Alternatives (Zero Login CC0)',
-    titleZh: 'Quixel Megascans 免費替代網站整理（免登入 CC0）',
-    descEn: 'Compare Poly Haven, ambientCG, Three D Scans & Texture Ninja for 8K PBR textures and 3D scans without Fab login.',
-    descZh: '完整比較 Poly Haven、ambientCG、Three D Scans 與 Texture Ninja，免登入下載 8K PBR 貼圖與掃描模型。'
+    slug: 'free-8k-pbr-textures',
+    kickerEn: 'GUIDE · 8K PBR & SCANS',
+    kickerZh: '精選指南 · 8K PBR 與掃描',
+    titleEn: 'Free 8K CC0 PBR Textures & 3D Scans Guide (Zero Login)',
+    titleZh: '免費 8K CC0 PBR 材質與寫實掃描指南（免登入直載）',
+    descEn: 'How to pick 2K/4K/8K PBR maps & browse Poly Haven, ambientCG, Three D Scans, and Texture Ninja with zero login.',
+    descZh: '解析 2K/4K/8K PBR 貼圖挑選重點，彙整 Poly Haven、ambientCG、Three D Scans 與 Texture Ninja 免登入來源。'
   },
   {
     slug: 'game-jam-cc0-starter-pack',
@@ -553,7 +553,7 @@ function sidebarHtml(basePrefix, site, lang, isCatalog, catalog = null) {
       <div class="side-micro-label" data-zh="精選指南" data-en="Guides">${isEn ? 'Guides' : '精選指南'}</div>
       ${GUIDE_LINKS.map((g) => `
         <a class="nav-row" style="padding:7px 16px" href="${basePrefix}guides/${g.slug}/">
-          <span class="nav-row-left" style="gap:8px">${ICONS.book}<span style="font-size:12px" data-zh="${esc(g.slug === 'free-megascans-alternatives' ? 'Megascans 免費替代' : 'Game Jam 免費素材包')}" data-en="${esc(g.slug === 'free-megascans-alternatives' ? 'Megascans Alternatives' : 'Game Jam Starter Pack')}">${esc(isEn ? (g.slug === 'free-megascans-alternatives' ? 'Megascans Alternatives' : 'Game Jam Starter Pack') : (g.slug === 'free-megascans-alternatives' ? 'Megascans 免費替代' : 'Game Jam 免費素材包'))}</span></span>
+          <span class="nav-row-left" style="gap:8px">${ICONS.book}<span style="font-size:12px" data-zh="${esc(g.slug === 'free-8k-pbr-textures' ? '8K PBR 材質指南' : 'Game Jam 免費素材包')}" data-en="${esc(g.slug === 'free-8k-pbr-textures' ? '8K PBR Textures Guide' : 'Game Jam Starter Pack')}">${esc(isEn ? (g.slug === 'free-8k-pbr-textures' ? '8K PBR Textures Guide' : 'Game Jam Starter Pack') : (g.slug === 'free-8k-pbr-textures' ? '8K PBR 材質指南' : 'Game Jam 免費素材包'))}</span></span>
         </a>
       `).join('')}
       <div class="side-sep"></div>
@@ -582,7 +582,7 @@ function siteFooterHtml(basePrefix, lang) {
       </div>
       <div class="footer-links">
         <a href="${basePrefix}about/" data-zh="關於本站與致謝" data-en="About &amp; CC0 Credits">${isEn ? 'About &amp; CC0 Credits' : '關於本站與致謝'}</a>
-        <a href="${basePrefix}guides/free-megascans-alternatives/" data-zh="Megascans 免費替代" data-en="Megascans Alternatives">${isEn ? 'Megascans Alternatives' : 'Megascans 免費替代'}</a>
+        <a href="${basePrefix}guides/free-8k-pbr-textures/" data-zh="8K PBR 材質指南" data-en="8K PBR Guide">${isEn ? '8K PBR Guide' : '8K PBR 材質指南'}</a>
         <a href="${basePrefix}guides/game-jam-cc0-starter-pack/" data-zh="Game Jam 免費包" data-en="Game Jam Starter Pack">${isEn ? 'Game Jam Starter Pack' : 'Game Jam 免費包'}</a>
         <a href="${basePrefix}ai-tools/" data-zh="AI 3D 工具比較" data-en="AI 3D Matrix">${isEn ? 'AI 3D Matrix' : 'AI 3D 工具比較'}</a>
         <a href="${basePrefix}feed.xml">RSS Feed</a>
@@ -662,8 +662,8 @@ function catalogMainHtml(basePrefix, lang, catalog) {
   const sourceCount = sources.length || 14;
 
   const annHtml = isEn
-    ? `CAN’T FIND A FREE CC0 ASSET? <a href="${basePrefix}ai-tools/">COMPARE 2026 AI 3D GENERATORS →</a>`
-    : `免費 CC0 庫找不到剛好要的模型？ <a href="${basePrefix}ai-tools/">查看 2026 AI 3D 生成工具比較表 →</a>`;
+    ? `100% INDEPENDENT INDEX · ZERO RE-HOSTING — FOREVER GRATEFUL TO EVERY CREATOR SHARING CC0 ASSETS ♥ <a href="${basePrefix}about/">CREDITS &amp; SUPPORT CREATORS →</a>`
+    : `純彙整索引、絕不搬運盜版 — 永遠感謝每一位無私分享 CC0 資產的創作者 ♥ <a href="${basePrefix}about/">查看完整來源致謝與贊助清單 →</a>`;
 
   const heroDateText = isEn ? 'DEC 2026 · ZERO-LOGIN CC0 INDEX' : '2026 年 12 月 · 免登入 CC0 彙整索引';
   const heroTitleText = isEn ? 'FREE CC0 3D ASSETS & PBR SURFACES' : '免登入 CC0 3D 模型與 PBR 材質庫';
@@ -1186,7 +1186,7 @@ function aboutMainHtml(catalog, basePrefix, lang) {
         </div>
         <div class="pillar-card">
           <h3 data-zh="純粹做搜尋與授權除雷" data-en="Search &amp; License Clarity Only">${isEn ? 'Search &amp; License Clarity Only' : '純粹做搜尋與授權除雷'}</h3>
-          <p data-zh="我們將 14 個免登入來源統一整理為 Megascans 式三層分類，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。" data-en="We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.">${isEn ? 'We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.' : '我們將 14 個免登入來源統一整理為 Megascans 式三層分類，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。'}</p>
+          <p data-zh="我們將 14 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。" data-en="We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.">${isEn ? 'We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.' : '我們將 14 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。'}</p>
         </div>
       </div>
     </section>
@@ -1235,34 +1235,34 @@ function aboutMainHtml(catalog, basePrefix, lang) {
   </main>`;
 }
 
-const MEGASCANS_FAQS = [
+const PBR_GUIDE_FAQS = [
   {
-    qEn: 'Are these Quixel Megascans alternatives truly free for commercial games?',
-    qZh: '這些 Megascans 免費替代網站真的可以免費商業使用嗎？',
-    aEn: 'Yes. Poly Haven, ambientCG, Three D Scans, and Texture Ninja release their indexed assets under CC0 / Public Domain, meaning you can use them in commercial games, films, and ArchViz without paying royalties or giving credit (though crediting creators is always appreciated).',
-    aZh: '可以。Poly Haven、ambientCG、Three D Scans 與 Texture Ninja 皆以 CC0／公眾領域授權釋出，可免費且免署名用於商業遊戲、動畫或建築視覺化專案（當然我們依然鼓勵主動感謝創作者）。'
+    qEn: 'Are these CC0 PBR textures and 3D scans truly free for commercial projects?',
+    qZh: '這些 CC0 PBR 材質與 3D 掃描檔真的可以免費商業使用嗎？',
+    aEn: 'Yes. Poly Haven, ambientCG, Three D Scans, and Texture Ninja release their indexed assets under CC0 / Public Domain, meaning you can use them in commercial games, films, and ArchViz without paying royalties or giving credit (though supporting creators is always appreciated).',
+    aZh: '可以。Poly Haven、ambientCG、Three D Scans 與 Texture Ninja 皆以 CC0／公眾領域授權釋出，可免費且免署名用於商業遊戲、動畫或建築視覺化專案（當然我們依然鼓勵主動感謝與支持創作者）。'
   },
   {
-    qEn: 'Do I need a Fab, Epic Games, or any account to download?',
-    qZh: '下載這些 8K PBR 材質或 3D 模型需要註冊 Fab 或網站帳號嗎？',
+    qEn: 'Do I need to register an account or log in to download?',
+    qZh: '下載這些 8K PBR 材質或 3D 掃描檔需要註冊帳號或登入嗎？',
     aEn: 'No login is required. Every asset indexed on CC0Haven links straight to the original creator’s zero-login download page.',
     aZh: '完全不需要。CC0Haven 只收錄免登入即可直連下載的公開來源，點擊即可前往原作者官網下載。'
   },
   {
-    qEn: 'Does CC0Haven host or re-upload Quixel Megascans or third-party files?',
-    qZh: 'CC0Haven 會搬運或託管 Megascans 或別人的 3D 檔案嗎？',
-    aEn: 'Never. CC0Haven is strictly an independent search and metadata index. We do not pirate, mirror, or redistribute any files, and we never include proprietary Quixel Megascans assets.',
-    aZh: '絕不會。CC0Haven 只是獨立搜尋與彙整索引站，不搬運、不盜版、不託管任何檔案，也不會收錄非 CC0 的專有商業資產。'
+    qEn: 'Does CC0Haven host or re-upload third-party texture archives?',
+    qZh: 'CC0Haven 會搬運或託管別人的貼圖壓縮檔嗎？',
+    aEn: 'Never. CC0Haven is strictly an independent search and metadata index. We do not pirate, mirror, or redistribute any files — all downloads are served directly by the original creators.',
+    aZh: '絕不會。CC0Haven 只是獨立搜尋與彙整索引站，不搬運、不盜版、不託管任何檔案，所有下載皆由原作者官網直接提供。'
   },
   {
-    qEn: 'Which format and resolution should I choose for Blender, Unreal, or Godot?',
-    qZh: '在 Blender、Unreal 或 Godot 該選哪種貼圖解析度？',
-    aEn: 'Start with 2K JPG/PNG for background props and mobile/indie targets, and reserve 4K or 8K seamless maps for close-up hero ground surfaces, brick walls, and architectural renders.',
-    aZh: '背景道具與獨立遊戲建議先用 2K 以節省記憶體；特寫地面、紅磚牆或主視覺渲染場景再下載 4K 或 8K 無縫貼圖。'
+    qEn: 'How should I choose between 2K, 4K, 8K, and DirectX vs OpenGL normal maps?',
+    qZh: '2K、4K、8K 與 DirectX／OpenGL 法線貼圖該怎麼選？',
+    aEn: 'Use 1K–2K for background props, mobile, and web games; 4K for hero props and gameplay ground surfaces; and 8K only for close-up Blender or ArchViz renders. Choose OpenGL (Y+) for Blender, Godot, and Unity, and DirectX (Y-) for Unreal Engine (or flip the green channel if needed).',
+    aZh: '背景道具、手機或網頁遊戲建議用 1K–2K；主角道具與主要地面用 4K；特寫 Blender 或建築視覺化渲染再用 8K。法線貼圖部分，Blender／Godot／Unity 選 OpenGL（Y+），Unreal Engine 選 DirectX（Y-），必要時翻轉綠色通道即可。'
   }
 ];
 
-function megascansGuideMainHtml(catalog, basePrefix, lang) {
+function pbrGuideMainHtml(catalog, basePrefix, lang) {
   const isEn = lang === 'en';
   const allItems = catalog.items || [];
   const sourceStats = new Map(summarizeSources(catalog).map((s) => [s.name, s]));
@@ -1287,8 +1287,17 @@ function megascansGuideMainHtml(catalog, basePrefix, lang) {
       <div class="mono" style="font-size:11px;color:var(--safe);margin-bottom:6px">
         GUIDE · UPDATED DEC 2026 · ZERO-LOGIN CC0
       </div>
-      <h1 style="margin:0 0 8px;font-size:26px;font-weight:900;line-height:1.2" data-zh="Quixel Megascans 免費替代網站整理（免登入 CC0 8K PBR）" data-en="Best Free Quixel Megascans Alternatives (Zero Login CC0)">${isEn ? 'Best Free Quixel Megascans Alternatives (Zero Login CC0)' : 'Quixel Megascans 免費替代網站整理（免登入 CC0 8K PBR）'}</h1>
-      <p style="margin:0;color:#b8b8b8;font-size:14px;line-height:1.6" data-zh="Megascans 併入 Fab 後，許多創作者改找免登入、無版權爭議且支援 8K PBR 的開放來源。本指南整理目前最值得信賴的 4 大 CC0 來源，所有下載皆直連原作者官網，感謝這些團隊無私貢獻！" data-en="Looking for zero-login, commercial-safe 8K PBR textures, 3D plants, and photogrammetry scans without Fab account barriers? Here are the 4 most generous CC0 open-asset libraries — with direct links crediting every original creator.">${isEn ? 'Looking for zero-login, commercial-safe 8K PBR textures, 3D plants, and photogrammetry scans without Fab account barriers? Here are the 4 most generous CC0 open-asset libraries — with direct links crediting every original creator.' : 'Megascans 併入 Fab 後，許多創作者改找免登入、無版權爭議且支援 8K PBR 的開放來源。本指南整理目前最值得信賴的 4 大 CC0 來源，所有下載皆直連原作者官網，感謝這些團隊無私貢獻！'}</p>
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:900;line-height:1.2" data-zh="免費 8K CC0 PBR 材質與寫實掃描指南（免登入直載）" data-en="Free 8K CC0 PBR Textures &amp; 3D Scans Guide (Zero Login)">${isEn ? 'Free 8K CC0 PBR Textures &amp; 3D Scans Guide (Zero Login)' : '免費 8K CC0 PBR 材質與寫實掃描指南（免登入直載）'}</h1>
+      <p style="margin:0;color:#b8b8b8;font-size:14px;line-height:1.6" data-zh="幫獨立遊戲開發者與 Blender、Unreal、Godot 創作者整理 4 大免登入、免署名可商用的 CC0 PBR 材質與 3D 掃描來源，並附上貼圖通道與解析度挑選重點。所有下載皆直連原作者官網，永遠感謝這些團隊無私貢獻！" data-en="A practical guide to the 4 most generous zero-login CC0 libraries for seamless 8K PBR textures, 3D plants, and photogrammetry scans in Blender, Unreal, Unity, and Godot — plus how to choose the right maps and resolutions. Every link goes straight to the original creator.">${isEn ? 'A practical guide to the 4 most generous zero-login CC0 libraries for seamless 8K PBR textures, 3D plants, and photogrammetry scans in Blender, Unreal, Unity, and Godot — plus how to choose the right maps and resolutions. Every link goes straight to the original creator.' : '幫獨立遊戲開發者與 Blender、Unreal、Godot 創作者整理 4 大免登入、免署名可商用的 CC0 PBR 材質與 3D 掃描來源，並附上貼圖通道與解析度挑選重點。所有下載皆直連原作者官網，永遠感謝這些團隊無私貢獻！'}</p>
+    </section>
+
+    <section class="dark-panel guide-prose" style="margin-top:18px">
+      <h2 style="margin-top:0" data-zh="PBR 貼圖通道與解析度快速挑選指南" data-en="PBR Map &amp; Resolution Quick Guide">${isEn ? 'PBR Map &amp; Resolution Quick Guide' : 'PBR 貼圖通道與解析度快速挑選指南'}</h2>
+      <ul style="margin-bottom:0">
+        <li data-zh="核心 PBR 貼圖通道：Albedo／Diffuse（固有色）、Normal（法線凹凸細節）、Roughness（粗糙度／反光散射）、Displacement／Height（高度置換）與 AO（環境光遮蔽，增添縫隙立體感）。" data-en="Core PBR channels: Albedo/Diffuse (base color), Normal (surface micro-detail), Roughness (matte vs. glossy response), Displacement/Height (silhouette depth), and AO (ambient occlusion for crevices).">${isEn ? 'Core PBR channels: Albedo/Diffuse (base color), Normal (surface micro-detail), Roughness (matte vs. glossy response), Displacement/Height (silhouette depth), and AO (ambient occlusion for crevices).' : '核心 PBR 貼圖通道：Albedo／Diffuse（固有色）、Normal（法線凹凸細節）、Roughness（粗糙度／反光散射）、Displacement／Height（高度置換）與 AO（環境光遮蔽，增添縫隙立體感）。'}</li>
+        <li data-zh="解析度預算建議：1K–2K 適合背景道具、手機與網頁遊戲；4K 適合主角物件與主要地面；8K 留給特寫鏡頭、Blender 靜幀與建築視覺化渲染，避免爆顯示卡記憶體。" data-en="Resolution budget: pick 1K–2K for background props and mobile/web games, 4K for hero props and gameplay ground surfaces, and save 8K for close-up Blender or ArchViz renders to protect VRAM.">${isEn ? 'Resolution budget: pick 1K–2K for background props and mobile/web games, 4K for hero props and gameplay ground surfaces, and save 8K for close-up Blender or ArchViz renders to protect VRAM.' : '解析度預算建議：1K–2K 適合背景道具、手機與網頁遊戲；4K 適合主角物件與主要地面；8K 留給特寫鏡頭、Blender 靜幀與建築視覺化渲染，避免爆顯示卡記憶體。'}</li>
+        <li data-zh="純 CC0 免登入授權安心用：本指南收錄來源皆可免註冊直接從原作者官方頁面下載，放心修改並用於商業專案；若素材對專案有幫助，也歡迎贊助支持原作者。" data-en="Pure CC0 zero-login licensing safety: every source below offers direct downloads straight from the official creator page with commercial-safe CC0 terms — please consider supporting creators directly when their work helps your project.">${isEn ? 'Pure CC0 zero-login licensing safety: every source below offers direct downloads straight from the official creator page with commercial-safe CC0 terms — please consider supporting creators directly when their work helps your project.' : '純 CC0 免登入授權安心用：本指南收錄來源皆可免註冊直接從原作者官方頁面下載，放心修改並用於商業專案；若素材對專案有幫助，也歡迎贊助支持原作者。'}</li>
+      </ul>
     </section>
 
     <section class="source-grid" style="margin-top:18px">
@@ -1340,7 +1349,7 @@ function megascansGuideMainHtml(catalog, basePrefix, lang) {
     <section style="margin-top:28px">
       <h2 class="gallery-title" style="margin-bottom:12px" data-zh="常見問題（FAQ）" data-en="Frequently Asked Questions">${isEn ? 'Frequently Asked Questions' : '常見問題（FAQ）'}</h2>
       <div class="faq-list">
-        ${MEGASCANS_FAQS.map((f) => `
+        ${PBR_GUIDE_FAQS.map((f) => `
         <div class="faq-item">
           <h3 data-zh="${esc(f.qZh)}" data-en="${esc(f.qEn)}">${esc(isEn ? f.qEn : f.qZh)}</h3>
           <p data-zh="${esc(f.aZh)}" data-en="${esc(f.aEn)}">${esc(isEn ? f.aEn : f.aZh)}</p>
@@ -1654,37 +1663,37 @@ async function main() {
     ]
   }));
 
-  // High-Intent SEO Guide 1: Free Quixel Megascans Alternatives
-  const megTitle = isDefaultEn
-    ? `Best Free Quixel Megascans Alternatives (Zero Login CC0) | ${site.siteName}`
-    : `Quixel Megascans 免費替代網站整理（免登入 CC0 8K PBR）| ${site.siteName}`;
-  const megDesc = isDefaultEn
-    ? 'Compare Poly Haven, ambientCG, Three D Scans, and Texture Ninja for zero-login 8K CC0 PBR textures, 3D plants, and scans without Fab login.'
-    : '免登入下載 8K CC0 PBR 材質與寫實掃描模型：完整比較 Poly Haven、ambientCG、Three D Scans 與 Texture Ninja。';
-  await writeFileEnsured(path.join(DIST, 'guides/free-megascans-alternatives/index.html'), layoutHtml({
-    title: megTitle,
-    description: megDesc,
+  // High-Intent SEO Guide 1: Free 8K CC0 PBR Textures & 3D Scans Guide
+  const pbrTitle = isDefaultEn
+    ? `Free 8K CC0 PBR Textures & 3D Scans Guide (Zero Login) | ${site.siteName}`
+    : `免費 8K CC0 PBR 材質與寫實掃描指南（免登入直載）| ${site.siteName}`;
+  const pbrDesc = isDefaultEn
+    ? 'Practical guide to zero-login 8K CC0 PBR textures, 3D plants, and scans from Poly Haven, ambientCG, Three D Scans, and Texture Ninja — plus map & resolution tips.'
+    : '免登入下載 8K CC0 PBR 材質與寫實掃描模型：完整比較 Poly Haven、ambientCG、Three D Scans 與 Texture Ninja，附貼圖通道與解析度挑選重點。';
+  await writeFileEnsured(path.join(DIST, 'guides/free-8k-pbr-textures/index.html'), layoutHtml({
+    title: pbrTitle,
+    description: pbrDesc,
     lang: defaultLang,
     basePrefix: '../../',
-    canonicalPath: '/guides/free-megascans-alternatives/',
+    canonicalPath: '/guides/free-8k-pbr-textures/',
     site,
     isCatalog: false,
     ogImage: `${cleanBase}/images/col_nature.jpg`,
-    mainContent: megascansGuideMainHtml(catalog, '../../', defaultLang),
+    mainContent: pbrGuideMainHtml(catalog, '../../', defaultLang),
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: megTitle,
-        description: megDesc,
+        headline: pbrTitle,
+        description: pbrDesc,
         dateModified: today,
-        url: `${cleanBase}/guides/free-megascans-alternatives/`,
+        url: `${cleanBase}/guides/free-8k-pbr-textures/`,
         image: `${cleanBase}/images/col_nature.jpg`
       },
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: MEGASCANS_FAQS.map((f) => ({
+        mainEntity: PBR_GUIDE_FAQS.map((f) => ({
           '@type': 'Question',
           name: isDefaultEn ? f.qEn : f.qZh,
           acceptedAnswer: { '@type': 'Answer', text: isDefaultEn ? f.aEn : f.aZh }
@@ -1692,7 +1701,7 @@ async function main() {
       },
       breadcrumbJsonLd(cleanBase, [
         { name: site.siteName, path: '/' },
-        { name: isDefaultEn ? 'Free Megascans Alternatives' : 'Megascans 免費替代', path: '/guides/free-megascans-alternatives/' }
+        { name: isDefaultEn ? 'Free 8K PBR Textures Guide' : '8K PBR 材質指南', path: '/guides/free-8k-pbr-textures/' }
       ])
     ]
   }));
@@ -1746,7 +1755,7 @@ async function main() {
     ...(isDefaultEn ? [] : [{ path: '/en/', lastmod: today }]),
     { path: '/about/', lastmod: today },
     { path: '/ai-tools/', lastmod: today },
-    { path: '/guides/free-megascans-alternatives/', lastmod: today },
+    { path: '/guides/free-8k-pbr-textures/', lastmod: today },
     { path: '/guides/game-jam-cc0-starter-pack/', lastmod: today }
   ];
 

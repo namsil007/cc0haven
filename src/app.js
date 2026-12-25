@@ -87,7 +87,7 @@
       aiTools: 'AI 3D 工具比較',
       cc0Verified: '100% 真 CC0',
       favorites: '我的收藏',
-      bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
+      bannerHtml: '純彙整索引、絕不搬運盜版 — 永遠感謝每一位無私分享 CC0 資產的創作者 ♥ <a href="ABOUT_LINK">查看完整來源致謝與贊助清單 →</a>',
       heroDate: '2026 年 12 月 · 免登入 CC0 彙整索引',
       heroTitle: '免登入 CC0 3D 模型與 PBR 材質庫',
       heroSub: (n, s = 14) => `獨立彙整 ${s} 個免費來源、共 ${Number(n).toLocaleString()} 筆免登入 CC0 3D 模型、植物與 8K PBR 材質——不搬運檔案，全站直連原作者官網下載。`,
@@ -146,7 +146,7 @@
       aiTools: 'AI 3D Tools',
       cc0Verified: '100% CC0 Free',
       favorites: 'Favorites',
-      bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
+      bannerHtml: '100% INDEPENDENT INDEX · ZERO RE-HOSTING — FOREVER GRATEFUL TO EVERY CREATOR SHARING CC0 ASSETS ♥ <a href="ABOUT_LINK">CREDITS &amp; SUPPORT CREATORS →</a>',
       heroDate: 'DEC 2026 · ZERO-LOGIN CC0 INDEX',
       heroTitle: 'FREE CC0 3D ASSETS & PBR SURFACES',
       heroSub: (n, s = 14) => `Independent search index aggregating ${Number(n).toLocaleString()} zero-login 3D models, plants & 8K PBR surfaces from ${s} generous creators — every download goes straight to the original source.`,
@@ -350,7 +350,7 @@
     set('col3Title', t.col3Title);
 
     const ann = $('announcementText');
-    if (ann) ann.innerHTML = t.bannerHtml.replace('AI_LINK', `${basePrefix}ai-tools/`);
+    if (ann) ann.innerHTML = t.bannerHtml.replace('ABOUT_LINK', `${basePrefix}about/`);
 
     const selType = $('selType');
     if (selType) {
