@@ -721,14 +721,6 @@ function catalogMainHtml(basePrefix, lang, catalog, showAiTools = false) {
         </a>`;
   }).join('');
 
-  const catChips = SEO_CATEGORIES.map((cat) => {
-    const cnt = allItems.filter(cat.matchFn).length;
-    if (cnt === 0) return '';
-    const zhLbl = cat.titleZh.split('（')[0].replace(/^免費 CC0 /, '');
-    const enLbl = cat.titleEn.replace(/^Free CC0 /, '').split(' (')[0];
-    return `<a class="seo-dir-chip" href="${basePrefix}category/${cat.slug}/"><span data-zh="${esc(zhLbl)}" data-en="${esc(enLbl)}">${esc(isEn ? enLbl : zhLbl)}</span><span class="seo-dir-count mono">${cnt}</span></a>`;
-  }).join('');
-
   return `
   <header class="search-header">
     <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
@@ -869,42 +861,6 @@ function catalogMainHtml(basePrefix, lang, catalog, showAiTools = false) {
           <button id="btnLoadMore" type="button" class="util-btn" style="padding:0 22px;height:36px"></button>
         </div>
         <div id="emptyFunnel" class="dark-panel hidden" style="margin-top:16px"></div>
-      </section>
-
-      <section class="seo-directory">
-        <div class="seo-dir-head">
-          <h2 class="seo-dir-title" data-zh="瀏覽全部分類專頁與免費指南" data-en="Browse All Categories &amp; CC0 Guides">${isEn ? 'Browse All Categories &amp; CC0 Guides' : '瀏覽全部分類專頁與免費指南'}</h2>
-          <p class="seo-dir-sub" data-zh="可直達的獨立分類頁面，方便搜尋引擎索引與快速分享特定類型 CC0 素材。" data-en="Dedicated static landing pages organized by material, prop type, and game genre — zero login required.">${isEn ? 'Dedicated static landing pages organized by material, prop type, and game genre — zero login required.' : '可直達的獨立分類頁面，方便搜尋引擎索引與快速分享特定類型 CC0 素材。'}</p>
-        </div>
-        <div class="seo-dir-grid">${catChips}</div>
-        <div class="guide-cards-row">
-          ${GUIDE_LINKS.map((g) => `
-          <a class="guide-card" href="${basePrefix}guides/${g.slug}/">
-            <div>
-              <div class="guide-card-kicker" data-zh="${esc(g.kickerZh)}" data-en="${esc(g.kickerEn)}">${esc(isEn ? g.kickerEn : g.kickerZh)}</div>
-              <div class="guide-card-title" style="margin-top:4px" data-zh="${esc(g.titleZh)}" data-en="${esc(g.titleEn)}">${esc(isEn ? g.titleEn : g.titleZh)}</div>
-              <div class="guide-card-desc" style="margin-top:6px" data-zh="${esc(g.descZh)}" data-en="${esc(g.descEn)}">${esc(isEn ? g.descEn : g.descZh)}</div>
-            </div>
-            <div class="guide-card-cta" data-zh="閱讀完整指南 →" data-en="Read Guide →">${isEn ? 'Read Guide →' : '閱讀完整指南 →'}</div>
-          </a>`).join('')}
-          <a class="guide-card" href="${basePrefix}about/">
-            <div>
-              <div class="guide-card-kicker" data-zh="透明度 · 創作者致謝" data-en="TRANSPARENCY · CREDITS">${isEn ? 'TRANSPARENCY · CREDITS' : '透明度 · 創作者致謝'}</div>
-              <div class="guide-card-title" style="margin-top:4px" data-zh="彙整索引聲明與 ${sourceCount} 個來源致謝" data-en="Index Policy &amp; All ${sourceCount} Source Credits">${isEn ? `Index Policy &amp; All ${sourceCount} Source Credits` : `彙整索引聲明與 ${sourceCount} 個來源致謝`}</div>
-              <div class="guide-card-desc" style="margin-top:6px" data-zh="了解我們為何不搬運檔案、如何直連原站，以及如何贊助支持每位無私分享的 CC0 創作者。" data-en="See why we never mirror files, link directly to original sites, and how to support CC0 creators directly.">${isEn ? 'See why we never mirror files, link directly to original sites, and how to support CC0 creators directly.' : '了解我們為何不搬運檔案、如何直連原站，以及如何贊助支持每位無私分享的 CC0 創作者。'}</div>
-            </div>
-            <div class="guide-card-cta" data-zh="查看完整聲明 →" data-en="View Credits →">${isEn ? 'View Credits →' : '查看完整聲明 →'}</div>
-          </a>
-          ${showAiTools ? `
-          <a class="guide-card" href="${basePrefix}ai-tools/">
-            <div>
-              <div class="guide-card-kicker" data-zh="工具比較 · 補缺方案" data-en="COMPARISON · AI 3D">${isEn ? 'COMPARISON · AI 3D' : '工具比較 · 補缺方案'}</div>
-              <div class="guide-card-title" style="margin-top:4px" data-zh="2026 AI 3D 生成工具比較矩陣" data-en="2026 AI 3D Generator Matrix">${isEn ? '2026 AI 3D Generator Matrix' : '2026 AI 3D 生成工具比較矩陣'}</div>
-              <div class="guide-card-desc" style="margin-top:6px" data-zh="免費 CC0 庫找不到剛好要的模型？比較 6 大 AI 工具的免費額度、四邊面與遊戲匯出。" data-en="Compare Tripo 3D, Meshy AI, 3D AI Studio &amp; more by free credits, quad topology, and exports.">${isEn ? 'Compare Tripo 3D, Meshy AI, 3D AI Studio &amp; more by free credits, quad topology, and exports.' : '免費 CC0 庫找不到剛好要的模型？比較 6 大 AI 工具的免費額度、四邊面與遊戲匯出。'}</div>
-            </div>
-            <div class="guide-card-cta" data-zh="查看比較表 →" data-en="Compare Tools →">${isEn ? 'Compare Tools →' : '查看比較表 →'}</div>
-          </a>` : ''}
-        </div>
       </section>
 
       ${siteFooterHtml(basePrefix, lang, showAiTools)}

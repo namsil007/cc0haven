@@ -51,7 +51,7 @@
   },
   "report": {
     "provider": "web3forms",
-    "web3formsAccessKey": "",
+    "web3formsAccessKey": "c8b2a8b1-f1ca-4ace-bd08-d97754a401eb",
     "googleFormUrl": ""
   }
 }

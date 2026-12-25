@@ -217,23 +217,27 @@
       }
 
       try {
+        const payload = {
+          access_key: wKey,
+          subject: `[CC0Haven Report] ${data.category}${data.assetId ? ` — ${data.assetId}` : ''}`,
+          from_name: 'CC0Haven Report Form',
+          botcheck: false,
+          category: data.category,
+          message: data.message
+        };
+        if (data.assetId) payload.asset_id = data.assetId;
+        if (data.assetUrl) payload.asset_url = data.assetUrl;
+        if (data.email) {
+          payload.email = data.email;
+          payload.replyto = data.email;
+        }
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json'
           },
-          body: JSON.stringify({
-            access_key: wKey,
-            subject: `[CC0Haven Report] ${data.category}${data.assetId ? ` — ${data.assetId}` : ''}`,
-            from_name: 'CC0Haven Report Form',
-            botcheck: '',
-            category: data.category,
-            asset_id: data.assetId,
-            asset_url: data.assetUrl,
-            message: data.message,
-            email: data.email || 'no-reply@cc0haven.local'
-          })
+          body: JSON.stringify(payload)
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.success === false) {
