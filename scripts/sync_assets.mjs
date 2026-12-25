@@ -5,6 +5,8 @@ import { fetchPolyHavenItems } from './sources/polyhaven.mjs';
 import { fetchThreeDScansItems } from './sources/threedscans.mjs';
 import { fetchBlenderBoomItems } from './sources/blenderboom.mjs';
 import { fetchAmbientCGItems } from './sources/ambientcg.mjs';
+import { fetchCGBookcaseItems } from './sources/cgbookcase.mjs';
+import { fetchCC03DItems } from './sources/cc03d.mjs';
 import { TAXONOMY_SECTIONS, LEGACY_CAT_ALIASES, classifyAsset } from './taxonomy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,10 +20,12 @@ const TDS_MEDIA_CACHE_PATH = path.join(ROOT, 'data/threedscans_media_cache.json'
 const TDS_ITEMS_CACHE_PATH = path.join(ROOT, 'data/threedscans_items_cache.json');
 const BB_ITEMS_CACHE_PATH = path.join(ROOT, 'data/blenderboom_items_cache.json');
 const ACG_ITEMS_CACHE_PATH = path.join(ROOT, 'data/ambientcg_items_cache.json');
+const CGB_ITEMS_CACHE_PATH = path.join(ROOT, 'data/cgbookcase_items_cache.json');
+const CC03D_ITEMS_CACHE_PATH = path.join(ROOT, 'data/cc03d_items_cache.json');
 const CATALOG_PATH = path.join(ROOT, 'data/catalog.json');
 
 const REQUEST_HEADERS = {
-  'User-Agent': 'CC0Haven-Catalog/1.0 (https://github.com/namsil007/cc0haven)'
+  'User-Agent': 'CC0Haven-Catalog/1.0'
 };
 
 function translateTokens(text, dict) {
@@ -147,11 +151,15 @@ async function main() {
   const cache = await readJsonSafe(CACHE_PATH, {});
 
   // Run modular API sources independently (errors in one source won't break others)
-  const [phItems, acgItems, tdsItems, bbItems] = await Promise.all([
+  const [phItems, acgItems, cgbItems, tdsItems, bbItems, cc03dItems] = await Promise.all([
     fetchPolyHavenItems(site?.sources?.polyhaven, { headers: REQUEST_HEADERS }),
     fetchAmbientCGItems(site?.sources?.ambientcg, {
       headers: REQUEST_HEADERS,
       itemsCachePath: ACG_ITEMS_CACHE_PATH
+    }),
+    fetchCGBookcaseItems(site?.sources?.cgbookcase, {
+      headers: REQUEST_HEADERS,
+      itemsCachePath: CGB_ITEMS_CACHE_PATH
     }),
     fetchThreeDScansItems(site?.sources?.threedscans, {
       headers: REQUEST_HEADERS,
@@ -161,10 +169,14 @@ async function main() {
     fetchBlenderBoomItems(site?.sources?.blenderboom, {
       headers: REQUEST_HEADERS,
       itemsCachePath: BB_ITEMS_CACHE_PATH
+    }),
+    fetchCC03DItems(site?.sources?.cc03d, {
+      headers: REQUEST_HEADERS,
+      itemsCachePath: CC03D_ITEMS_CACHE_PATH
     })
   ]);
 
-  const fetchedItems = [...phItems, ...acgItems, ...tdsItems, ...bbItems];
+  const fetchedItems = [...phItems, ...acgItems, ...cgbItems, ...tdsItems, ...bbItems, ...cc03dItems];
 
   // Optional LLM delta translation for uncached items
   const uncached = fetchedItems.filter((item) => !cache[item.id]);
@@ -221,9 +233,14 @@ async function main() {
     fallbackImage: item.fallbackImage || ''
   }));
 
-  // Deduplicate by id (curated overrides if same id), attach Megascans taxonomy, sort by descending popularity
+  // Deduplicate by id AND normalized URL (curated overrides if same id), attach Megascans taxonomy, sort by popularity
+  const normUrl = (u) => String(u || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
   const byId = new Map();
+  const seenUrls = new Set();
   for (const item of [...enrichedFetched, ...normalizedCurated]) {
+    const nu = normUrl(item.url);
+    if (nu && seenUrls.has(nu) && !byId.has(item.id)) continue;
+    if (nu) seenUrls.add(nu);
     const tax = classifyAsset(item);
     byId.set(item.id, {
       ...item,

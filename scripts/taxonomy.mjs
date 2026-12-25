@@ -443,21 +443,21 @@ function classifyTexture(item) {
   }
 
   // Brick & Block
-  if (raw.startsWith('brick') || raw.includes('/ bricks') || raw.includes('brick & block')) {
+  if (raw.startsWith('brick') || raw.includes('/ bricks') || raw.includes('brick & block') || (raw.includes('cgbookcase / walls') && hay.includes('brick'))) {
     if (raw.includes('stone block') || raw.includes('ashlar') || raw.includes('sandstone brick')) return makeClassification('texture', 'brick', 'stone_block');
     if (raw.includes('concrete block') || raw.includes('paver')) return makeClassification('texture', 'brick', 'concrete_block');
     return makeClassification('texture', 'brick', 'clay_brick');
   }
 
   // Plaster, Stucco, Facade, Wallpaper (check before Concrete!)
-  if (raw.includes('plaster') || raw.includes('stucco') || raw.includes('/ facade') || raw.includes('wallpaper') || raw.includes('office ceiling')) {
+  if (raw.includes('plaster') || raw.includes('stucco') || raw.includes('/ facade') || raw.includes('wallpaper') || raw.includes('office ceiling') || (raw.includes('cgbookcase / walls') && !hay.includes('stone') && !hay.includes('concrete') && !hay.includes('wood') && !hay.includes('metal'))) {
     if (raw.includes('/ facade') || raw.includes('wallpaper') || raw.includes('office ceiling')) return makeClassification('texture', 'plaster', 'facade_wall');
     if (raw.includes('painted') || raw.includes('over brick')) return makeClassification('texture', 'plaster', 'painted_plaster');
     return makeClassification('texture', 'plaster', 'bare_plaster');
   }
 
   // Concrete
-  if (raw.startsWith('concrete') || raw.includes('/ concrete')) {
+  if (raw.startsWith('concrete') || raw.includes('/ concrete') || ((raw.includes('cgbookcase / walls') || raw.includes('cgbookcase / floor')) && hay.includes('concrete'))) {
     if (raw.includes('exposed') || hay.includes('weathered') || hay.includes('damaged') || hay.includes('cracked')) {
       return makeClassification('texture', 'concrete', 'exposed_rough');
     }
@@ -466,7 +466,7 @@ function classifyTexture(item) {
 
   // Asphalt & Road
   if (raw.startsWith('asphalt') || raw.includes('/ asphalt') || raw.includes('/ road')) {
-    if (raw.includes('track')) return makeClassification('texture', 'asphalt', 'tracks');
+    if (raw.includes('track') || name.includes('marking') || name.includes('arrow')) return makeClassification('texture', 'asphalt', 'tracks');
     return makeClassification('texture', 'asphalt', 'road_asphalt');
   }
 
@@ -475,8 +475,8 @@ function classifyTexture(item) {
     return makeClassification('texture', 'snow', '');
   }
 
-  // Grass, Moss & Scattered Leaves
-  if (raw.includes('/ grass') || raw.includes('grass & vegetation') || raw.includes('/ moss') || raw.includes('scattered leaves')) {
+  // Grass, Moss, Leaves & Plants
+  if (raw.includes('/ grass') || raw.includes('grass & vegetation') || raw.includes('/ moss') || raw.includes('scattered leaves') || raw.includes('/ leaves') || raw.includes('/ plants')) {
     if (raw.includes('moss') || raw.includes('leaves')) return makeClassification('texture', 'grass', 'moss_leaves');
     return makeClassification('texture', 'grass', 'grass_turf');
   }
@@ -489,7 +489,7 @@ function classifyTexture(item) {
 
   // Ground & Terrain (Soil, Mud, Forest Floor, Rocky Ground, Regolith, Clay)
   if (raw.startsWith('ground') || raw.includes('/ ground') || raw.includes('/ clay')) {
-    if (raw.includes('forest floor') || raw.includes('leaf litter')) return makeClassification('texture', 'ground', 'forest_floor');
+    if (raw.includes('forest floor') || raw.includes('leaf litter') || hay.includes('forest')) return makeClassification('texture', 'ground', 'forest_floor');
     if (raw.includes('rocky ground')) return makeClassification('texture', 'ground', 'rocky_ground');
     if (raw.includes('regolith') || raw.includes('lunar')) return makeClassification('texture', 'ground', 'regolith');
     return makeClassification('texture', 'ground', 'soil_mud');
@@ -503,17 +503,17 @@ function classifyTexture(item) {
     return makeClassification('texture', 'rock', 'rock_cliffs');
   }
 
-  // Stone & Paving
-  if (raw.startsWith('stone') || raw.includes('paving stones') || raw.includes('cobblestone')) {
+  // Stone & Paving (including cgbookcase Natural Stone & Paving)
+  if (raw.startsWith('stone') || raw.includes('paving') || raw.includes('cobblestone') || raw.includes('natural stone') || (raw.includes('cgbookcase / walls') && hay.includes('stone'))) {
     if (raw.includes('cobblestone') || raw.includes('paving')) return makeClassification('texture', 'stone', 'cobblestone_paving');
     if (raw.includes('walls') || raw.includes('rubble') || raw.includes('fortress')) return makeClassification('texture', 'stone', 'stone_walls');
     return makeClassification('texture', 'stone', 'slabs_tiles');
   }
 
-  // Wood (Boards, Planks, Floor, Veneer, Bamboo, Wicker)
-  if (raw.startsWith('wood') || raw.includes('/ wood') || raw.includes('/ planks') || raw.includes('/ bamboo') || raw.includes('/ wicker')) {
+  // Wood (Boards, Planks, Floor, Parquet, Veneer, Bamboo, Wicker)
+  if (raw.startsWith('wood') || raw.includes('/ wood') || raw.includes('/ parquet') || raw.includes('/ planks') || raw.includes('/ bamboo') || raw.includes('/ wicker') || (raw.includes('cgbookcase / floor') && (hay.includes('wood') || hay.includes('parquet')))) {
     if (raw.includes('veneer')) return makeClassification('texture', 'wood', 'veneer');
-    if (raw.includes('wood floor') || raw.includes('parquet')) return makeClassification('texture', 'wood', 'wood_floor');
+    if (raw.includes('wood floor') || raw.includes('parquet') || raw.includes('/ floor')) return makeClassification('texture', 'wood', 'wood_floor');
     if (raw.includes('painted') || raw.includes('engineered') || raw.includes('bamboo') || raw.includes('wicker')) {
       return makeClassification('texture', 'wood', 'treated_bamboo');
     }
@@ -534,8 +534,8 @@ function classifyTexture(item) {
     return makeClassification('texture', 'fabric', 'woven_knit');
   }
 
-  // Tile, Ceramic, Roofing, Porcelain
-  if (raw.startsWith('ceramic') || raw.includes('/ tiles') || raw.includes('roofing tiles') || raw.includes('/ porcelain')) {
+  // Tile, Ceramic, Roofing, Porcelain (plus remaining cgbookcase Floor)
+  if (raw.startsWith('ceramic') || raw.includes('/ tiles') || raw.includes('roofing tiles') || raw.includes('/ porcelain') || raw.includes('cgbookcase / floor')) {
     if (raw.includes('terracotta') || raw.includes('quarry')) return makeClassification('texture', 'tile', 'terracotta_quarry');
     if (raw.includes('roofing') || raw.includes('terrazzo') || raw.includes('mosaic') || raw.includes('porcelain')) {
       return makeClassification('texture', 'tile', 'roofing_mosaic');
@@ -548,7 +548,7 @@ function classifyTexture(item) {
     return makeClassification('texture', 'other_surface', 'plastic_rubber');
   }
 
-  // Signs, Paper, Organic, Misc
+  // Signs, Paper, Organic, Surface Imperfections, Cutouts, Patterns, Misc
   return makeClassification('texture', 'other_surface', 'signs_paper');
 }
 
@@ -687,20 +687,21 @@ function classifyModelOrPlant(item) {
     return makeClassification('model', 'food', 'bakery_prepared');
   }
 
-  // Tools, Equipment & Industrial
-  if (raw.startsWith('tools & equipment') || raw.startsWith('industrial & infrastructure')) {
-    if (raw.startsWith('industrial')) return makeClassification('model', 'industrial', 'infrastructure');
+  // Containers & Storage (check barrels before generic industrial so CC0 3D oil barrels route cleanly)
+  if (raw.startsWith('containers & storage') || /\b(oil barrel|barrel)\b/.test(name)) {
+    if (raw.includes('boxes') || raw.includes('crates')) return makeClassification('model', 'containers', 'boxes_crates');
+    if (raw.includes('barrels') || raw.includes('tanks') || /\bbarrel\b/.test(name)) return makeClassification('model', 'containers', 'barrels_tanks');
+    if (raw.includes('cans') || raw.includes('bottles')) return makeClassification('model', 'containers', 'cans_bottles');
+    return makeClassification('model', 'containers', 'bags_baskets');
+  }
+
+  // Tools, Equipment & Industrial (including CC0 3D tools & street barriers)
+  if (raw.startsWith('tools & equipment') || raw.startsWith('industrial & infrastructure') || raw.startsWith('cc0 3d')) {
+    if (/\b(axe|hammer|wrench|saw|screwdriver|pliers|drill)\b/.test(name)) return makeClassification('model', 'industrial', 'hand_power_tools');
+    if (raw.startsWith('industrial') || /\b(barrier|fence)\b/.test(name)) return makeClassification('model', 'industrial', 'infrastructure');
     if (raw.includes('workshop')) return makeClassification('model', 'industrial', 'workshop');
     if (raw.includes('garden')) return makeClassification('model', 'industrial', 'garden_tools');
     return makeClassification('model', 'industrial', 'hand_power_tools');
-  }
-
-  // Containers & Storage
-  if (raw.startsWith('containers & storage')) {
-    if (raw.includes('boxes') || raw.includes('crates')) return makeClassification('model', 'containers', 'boxes_crates');
-    if (raw.includes('barrels') || raw.includes('tanks')) return makeClassification('model', 'containers', 'barrels_tanks');
-    if (raw.includes('cans') || raw.includes('bottles')) return makeClassification('model', 'containers', 'cans_bottles');
-    return makeClassification('model', 'containers', 'bags_baskets');
   }
 
   // Electronics & Appliances (including BlenderBoom HIFI / Watch)

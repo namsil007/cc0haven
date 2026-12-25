@@ -973,6 +973,7 @@
           </div>
         </div>
 
+        ${siteConfig?.features?.showAiTools ? `
         <div class="ai-mini-panel">
           <div style="font-size:12px;font-weight:600;color:#e0e0e0">${t.aiTitle}</div>
           <code class="prompt-code mono">${promptText}</code>
@@ -980,7 +981,7 @@
             <button id="btnInsCopy" type="button" class="util-btn">${t.copyPrompt}</button>
             ${featured.map((tool) => `<a class="util-btn" style="display:inline-flex;align-items:center" href="${tool.affiliateUrl}" target="_blank" rel="noopener sponsored">${tool.name} ↗</a>`).join('')}
           </div>
-        </div>
+        </div>` : ''}
       </div>
     `;
 
@@ -1023,13 +1024,35 @@
     const box = $('emptyFunnel');
     if (!box) return;
     const t = COPY[lang];
-    const q = query.trim() || (lang === 'zh' ? '客製遊戲道具' : 'custom game prop');
-    const promptText = `Game-ready 3D asset of "${q}", clean quad topology, PBR textures (albedo, normal, roughness), neutral studio lighting, centered pivot, Blender & Unity/Godot ready`;
-    const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 3);
+    const q = query.trim();
 
     box.classList.remove('hidden');
+
+    if (!siteConfig?.features?.showAiTools) {
+      box.innerHTML = `
+        <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${q ? t.emptyTitle(q) : (lang === 'zh' ? '目前篩選條件下沒有符合的資產' : 'No assets match your current filters')}</h2>
+        <p style="margin:0 0 14px;color:#9e9e9e">${lang === 'zh' ? '試試改用更簡短的中英文關鍵字，或點下方按鈕重置篩選條件瀏覽全部資產。' : 'Try a shorter keyword or reset your filters to browse the full zero-login CC0 catalog.'}</p>
+        <button id="btnResetEmpty" type="button" class="pill-cta">${t.clearAll}</button>
+      `;
+      $('btnResetEmpty')?.addEventListener('click', () => {
+        typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; sourceFilter = 'all';
+        polyFilter = 'all'; engineFilter = 'all'; licenseFilter = 'all';
+        sortMode = 'popular'; favOnly = false; query = ''; expandedSections.clear();
+        if ($('searchInput')) $('searchInput').value = '';
+        syncSelects();
+        visibleCount = PAGE_SIZE;
+        renderSidebar();
+        renderGallery();
+      });
+      return;
+    }
+
+    const qPrompt = q || (lang === 'zh' ? '客製遊戲道具' : 'custom game prop');
+    const promptText = `Game-ready 3D asset of "${qPrompt}", clean quad topology, PBR textures (albedo, normal, roughness), neutral studio lighting, centered pivot, Blender & Unity/Godot ready`;
+    const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 3);
+
     box.innerHTML = `
-      <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${t.emptyTitle(q)}</h2>
+      <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${t.emptyTitle(qPrompt)}</h2>
       <p style="margin:0 0 12px;color:#9e9e9e">${t.emptySub}</p>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#111;padding:10px 12px;border-radius:4px">
         <code class="mono" style="font-size:12px;color:#e0e0e0;word-break:break-word">${promptText}</code>

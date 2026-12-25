@@ -27,6 +27,9 @@ Use this workflow whenever the user shares a candidate 3D asset website URL for 
    - Always check `robots.txt` and Terms of Service first.
    - Never scrape sites whose ToS forbid scraping or whose `robots.txt` disallows `/api/`.
    - Never re-host or mirror raw 3D files; store metadata only and link directly to the creator's original asset/pack page.
+5. **Skip Duplicates & Mirror Aggregators Automatically**
+   - Before integrating any URL, check `config/site.json`, `scripts/sources/`, and `data/curated_packs.json` to see if that domain/source is already included. If already present, skip it cleanly and notify the user.
+   - Always inspect sample asset pages/slugs to verify the site hosts **original** creator assets rather than re-mirroring upstream sources already in CC0Haven (e.g., `cc0-textures.com` re-mirrors ambientCG / Poly Haven / Share Textures). Skip duplicate aggregators and, if they contain any unique upstream creator, recommend vetting the original creator directly instead.
 
 ## 2. Live 5-Step Audit Procedure
 

@@ -395,6 +395,20 @@ const SOURCE_PROFILES = {
     descEn: 'Community-supported PBR textures and 3D models free for commercial use without attribution (no raw redistribution).',
     descZh: '免費 PBR 材質與 3D 模型分享站，允許商用免署名（請勿打包轉賣原始檔案）。'
   },
+  'cgbookcase': {
+    homeUrl: 'https://www.cgbookcase.com/textures',
+    supportUrl: 'https://www.patreon.com/cgbookcase',
+    licenseLabel: 'CC0 1.0',
+    descEn: '580+ original scanned PBR textures (up to 8K) by Dorian Zgraggen, free to download with zero login under CC0.',
+    descZh: '由創作者 Dorian Zgraggen 掃描製作的 580+ 套原創 PBR 材質（最高 8K），免登入直載、100% CC0 可商用。'
+  },
+  'CC0 3D': {
+    homeUrl: 'https://cc03d.com/',
+    supportUrl: 'https://cc03d.com/donate/',
+    licenseLabel: 'CC0 1.0',
+    descEn: 'UV-unwrapped, PBR-textured industrial props and tools released 100% CC0 with zero-login direct download.',
+    descZh: '免登入一鍵下載的工業道具與工具 3D 模型（含 UV 與 PBR 貼圖），全數 100% CC0 免費商用。'
+  },
   'Poly Pizza': {
     homeUrl: 'https://poly.pizza/',
     supportUrl: '',
@@ -531,10 +545,11 @@ function sidebarHtml(basePrefix, site, lang, isCatalog, catalog = null) {
     </a>`}
 
     <div class="sidebar-list-bottom">
+      ${site?.features?.showAiTools ? `
       <a class="nav-row" href="${basePrefix}ai-tools/">
         <span class="nav-row-left">${ICONS.spark}<span id="lblAiTools">${isEn ? 'AI 3D Tools' : 'AI 3D 工具比較'}</span></span>
         <span class="nav-count">6</span>
-      </a>
+      </a>` : ''}
       <a class="nav-row" href="${basePrefix}about/">
         <span class="nav-row-left">${ICONS.info}<span data-zh="關於本站與致謝" data-en="About &amp; Credits">${isEn ? 'About &amp; Credits' : '關於本站與致謝'}</span></span>
       </a>
@@ -571,7 +586,7 @@ function sidebarHtml(basePrefix, site, lang, isCatalog, catalog = null) {
   </aside>`;
 }
 
-function siteFooterHtml(basePrefix, lang) {
+function siteFooterHtml(basePrefix, lang, showAiTools = false) {
   const isEn = lang === 'en';
   return `
   <footer class="site-footer">
@@ -589,9 +604,8 @@ function siteFooterHtml(basePrefix, lang) {
         <a href="${basePrefix}report/" data-zh="問題回報" data-en="Report Issue">${isEn ? 'Report Issue' : '問題回報'}</a>
         <a href="${basePrefix}guides/free-8k-pbr-textures/" data-zh="8K PBR 材質指南" data-en="8K PBR Guide">${isEn ? '8K PBR Guide' : '8K PBR 材質指南'}</a>
         <a href="${basePrefix}guides/game-jam-cc0-starter-pack/" data-zh="Game Jam 免費包" data-en="Game Jam Starter Pack">${isEn ? 'Game Jam Starter Pack' : 'Game Jam 免費包'}</a>
-        <a href="${basePrefix}ai-tools/" data-zh="AI 3D 工具比較" data-en="AI 3D Matrix">${isEn ? 'AI 3D Matrix' : 'AI 3D 工具比較'}</a>
+        ${showAiTools ? `<a href="${basePrefix}ai-tools/" data-zh="AI 3D 工具比較" data-en="AI 3D Matrix">${isEn ? 'AI 3D Matrix' : 'AI 3D 工具比較'}</a>` : ''}
         <a href="${basePrefix}feed.xml">RSS Feed</a>
-        <a href="https://github.com/namsil007/cc0haven" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${basePrefix}">English</a>
         <a href="${basePrefix}zh/">繁體中文</a>
       </div>
@@ -612,7 +626,7 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, canon
   const jsonLdBlocks = jsonLd
     ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n  ')
     : '';
-  const footerHtml = isCatalog ? '' : siteFooterHtml(basePrefix, lang);
+  const footerHtml = isCatalog ? '' : siteFooterHtml(basePrefix, lang, Boolean(site?.features?.showAiTools));
 
   return `<!DOCTYPE html>
 <html lang="${lang === 'en' ? 'en' : 'zh-Hant'}" data-default-lang="${lang}" data-base-prefix="${basePrefix}">
@@ -659,13 +673,13 @@ function layoutHtml({ title, description, lang, basePrefix, canonicalPath, canon
 </html>`;
 }
 
-function catalogMainHtml(basePrefix, lang, catalog) {
+function catalogMainHtml(basePrefix, lang, catalog, showAiTools = false) {
   const isEn = lang === 'en';
   const sources = catalog.sources || [];
   const allItems = catalog.items || [];
   const initialSlice = allItems.slice(0, 36);
   const totalCount = catalog.totalCount || allItems.length;
-  const sourceCount = sources.length || 14;
+  const sourceCount = sources.length || 16;
 
   const annHtml = isEn
     ? `100% INDEPENDENT INDEX · ZERO RE-HOSTING — FOREVER GRATEFUL TO EVERY CREATOR SHARING CC0 ASSETS ♥ <a href="${basePrefix}about/">CREDITS &amp; SUPPORT CREATORS →</a>`
@@ -876,11 +890,12 @@ function catalogMainHtml(basePrefix, lang, catalog) {
           <a class="guide-card" href="${basePrefix}about/">
             <div>
               <div class="guide-card-kicker" data-zh="透明度 · 創作者致謝" data-en="TRANSPARENCY · CREDITS">${isEn ? 'TRANSPARENCY · CREDITS' : '透明度 · 創作者致謝'}</div>
-              <div class="guide-card-title" style="margin-top:4px" data-zh="彙整索引聲明與 14 個來源致謝" data-en="Index Policy &amp; All 14 Source Credits">${isEn ? 'Index Policy &amp; All 14 Source Credits' : '彙整索引聲明與 14 個來源致謝'}</div>
+              <div class="guide-card-title" style="margin-top:4px" data-zh="彙整索引聲明與 ${sourceCount} 個來源致謝" data-en="Index Policy &amp; All ${sourceCount} Source Credits">${isEn ? `Index Policy &amp; All ${sourceCount} Source Credits` : `彙整索引聲明與 ${sourceCount} 個來源致謝`}</div>
               <div class="guide-card-desc" style="margin-top:6px" data-zh="了解我們為何不搬運檔案、如何直連原站，以及如何贊助支持每位無私分享的 CC0 創作者。" data-en="See why we never mirror files, link directly to original sites, and how to support CC0 creators directly.">${isEn ? 'See why we never mirror files, link directly to original sites, and how to support CC0 creators directly.' : '了解我們為何不搬運檔案、如何直連原站，以及如何贊助支持每位無私分享的 CC0 創作者。'}</div>
             </div>
             <div class="guide-card-cta" data-zh="查看完整聲明 →" data-en="View Credits →">${isEn ? 'View Credits →' : '查看完整聲明 →'}</div>
           </a>
+          ${showAiTools ? `
           <a class="guide-card" href="${basePrefix}ai-tools/">
             <div>
               <div class="guide-card-kicker" data-zh="工具比較 · 補缺方案" data-en="COMPARISON · AI 3D">${isEn ? 'COMPARISON · AI 3D' : '工具比較 · 補缺方案'}</div>
@@ -888,11 +903,11 @@ function catalogMainHtml(basePrefix, lang, catalog) {
               <div class="guide-card-desc" style="margin-top:6px" data-zh="免費 CC0 庫找不到剛好要的模型？比較 6 大 AI 工具的免費額度、四邊面與遊戲匯出。" data-en="Compare Tripo 3D, Meshy AI, 3D AI Studio &amp; more by free credits, quad topology, and exports.">${isEn ? 'Compare Tripo 3D, Meshy AI, 3D AI Studio &amp; more by free credits, quad topology, and exports.' : '免費 CC0 庫找不到剛好要的模型？比較 6 大 AI 工具的免費額度、四邊面與遊戲匯出。'}</div>
             </div>
             <div class="guide-card-cta" data-zh="查看比較表 →" data-en="Compare Tools →">${isEn ? 'Compare Tools →' : '查看比較表 →'}</div>
-          </a>
+          </a>` : ''}
         </div>
       </section>
 
-      ${siteFooterHtml(basePrefix, lang)}
+      ${siteFooterHtml(basePrefix, lang, showAiTools)}
     </div>
 
     <aside id="inspector" class="inspector hidden" aria-label="Asset Inspector"></aside>
@@ -983,7 +998,7 @@ function staticCardGridHtml(items, basePrefix, lang) {
     </div>`;
 }
 
-function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 'en') {
+function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 'en', showAiTools = false) {
   const isEn = lang === 'en';
   const featured = (affiliates.tools || []).filter((t) => t.featured).slice(0, 3);
   const safe = Boolean(item.strictCC0);
@@ -1008,10 +1023,10 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
     crumbLinks.push(`<a href="../../?type=${encodeURIComponent(taxSec.key)}" data-zh="${esc(taxSec.zh)}" data-en="${esc(taxSec.en)}">${esc(isEn ? taxSec.en : taxSec.zh)}</a>`);
   }
   if (taxSec && taxCat) {
-    crumbLinks.push(`<span>›</span><a href="../../?type=${encodeURIComponent(taxSec.key)}&cat=${encodeURIComponent(taxCat.key)}" data-zh="${esc(taxCat.zh)}" data-en="${esc(taxCat.en)}">${esc(isEn ? taxCat.en : taxCat.zh)}</a>`);
+    crumbLinks.push(`<span>›</span><a href="../../?type=${encodeURIComponent(taxSec.key)}&amp;cat=${encodeURIComponent(taxCat.key)}" data-zh="${esc(taxCat.zh)}" data-en="${esc(taxCat.en)}">${esc(isEn ? taxCat.en : taxCat.zh)}</a>`);
   }
   if (taxSec && taxCat && taxSub) {
-    crumbLinks.push(`<span>›</span><a href="../../?type=${encodeURIComponent(taxSec.key)}&cat=${encodeURIComponent(taxCat.key)}&sub=${encodeURIComponent(taxSub.key)}" data-zh="${esc(taxSub.zh)}" data-en="${esc(taxSub.en)}">${esc(isEn ? taxSub.en : taxSub.zh)}</a>`);
+    crumbLinks.push(`<span>›</span><a href="../../?type=${encodeURIComponent(taxSec.key)}&amp;cat=${encodeURIComponent(taxCat.key)}&amp;sub=${encodeURIComponent(taxSub.key)}" data-zh="${esc(taxSub.zh)}" data-en="${esc(taxSub.en)}">${esc(isEn ? taxSub.en : taxSub.zh)}</a>`);
   }
 
   return `
@@ -1061,7 +1076,7 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
 
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="pill-cta" style="flex:1" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-zh="前往 ${esc(item.source)} 免費下載 ↗" data-en="Download Free at ${esc(item.source)} ↗">${isEn ? `Download Free at ${esc(item.source)} ↗` : `前往 ${esc(item.source)} 免費下載 ↗`}</a>
-          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="../../ai-tools/" data-zh="用 AI 生成變體 →" data-en="Generate Variant with AI →">${isEn ? 'Generate Variant with AI →' : '用 AI 生成變體 →'}</a>
+          ${showAiTools ? `<a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="../../ai-tools/" data-zh="用 AI 生成變體 →" data-en="Generate Variant with AI →">${isEn ? 'Generate Variant with AI →' : '用 AI 生成變體 →'}</a>` : ''}
         </div>
 
         <div class="source-credit-note">
@@ -1074,6 +1089,7 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
       </div>
     </div>
 
+    ${showAiTools ? `
     <section class="dark-panel" style="margin-top:20px">
       <h2 style="margin:0 0 6px;font-size:16px" data-zh="需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成" data-en="Need a custom variant of &quot;${esc(item.nameEn)}&quot;? Generate in 30s with AI">${isEn ? `Need a custom variant of "${esc(item.nameEn)}"? Generate in 30s with AI` : `需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成`}</h2>
       <p style="margin:0 0 10px;font-size:13px;color:#9a9a9a" data-zh="複製以下英文 3D Prompt 到任一 AI 3D 工具即可產出風格一致的客製變體：" data-en="Copy this 3D prompt into any AI 3D generator to create a matching custom variation:">${isEn ? 'Copy this 3D prompt into any AI 3D generator to create a matching custom variation:' : '複製以下英文 3D Prompt 到任一 AI 3D 工具即可產出風格一致的客製變體：'}</p>
@@ -1092,7 +1108,7 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
           </a>
         `).join('')}
       </div>
-    </section>
+    </section>` : ''}
 
     ${relatedItems.length > 0 ? `
     <section style="margin-top:24px">
@@ -1105,7 +1121,7 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
   </main>`;
 }
 
-function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang) {
+function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang, showAiTools = false) {
   const isEn = lang === 'en';
   const topSlice = matchedItems.slice(0, 36);
   const cc0Count = matchedItems.filter((x) => x.strictCC0).length;
@@ -1130,7 +1146,7 @@ function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang) {
       <p style="margin:0 0 16px;color:#a8a8a8;font-size:13.5px" data-zh="${esc(cat.descZh)}" data-en="${esc(cat.descEn)}">${esc(isEn ? cat.descEn : cat.descZh)}</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <a class="pill-cta" href="../../?${cat.query}" data-zh="在互動資產庫中篩選全部 ${matchedItems.length} 筆 →" data-en="Filter All ${matchedItems.length} in Interactive Library →">${isEn ? `Filter All ${matchedItems.length} in Interactive Library →` : `在互動資產庫中篩選全部 ${matchedItems.length} 筆 →`}</a>
-        <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="../../ai-tools/" data-zh="找不到要的模型？看 AI 3D 比較表" data-en="Can’t find it? Compare AI 3D Tools">${isEn ? 'Can’t find it? Compare AI 3D Tools' : '找不到要的模型？看 AI 3D 比較表'}</a>
+        ${showAiTools ? `<a class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="../../ai-tools/" data-zh="找不到要的模型？看 AI 3D 比較表" data-en="Can’t find it? Compare AI 3D Tools">${isEn ? 'Can’t find it? Compare AI 3D Tools' : '找不到要的模型？看 AI 3D 比較表'}</a>` : ''}
       </div>
     </section>
 
@@ -1198,7 +1214,7 @@ function aboutMainHtml(catalog, basePrefix, lang) {
         </div>
         <div class="pillar-card">
           <h3 data-zh="純粹做搜尋與授權除雷" data-en="Search &amp; License Clarity Only">${isEn ? 'Search &amp; License Clarity Only' : '純粹做搜尋與授權除雷'}</h3>
-          <p data-zh="我們將 14 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。" data-en="We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.">${isEn ? 'We unify 14 zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.' : '我們將 14 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。'}</p>
+          <p data-zh="我們將 ${sourceStats.length} 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。" data-en="We unify ${sourceStats.length} zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.">${isEn ? `We unify ${sourceStats.length} zero-login sources into a clean 3-level taxonomy and clearly flag Pure CC0, Custom CC0, and Mixed licenses.` : `我們將 ${sourceStats.length} 個免登入來源統一整理為乾淨的三層分類架構，清楚區分「純 CC0」、「Custom CC0」與「混合授權」。`}</p>
         </div>
       </div>
     </section>
@@ -1241,10 +1257,9 @@ function aboutMainHtml(catalog, basePrefix, lang) {
 
     <section class="dark-panel" style="margin-top:26px">
       <h2 style="margin:0 0 8px;font-size:16px" data-zh="創作者勘誤與下架請求" data-en="Creator Corrections &amp; Removal Requests">${isEn ? 'Creator Corrections &amp; Removal Requests' : '創作者勘誤與下架請求'}</h2>
-      <p style="margin:0 0 12px;font-size:13px;color:#b0b0b0;line-height:1.6" data-zh="如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。" data-en="If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our report form (no account required) or GitHub Issues and we will update or remove it promptly.">${isEn ? 'If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our report form (no account required) or GitHub Issues and we will update or remove it promptly.' : '如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。'}</p>
+      <p style="margin:0 0 12px;font-size:13px;color:#b0b0b0;line-height:1.6" data-zh="如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。" data-en="If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our zero-login report form and we will update or remove it promptly.">${isEn ? 'If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our zero-login report form and we will update or remove it promptly.' : '如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。'}</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <a class="pill-cta" href="${basePrefix}report/?category=creator_removal" data-zh="前往問題回報與下架表單 →" data-en="Open Report &amp; Removal Form →">${isEn ? 'Open Report &amp; Removal Form →' : '前往問題回報與下架表單 →'}</a>
-        <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 16px;height:36px" href="https://github.com/namsil007/cc0haven/issues" target="_blank" rel="noopener noreferrer" data-zh="GitHub Issues 備用管道 ↗" data-en="GitHub Issues Backup ↗">${isEn ? 'GitHub Issues Backup ↗' : 'GitHub Issues 備用管道 ↗'}</a>
       </div>
     </section>
   </main>`;
@@ -1523,7 +1538,6 @@ ${entries}
 
 function reportMainHtml(site, basePrefix, lang) {
   const isEn = lang === 'en';
-  const ghFallback = site?.report?.githubIssuesUrl || 'https://github.com/namsil007/cc0haven/issues';
   return `
   <header class="search-header">
     <button id="btnExpandSidebar" type="button" class="expand-sidebar-btn" aria-label="Open menu">☰</button>
@@ -1597,7 +1611,6 @@ function reportMainHtml(site, basePrefix, lang) {
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px">
           <button id="repSubmitBtn" type="submit" class="pill-cta" data-zh="送出回報 →" data-en="Submit Report →">${isEn ? 'Submit Report →' : '送出回報 →'}</button>
-          <a id="repBackupGithub" class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="${esc(ghFallback)}" target="_blank" rel="noopener noreferrer" data-zh="GitHub Issues 備用管道 ↗" data-en="GitHub Issues Backup ↗">${isEn ? 'GitHub Issues Backup ↗' : 'GitHub Issues 備用管道 ↗'}</a>
         </div>
       </form>
     </section>
@@ -1719,6 +1732,9 @@ async function main() {
     }
   };
 
+  const showAiTools = Boolean(site?.features?.showAiTools);
+  const sourceCount = (catalog.sources || []).length || 16;
+
   await writeFileEnsured(path.join(DIST, 'index.html'), layoutHtml({
     title: `${site.siteName} — ${defaultTagline}`,
     description: defaultTagline,
@@ -1728,7 +1744,7 @@ async function main() {
     site,
     isCatalog: true,
     catalog,
-    mainContent: catalogMainHtml('./', defaultLang, catalog),
+    mainContent: catalogMainHtml('./', defaultLang, catalog, showAiTools),
     jsonLd: websiteJsonLd
   }));
 
@@ -1741,7 +1757,7 @@ async function main() {
     site,
     isCatalog: true,
     catalog,
-    mainContent: catalogMainHtml('../', 'zh', catalog)
+    mainContent: catalogMainHtml('../', 'zh', catalog, showAiTools)
   }));
 
   await writeFileEnsured(path.join(DIST, 'en/index.html'), layoutHtml({
@@ -1754,7 +1770,7 @@ async function main() {
     site,
     isCatalog: true,
     catalog,
-    mainContent: catalogMainHtml('../', 'en', catalog)
+    mainContent: catalogMainHtml('../', 'en', catalog, showAiTools)
   }));
 
   // Dedicated About, Aggregator Disclaimer & CC0 Creator Credits Page
@@ -1762,8 +1778,8 @@ async function main() {
     ? `About, Disclaimer & CC0 Creator Credits | ${site.siteName}`
     : `關於本站、索引聲明與 CC0 創作者致謝 | ${site.siteName}`;
   const aboutDesc = isDefaultEn
-    ? 'CC0Haven is an independent search index — zero re-hosting or mirroring. Every download links directly to the original creator. View all 14 credited CC0 sources.'
-    : 'CC0Haven 為獨立免費 3D 資產彙整索引站，不搬運、不託管任何檔案，所有下載皆直連原作者官網。完整收錄 14 個 CC0 來源致謝清單。';
+    ? `CC0Haven is an independent search index — zero re-hosting or mirroring. Every download links directly to the original creator. View all ${sourceCount} credited CC0 sources.`
+    : `CC0Haven 為獨立免費 3D 資產彙整索引站，不搬運、不託管任何檔案，所有下載皆直連原作者官網。完整收錄 ${sourceCount} 個 CC0 來源致謝清單。`;
   await writeFileEnsured(path.join(DIST, 'about/index.html'), layoutHtml({
     title: aboutTitle,
     description: aboutDesc,
@@ -1820,38 +1836,40 @@ async function main() {
     ]
   }));
 
-  // AI 3D Tools Matrix (with pre-rendered static table rows + structured data)
-  const aiTitle = isDefaultEn ? `2026 AI 3D Generator Matrix | ${site.siteName}` : `2026 AI 3D 模型生成工具比較表 | ${site.siteName}`;
-  const aiDesc = isDefaultEn
-    ? 'Compare Tripo 3D, Meshy AI, 3D AI Studio, Ludo.ai, Rodin, and Sloyd by free credits, quad topology, and Blender/game exports.'
-    : '實測比較 Tripo 3D、Meshy AI、3D AI Studio、Ludo.ai、Rodin、Sloyd 的免費額度、四邊面拓撲與遊戲／Blender 匯出支援。';
-  await writeFileEnsured(path.join(DIST, 'ai-tools/index.html'), layoutHtml({
-    title: aiTitle,
-    description: aiDesc,
-    lang: defaultLang,
-    basePrefix: '../',
-    canonicalPath: '/ai-tools/',
-    site,
-    isCatalog: false,
-    mainContent: aiToolsMainHtml(affiliates, defaultLang),
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        name: aiTitle,
-        itemListElement: (affiliates.tools || []).map((t, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          name: t.name,
-          url: t.affiliateUrl
-        }))
-      },
-      breadcrumbJsonLd(cleanBase, [
-        { name: site.siteName, path: '/' },
-        { name: isDefaultEn ? 'AI 3D Generator Matrix' : 'AI 3D 工具比較', path: '/ai-tools/' }
-      ])
-    ]
-  }));
+  // AI 3D Tools Matrix (only generated when site.features.showAiTools is true)
+  if (showAiTools) {
+    const aiTitle = isDefaultEn ? `2026 AI 3D Generator Matrix | ${site.siteName}` : `2026 AI 3D 模型生成工具比較表 | ${site.siteName}`;
+    const aiDesc = isDefaultEn
+      ? 'Compare Tripo 3D, Meshy AI, 3D AI Studio, Ludo.ai, Rodin, and Sloyd by free credits, quad topology, and Blender/game exports.'
+      : '實測比較 Tripo 3D、Meshy AI、3D AI Studio、Ludo.ai、Rodin、Sloyd 的免費額度、四邊面拓撲與遊戲／Blender 匯出支援。';
+    await writeFileEnsured(path.join(DIST, 'ai-tools/index.html'), layoutHtml({
+      title: aiTitle,
+      description: aiDesc,
+      lang: defaultLang,
+      basePrefix: '../',
+      canonicalPath: '/ai-tools/',
+      site,
+      isCatalog: false,
+      mainContent: aiToolsMainHtml(affiliates, defaultLang),
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: aiTitle,
+          itemListElement: (affiliates.tools || []).map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: t.name,
+            url: t.affiliateUrl
+          }))
+        },
+        breadcrumbJsonLd(cleanBase, [
+          { name: site.siteName, path: '/' },
+          { name: isDefaultEn ? 'AI 3D Generator Matrix' : 'AI 3D 工具比較', path: '/ai-tools/' }
+        ])
+      ]
+    }));
+  }
 
   // High-Intent SEO Guide 1: Free 8K CC0 PBR Textures & 3D Scans Guide
   const pbrTitle = isDefaultEn
@@ -1945,7 +1963,7 @@ async function main() {
     ...(isDefaultEn ? [] : [{ path: '/en/', lastmod: today }]),
     { path: '/about/', lastmod: today },
     { path: '/report/', lastmod: today },
-    { path: '/ai-tools/', lastmod: today },
+    ...(showAiTools ? [{ path: '/ai-tools/', lastmod: today }] : []),
     { path: '/guides/free-8k-pbr-textures/', lastmod: today },
     { path: '/guides/game-jam-cc0-starter-pack/', lastmod: today }
   ];
@@ -1966,7 +1984,7 @@ async function main() {
       canonicalPath: relPath,
       site,
       isCatalog: false,
-      mainContent: categoryLandingMainHtml(cat, matched, '../../', defaultLang),
+      mainContent: categoryLandingMainHtml(cat, matched, '../../', defaultLang, showAiTools),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -2024,7 +2042,7 @@ async function main() {
       canonicalPath: relPath,
       site,
       isCatalog: false,
-      mainContent: assetDetailMainHtml(item, related, affiliates, '../../', defaultLang),
+      mainContent: assetDetailMainHtml(item, related, affiliates, '../../', defaultLang, showAiTools),
       jsonLd: [modelJsonLd, breadcrumbJsonLd(cleanBase, crumbTrail)],
       ogImage: ogImg
     }));

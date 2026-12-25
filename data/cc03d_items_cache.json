@@ -1,0 +1,544 @@
+{
+  "generatedAt": "2026-12-25T08:24:36.229Z",
+  "count": 10,
+  "items": [
+    {
+      "id": "cc03d-new-wooden-axe-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "New wooden axe 1",
+      "descEn": "High quality free CC0 3D model of a new wooden axe. Use it for free in your game or wherever you want!",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "new",
+        "axe",
+        "wooden",
+        "steel",
+        "metal"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/new-wooden-axe-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/10/10_New_Axe_1_Prev6.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9600
+    },
+    {
+      "id": "cc03d-new-hammer-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "New hammer 1",
+      "descEn": "Free CC0 3D model of a new hammer. Low poly 3D model ready to be used in your game or art.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "hammer",
+        "new"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/new-hammer-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/10/9_New_Hammer_1_Prev5.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9520
+    },
+    {
+      "id": "cc03d-old-used-hammer-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Old used hammer 1",
+      "descEn": "Free CC0 3D model of a worn used old hammer. Low poly 3D model ready to be used in your game or art.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "worn",
+        "used",
+        "rusty",
+        "old",
+        "hammer"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/old-used-hammer-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/09/8_Old_Hammer_1_Prev5.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9440
+    },
+    {
+      "id": "cc03d-old-used-rusty-wrench-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Old used rusty wrench 1",
+      "descEn": "Free CC0 3D model of a worn used old rusty wrench. Low poly 3D model ready to be used in your game or art.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "worn",
+        "used",
+        "rusty",
+        "old",
+        "wrench"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/old-used-rusty-wrench-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/07/7_Old_used_rusty_wrench_1_Prev0.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9360
+    },
+    {
+      "id": "cc03d-old-used-wrench-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Old used wrench 1",
+      "descEn": "Free CC0 3D model of a worn used old wrench. Low poly 3D model ready to be used in your game or art.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "worn",
+        "used",
+        "old",
+        "wrench"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/old-used-wrench-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/07/6_Old_used_wrench_1_Prev0.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9280
+    },
+    {
+      "id": "cc03d-old-worn-oil-barrel-2",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Old worn oil barrel 2",
+      "descEn": "Free CC0 3D model of a worn rusty green old barrier. Low poly 3D model ready to be used in your game or art.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "worn",
+        "oil",
+        "barrel",
+        "used",
+        "rusty"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/old-worn-oil-barrel-2/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/07/5_Oil_Barrel_2_Prev0.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9200
+    },
+    {
+      "id": "cc03d-old-worn-oil-barrel-1",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Old worn oil barrel 1",
+      "descEn": "Free CC0 3D model of a worn yellow old barrier with contaminated substance.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Industrial",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "industrial",
+        "free",
+        "worn",
+        "oil",
+        "barrel",
+        "used"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/old-worn-oil-barrel-1/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/07/4_Oil_Barrel_1_Prev0.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9120
+    },
+    {
+      "id": "cc03d-street-barrier-fence-1-1m-wide",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Street barrier fence 1 – 1m wide",
+      "descEn": "Free CC0 3D model of a worn yellow street barrier. 1m module.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Exterior",
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Exterior",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "exterior",
+        "industrial",
+        "street",
+        "barrier",
+        "fence",
+        "free",
+        "worn"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/street-barrier-fence-1-1m-wide/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/06/3_Street_barrier_fence_1_1m_Prev1.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 9040
+    },
+    {
+      "id": "cc03d-street-barrier-fence-1-3m-wide",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Street barrier fence 1 – 3m wide",
+      "descEn": "Free CC0 3D model of a worn yellow street barrier. 3m module.",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Exterior",
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Exterior",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "exterior",
+        "industrial",
+        "street",
+        "barrier",
+        "fence",
+        "free",
+        "worn"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/street-barrier-fence-1-3m-wide/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/06/2_Street_barrier_fence_1_3m_Prev1.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 8960
+    },
+    {
+      "id": "cc03d-street-barrier-fence-1-2m-wide",
+      "source": "CC0 3D",
+      "type": "model",
+      "nameEn": "Street barrier fence 1 – 2m wide",
+      "descEn": "Free CC0 3D model of a worn yellow street barrier. 2m module",
+      "customDescZh": "來自 CC0 3D 的 100% CC0 免費商用 3D 模型，已完成 UV 展開與 PBR 貼圖，免登入一鍵直接下載，適用於 Blender、Unity、Godot 與 Unreal。",
+      "license": "CC0 1.0",
+      "strictCC0": true,
+      "licenseTier": "cc0",
+      "noLogin": true,
+      "licenseNoteZh": "100% CC0 公眾領域：免註冊登入、免署名，可自由商用與修改。",
+      "licenseNoteEn": "100% CC0 Public Domain — zero login direct download, commercial-safe with no attribution.",
+      "formats": [
+        "FBX",
+        "OBJ",
+        "BLEND",
+        "PBR"
+      ],
+      "engines": [
+        "Blender",
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "polyTier": "low",
+      "polycount": null,
+      "maxRes": "PBR",
+      "categories": [
+        "Exterior",
+        "Industrial"
+      ],
+      "categoryEn": "CC0 3D / Exterior",
+      "tagsEn": [
+        "cc0",
+        "pbr",
+        "game-ready",
+        "exterior",
+        "industrial",
+        "street",
+        "barrier",
+        "fence",
+        "free",
+        "worn"
+      ],
+      "extraTagsZh": [
+        "3D 模型",
+        "工業道具",
+        "免登入"
+      ],
+      "url": "https://cc03d.com/street-barrier-fence-1-2m-wide/",
+      "thumbnailUrl": "https://cc03d.com/wp-content/uploads/2022/05/1_Street_barrier_fence_1_2m_Preview1.jpg",
+      "publishedAt": "2022-10-01",
+      "popularity": 8880
+    }
+  ]
+}

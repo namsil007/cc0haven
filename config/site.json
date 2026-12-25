@@ -1,9 +1,12 @@
 {
   "siteName": "CC0Haven",
-  "taglineZh": "免登入直載！遊戲與 Blender 專用 CC0 免費 3D 資產庫 × AI 3D 補缺指南",
-  "taglineEn": "Zero-Login CC0 3D Asset Library for Indie Games & Blender × AI 3D Guide",
+  "taglineZh": "免登入直載！遊戲與 Blender 專用 CC0 免費 3D 模型與 PBR 材質庫",
+  "taglineEn": "Zero-Login CC0 3D Asset & PBR Surface Library for Blender, Unity & Godot",
   "baseUrl": "https://cc0haven.pages.dev",
   "defaultLang": "en",
+  "features": {
+    "showAiTools": false
+  },
   "sources": {
     "polyhaven": {
       "models": true,
@@ -17,6 +20,9 @@
       "hdris": false,
       "maxTextures": 400
     },
+    "cgbookcase": {
+      "enabled": true
+    },
     "threedscans": {
       "enabled": true,
       "maxItems": 200
@@ -24,6 +30,9 @@
     "blenderboom": {
       "enabled": true,
       "maxItems": 200
+    },
+    "cc03d": {
+      "enabled": true
     }
   },
   "newsletter": {
@@ -33,7 +42,7 @@
     "placeholderEn": "Enter email for weekly curated CC0 asset packs"
   },
   "seo": {
-    "maxDetailPages": 3000,
+    "maxDetailPages": 4000,
     "googleSiteVerification": "DIPC4j7-BmIKBtNONRwc4nOn8xXOG3SDM1HbI_HbA0s"
   },
   "analytics": {
@@ -43,7 +52,6 @@
   "report": {
     "provider": "web3forms",
     "web3formsAccessKey": "",
-    "googleFormUrl": "",
-    "githubIssuesUrl": "https://github.com/namsil007/cc0haven/issues"
+    "googleFormUrl": ""
   }
 }

@@ -15,13 +15,13 @@
     zh: {
       submitting: '正在送出回報…',
       successWeb3: '已收到你的回報，感謝協助讓 CC0Haven 更好！',
-      successGithub: '已為你開啟預填好的 GitHub Issue 回報頁面，送出即可完成回報。',
+      copiedFallback: '已將整理好的回報內容複製到剪貼簿；表單收件金鑰設定完成後將支援一鍵直寄站長。',
       errShort: '請至少輸入 5 個字元的問題說明。',
       errUrl: '請輸入正確的網址（需以 http:// 或 https:// 開頭）。',
       errEmail: '請輸入正確的 Email 格式，或保持空白。',
-      errSend: '送出失敗，請稍後再試或改用下方備用連結。',
+      errSend: '送出失敗，請稍後再試。',
       googleNotice: '目前使用 Google 表單接收回報，點擊上方按鈕即可免登入填寫。',
-      fallbackHint: '提示：尚未設定 Web3Forms 金鑰或 Google 表單，送出後將自動開啟預填好內容的 GitHub Issue 頁面。',
+      fallbackHint: '所有回報皆由站長親自確認處理，不會公開你的 Email。',
       web3Hint: '所有回報將直接寄送給站長信箱，不會公開你的 Email。',
       catLabels: {
         broken_link: '連結失效 / 縮圖異常',
@@ -34,13 +34,13 @@
     en: {
       submitting: 'Submitting report…',
       successWeb3: 'Thank you! Your report has been sent to the CC0Haven maintainer.',
-      successGithub: 'Opened a pre-filled GitHub Issue tab — submit it there to complete your report.',
+      copiedFallback: 'Your formatted report has been copied to the clipboard. Direct inbox delivery will activate as soon as the form key is connected.',
       errShort: 'Please write at least 5 characters describing the issue.',
       errUrl: 'Please enter a valid URL starting with http:// or https://.',
       errEmail: 'Please enter a valid email address or leave it blank.',
-      errSend: 'Failed to send report. Please try again later or use the backup link below.',
+      errSend: 'Failed to send report. Please try again later.',
       googleNotice: 'Reports are currently collected via Google Form — click the button above (no sign-in required).',
-      fallbackHint: 'Note: Web3Forms key or Google Form is not configured yet — submitting opens a pre-filled GitHub Issue page.',
+      fallbackHint: 'All reports are reviewed directly by the site maintainer; your email is never shown publicly.',
       web3Hint: 'Reports go straight to the maintainer’s inbox; your email is never shown publicly.',
       catLabels: {
         broken_link: 'Broken Link / Thumbnail',
@@ -112,25 +112,15 @@
     return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(val);
   }
 
-  function buildGithubIssueUrl(baseUrl, data) {
-    const clean = String(baseUrl || 'https://github.com/namsil007/cc0haven/issues').replace(/\/+$/, '');
+  function formatReportSummary(data) {
     const catLabel = MSG.en.catLabels[data.category] || data.category;
-    const title = `[${catLabel}] ${data.assetId || 'CC0Haven Report'}`.slice(0, 120);
-    const bodyLines = [
-      `**Category:** ${catLabel}`,
-      data.assetId ? `**Asset ID / Name:** ${data.assetId}` : null,
-      data.assetUrl ? `**URL:** ${data.assetUrl}` : null,
-      '',
-      '**Details:**',
-      data.message,
-      '',
-      data.email ? `**Contact Email:** ${data.email}` : null
-    ].filter((l) => l !== null);
-    const params = new URLSearchParams({
-      title,
-      body: bodyLines.join('\n')
-    });
-    return `${clean}/new?${params.toString()}`;
+    return [
+      `Category: ${catLabel}`,
+      data.assetId ? `Asset ID / Name: ${data.assetId}` : null,
+      data.assetUrl ? `URL: ${data.assetUrl}` : null,
+      `Details: ${data.message}`,
+      data.email ? `Contact Email: ${data.email}` : null
+    ].filter(Boolean).join('\n');
   }
 
   async function init() {
@@ -140,8 +130,7 @@
     const basePrefix = document.documentElement.dataset.basePrefix || '../';
     let reportCfg = {
       web3formsAccessKey: '',
-      googleFormUrl: '',
-      githubIssuesUrl: 'https://github.com/namsil007/cc0haven/issues'
+      googleFormUrl: ''
     };
 
     try {
@@ -159,7 +148,6 @@
 
     const gUrl = String(reportCfg.googleFormUrl || '').trim();
     const wKey = String(reportCfg.web3formsAccessKey || '').trim();
-    const ghUrl = String(reportCfg.githubIssuesUrl || 'https://github.com/namsil007/cc0haven/issues').trim();
 
     if (gUrl && /^https?:\/\//i.test(gUrl)) {
       const gCard = $('googleFormCard');
@@ -169,11 +157,6 @@
         gCard.classList.remove('hidden');
       }
       form.classList.add('hidden');
-    }
-
-    const ghLink = $('repBackupGithub');
-    if (ghLink && /^https?:\/\//i.test(ghUrl)) {
-      ghLink.href = ghUrl;
     }
 
     updateHint({ ...reportCfg, googleFormUrl: gUrl, web3formsAccessKey: wKey });
@@ -219,9 +202,10 @@
       }
 
       if (!wKey) {
-        const issueUrl = buildGithubIssueUrl(ghUrl, data);
-        window.open(issueUrl, '_blank', 'noopener,noreferrer');
-        setStatus('info', t.successGithub);
+        try {
+          await navigator.clipboard?.writeText(formatReportSummary(data));
+        } catch (_) {}
+        setStatus('info', t.copiedFallback);
         return;
       }
 
