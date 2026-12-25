@@ -1,4 +1,4 @@
-name: Weekly CC0 Asset Sync & Deploy
+name: Weekly CC0 Asset Sync
 
 on:
   schedule:
@@ -8,15 +8,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "weekly-sync"
   cancel-in-progress: false
 
 jobs:
-  sync-and-build:
+  sync-and-verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -53,7 +51,9 @@ jobs:
           const fs = require("fs");
           const html = fs.readFileSync("dist/index.html", "utf8");
           if (!html.trimEnd().endsWith("</html>")) throw new Error("dist/index.html incomplete");
-          if (!fs.existsSync("dist/sitemap.xml")) throw new Error("dist/sitemap.xml missing");
+          for (const f of ["dist/sitemap.xml", "dist/feed.xml", "dist/_headers", "dist/404.html"]) {
+            if (!fs.existsSync(f)) throw new Error(`${f} missing`);
+          }
           console.log("[verify] Build output verified.");
           '
 
@@ -75,19 +75,3 @@ jobs:
             git commit -m "chore: weekly CC0Haven asset catalog sync"
             git push
           fi
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: sync-and-build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
