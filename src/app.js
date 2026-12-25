@@ -88,9 +88,9 @@
       cc0Verified: '100% 真 CC0',
       favorites: '我的收藏',
       bannerHtml: '免費 CC0 庫找不到剛好要的模型？ <a href="AI_LINK">查看 2026 AI 3D 生成工具比較表 →</a>',
-      heroDate: '2026 年 12 月 · 免登入直載 CC0',
-      heroTitle: '工業場景與 3D 道具 VOL. 1',
-      heroSub: (n) => `全站免註冊登入、可商用免署名，依 Megascans 邏輯精細分類的 ${n} 筆免費 3D 模型與 PBR 材質。`,
+      heroDate: '2026 年 12 月 · 免登入 CC0 彙整索引',
+      heroTitle: '免登入 CC0 3D 模型與 PBR 材質庫',
+      heroSub: (n, s = 14) => `獨立彙整 ${s} 個免費來源、共 ${Number(n).toLocaleString()} 筆免登入 CC0 3D 模型、植物與 8K PBR 材質——不搬運檔案，全站直連原作者官網下載。`,
       heroCta: '瀏覽精選資產',
       col1Date: 'BLENDER 專用 · 900+ 底模',
       col1Title: '四邊面雕刻底模',
@@ -118,6 +118,8 @@
       loadMore: (r) => `載入更多（還有 ${r} 筆）`,
       download: '前往原站免費下載 ↗',
       fullPage: '開啟獨立資訊頁',
+      inspectorCredit: (src) => `索引說明：本資產由 ${src} 原站提供，點擊上方將直連原作者頁面。感謝 ${src} 無私分享！`,
+      aboutLink: '關於本站與致謝',
       aiTitle: '需要不同造型變體？用 AI 30 秒生成',
       copyPrompt: '複製 Prompt',
       copied: '已複製 3D Prompt',
@@ -145,10 +147,10 @@
       cc0Verified: '100% CC0 Free',
       favorites: 'Favorites',
       bannerHtml: 'CAN’T FIND A FREE CC0 ASSET? <a href="AI_LINK">COMPARE 2026 AI 3D GENERATORS →</a>',
-      heroDate: 'DEC 2026 · ZERO-LOGIN CC0',
-      heroTitle: 'WORKSHOP & PROPS VOL. 1',
-      heroSub: (n) => `Zero-login direct downloads, commercial-safe — ${n} free 3D assets, 3D plants & 8K PBR surfaces for Blender, Unity & Godot.`,
-      heroCta: 'GO TO COLLECTION',
+      heroDate: 'DEC 2026 · ZERO-LOGIN CC0 INDEX',
+      heroTitle: 'FREE CC0 3D ASSETS & PBR SURFACES',
+      heroSub: (n, s = 14) => `Independent search index aggregating ${Number(n).toLocaleString()} zero-login 3D models, plants & 8K PBR surfaces from ${s} generous creators — every download goes straight to the original source.`,
+      heroCta: 'EXPLORE CURATED ASSETS',
       col1Date: 'BLENDER · CLEAN QUADS',
       col1Title: 'SCULPT BASE MESHES',
       col2Date: 'UNITY & GODOT · LOW-POLY',
@@ -175,6 +177,8 @@
       loadMore: (r) => `Load More (${r} remaining)`,
       download: 'Download Free at Source ↗',
       fullPage: 'Open Full Page',
+      inspectorCredit: (src) => `Index Note: Hosted by ${src}, not CC0Haven. Clicking above opens the official creator page. Thank you ${src} for sharing CC0!`,
+      aboutLink: 'About & Credits',
       aiTitle: 'Need a custom variant? Generate with AI',
       copyPrompt: 'Copy Prompt',
       copied: 'Prompt copied',
@@ -323,7 +327,9 @@
     const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
 
     const si = $('searchInput');
-    if (si) si.placeholder = t.searchPh(catalog.length || 758);
+    const totalAssets = catalog.length || 2075;
+    const totalSources = new Set(catalog.map((x) => x.source).filter(Boolean)).size || 14;
+    if (si) si.placeholder = t.searchPh(totalAssets);
 
     set('lblHome', t.home);
     set('lblCollections', t.collections);
@@ -334,7 +340,7 @@
 
     set('heroDate', t.heroDate);
     set('heroTitle', t.heroTitle);
-    set('heroSub', t.heroSub(catalog.length || 758));
+    set('heroSub', t.heroSub(totalAssets, totalSources));
     set('heroCta', t.heroCta);
     set('col1Date', t.col1Date);
     set('col1Title', t.col1Title);
@@ -344,7 +350,7 @@
     set('col3Title', t.col3Title);
 
     const ann = $('announcementText');
-    if (ann) ann.innerHTML = t.bannerHtml.replace('AI_LINK', `${basePrefix}ai-tools/index.html`);
+    if (ann) ann.innerHTML = t.bannerHtml.replace('AI_LINK', `${basePrefix}ai-tools/`);
 
     const selType = $('selType');
     if (selType) {
@@ -907,7 +913,7 @@
     const licTitle = safe ? t.licCC0 : (isCustom ? t.licCustom : t.licMixed);
     const fallbackSrc = getCuratedFallbackImg(item, basePrefix);
     const thumbSrc = item.thumbnailUrl || fallbackSrc;
-    const detailUrl = `${basePrefix}asset/${item.id}/index.html`;
+    const detailUrl = `${basePrefix}asset/${item.id}/`;
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
 
@@ -955,6 +961,11 @@
         <div style="display:flex;flex-direction:column;gap:8px">
           <a class="pill-cta" style="width:100%" href="${item.url}" target="_blank" rel="noopener noreferrer">${t.download}</a>
           <a class="util-btn" style="display:inline-flex;align-items:center;justify-content:center;width:100%" href="${detailUrl}">${t.fullPage} →</a>
+        </div>
+
+        <div class="source-credit-note">
+          <span>${t.inspectorCredit(item.source)}</span>
+          <a href="${basePrefix}about/">${t.aboutLink} →</a>
         </div>
 
         <div class="ai-mini-panel">
