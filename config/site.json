@@ -5,7 +5,8 @@
   "baseUrl": "https://cc0haven.pages.dev",
   "defaultLang": "en",
   "features": {
-    "showAiTools": false
+    "showAiTools": false,
+    "showPartnerRecommendations": true
   },
   "sources": {
     "polyhaven": {
