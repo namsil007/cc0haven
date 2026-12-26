@@ -813,6 +813,87 @@
     box.appendChild(resetBtn);
   }
 
+  function pickPartnerRecommendations(ctx, limit = 3) {
+    const list = affiliates?.recommendations || [];
+    if (!list.length) return [];
+    const scored = list.map((rec) => {
+      const m = rec.match || {};
+      let score = 0;
+      if (ctx.catKey && Array.isArray(m.cats) && m.cats.includes(ctx.catKey)) score += 32;
+      if (ctx.source && Array.isArray(m.sources) && m.sources.includes(ctx.source)) score += 28;
+      if (ctx.section && Array.isArray(m.sections) && m.sections.includes(ctx.section)) score += 14;
+      return { rec, score };
+    }).sort((a, b) => (b.score - a.score) || ((b.rec.priority || 0) - (a.rec.priority || 0)));
+
+    const picked = [];
+    const used = new Set();
+    const take = (entry) => {
+      if (!entry || used.has(entry.rec.id)) return;
+      used.add(entry.rec.id);
+      picked.push(entry.rec);
+    };
+
+    if (scored[0]) take(scored[0]);
+    if (limit >= 2) {
+      const firstPartner = picked[0]?.partner;
+      const altPartner = firstPartner === 'cgboost' ? 'superhive' : 'cgboost';
+      const bestAlt = scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner && x.score > 0)
+        || scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner);
+      for (const x of scored) {
+        if (picked.length >= (bestAlt ? limit - 1 : limit)) break;
+        take(x);
+      }
+      if (bestAlt && picked.length < limit) take(bestAlt);
+    }
+    for (const x of scored) {
+      if (picked.length >= limit) break;
+      take(x);
+    }
+    return picked;
+  }
+
+  function createPartnerTileEl(rec, basePrefix) {
+    const isZh = lang === 'zh';
+    const tile = document.createElement('a');
+    tile.className = `asset-tile partner-tile${rec.isCreatorProduct ? ' creator-tile' : ''}`;
+    tile.href = rec.url;
+    tile.target = '_blank';
+    tile.rel = 'noopener sponsored';
+    tile.dataset.affPartner = rec.partner || 'partner';
+    tile.dataset.affId = rec.id || '';
+    tile.dataset.affSlot = 'grid_tile';
+
+    const badgeCls = rec.isCreatorProduct ? 'creator' : (rec.partner === 'cgboost' ? 'cgboost' : '');
+    const badgeTxt = isZh ? (rec.badgeZh || '推薦 · AD') : (rec.badgeEn || 'PARTNER · AD');
+    const shortTxt = isZh ? (rec.shortZh || '') : (rec.shortEn || '');
+    const pitchTxt = isZh ? (rec.pitchZh || '') : (rec.pitchEn || '');
+    const fallbackSrc = `${basePrefix}images/col_blender.jpg`;
+    const imgSrc = rec.imageUrl || fallbackSrc;
+
+    tile.innerHTML = `
+      <img src="${imgSrc}" alt="${rec.name.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />
+      <div class="partner-tile-scrim">
+        <div class="tile-top-bar">
+          <span class="partner-tile-badge ${badgeCls}">${badgeTxt}</span>
+          <span class="partner-tile-ext" aria-hidden="true">↗</span>
+        </div>
+        <div>
+          <div class="tile-caption-name">${rec.name}</div>
+          <div class="tile-caption-sub">${shortTxt}</div>
+          ${pitchTxt ? `<div class="partner-tile-pitch">${pitchTxt}</div>` : ''}
+        </div>
+      </div>
+    `;
+
+    const img = tile.querySelector('img');
+    if (img && rec.imageUrl) {
+      img.addEventListener('error', () => {
+        img.src = fallbackSrc;
+      }, { once: true });
+    }
+    return tile;
+  }
+
   function renderGallery() {
     const grid = $('assetGrid');
     if (!grid) return;
@@ -843,8 +924,26 @@
 
     $('emptyFunnel')?.classList.add('hidden');
 
+    // Weave 1-3 native visual partner tiles directly into the square asset grid
+    const partnerMap = new Map();
+    if (siteConfig?.features?.showPartnerTiles && !favOnly && sourceFilter === 'all' && slice.length >= 3) {
+      const picks = pickPartnerRecommendations({
+        section: typeFilter !== 'all' ? typeFilter : '',
+        catKey: catFilter !== 'all' ? catFilter : ''
+      }, 3);
+      const slots = slice.length >= 6 ? [5, 13, 25] : [slice.length - 1];
+      slots.forEach((slotIdx, i) => {
+        if (picks[i] && slice.length > slotIdx) {
+          partnerMap.set(slotIdx, picks[i]);
+        }
+      });
+    }
+
     const frag = document.createDocumentFragment();
-    slice.forEach((item) => {
+    slice.forEach((item, idx) => {
+      if (partnerMap.has(idx)) {
+        frag.appendChild(createPartnerTileEl(partnerMap.get(idx), basePrefix));
+      }
       const tile = document.createElement('div');
       tile.className = `asset-tile ${selectedId === item.id ? 'selected' : ''}`;
       const title = lang === 'zh' ? item.nameZh : item.nameEn;
@@ -905,78 +1004,6 @@
     }
   }
 
-  function pickPartnerRecommendations(ctx, limit = 2) {
-    const list = affiliates?.recommendations || [];
-    if (!list.length) return [];
-    const scored = list.map((rec) => {
-      const m = rec.match || {};
-      let score = 0;
-      if (ctx.guideSlug && Array.isArray(m.guides) && m.guides.includes(ctx.guideSlug)) score += 50;
-      if (ctx.catKey && Array.isArray(m.cats) && m.cats.includes(ctx.catKey)) score += 32;
-      if (ctx.source && Array.isArray(m.sources) && m.sources.includes(ctx.source)) score += 28;
-      if (ctx.section && Array.isArray(m.sections) && m.sections.includes(ctx.section)) score += 14;
-      return { rec, score };
-    }).sort((a, b) => (b.score - a.score) || ((b.rec.priority || 0) - (a.rec.priority || 0)));
-
-    const picked = [];
-    const used = new Set();
-    const take = (entry) => {
-      if (!entry || used.has(entry.rec.id)) return;
-      used.add(entry.rec.id);
-      picked.push(entry.rec);
-    };
-
-    if (scored[0]) take(scored[0]);
-    if (limit >= 2) {
-      const firstPartner = picked[0]?.partner;
-      const altPartner = firstPartner === 'cgboost' ? 'superhive' : 'cgboost';
-      const bestAlt = scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner && x.score > 0)
-        || (limit >= 3 ? scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner) : null);
-      for (const x of scored) {
-        if (picked.length >= (bestAlt ? limit - 1 : limit)) break;
-        take(x);
-      }
-      if (bestAlt && picked.length < limit) take(bestAlt);
-    }
-    for (const x of scored) {
-      if (picked.length >= limit) break;
-      take(x);
-    }
-    return picked;
-  }
-
-  function renderPartnerMiniHtml(ctx, slot) {
-    if (!siteConfig?.features?.showPartnerRecommendations) return '';
-    const picks = pickPartnerRecommendations(ctx, 2);
-    if (!picks.length) return '';
-    const isZh = lang === 'zh';
-    const title = isZh ? '推薦搭配的 Blender 外掛與課程' : 'Recommended Blender Add-ons & Courses';
-    const disc = isZh ? (affiliates?.partnerDisclosureZh || '') : (affiliates?.partnerDisclosureEn || '');
-    return `
-      <div class="partner-mini">
-        <div class="partner-mini-head">
-          <span>${title}</span>
-          <span class="mono" style="font-size:9.5px;color:#666">PARTNER</span>
-        </div>
-        <div class="partner-mini-list">
-          ${picks.map((rec) => {
-            const badgeCls = rec.isCreatorProduct ? 'creator' : (rec.partner === 'cgboost' ? 'cgboost' : '');
-            const tag = isZh ? rec.tagZh : rec.tagEn;
-            const pitch = isZh ? rec.pitchZh : rec.pitchEn;
-            return `
-            <a class="partner-mini-item" href="${rec.url}" target="_blank" rel="noopener sponsored" data-aff-partner="${rec.partner}" data-aff-id="${rec.id}" data-aff-slot="${slot}">
-              <div class="partner-mini-top">
-                <span class="partner-mini-name">${rec.name} ↗</span>
-                <span class="partner-badge ${badgeCls}">${tag}</span>
-              </div>
-              <div class="partner-mini-pitch">${pitch}</div>
-            </a>`;
-          }).join('')}
-        </div>
-        ${disc ? `<div class="partner-disclosure">${disc}</div>` : ''}
-      </div>`;
-  }
-
   function openInspector(item) {
     const panel = $('inspector');
     if (!panel) return;
@@ -990,11 +1017,6 @@
     const detailUrl = `${basePrefix}asset/${item.id}/`;
     const featured = (affiliates?.tools || []).filter((x) => x.featured).slice(0, 2);
     const promptText = `Game-ready 3D asset inspired by ${item.nameEn}, clean quad topology, PBR textures, Blender & Unity/Godot ready`;
-    const partnerMiniHtml = renderPartnerMiniHtml({
-      section: item.section || item.type,
-      catKey: item.catKey || '',
-      source: item.source || ''
-    }, 'inspector');
 
     const secObj = getSecObj(item.section || item.type);
     const catObj = item.catKey ? getCatObj(item.section || item.type, item.catKey) : null;
@@ -1049,8 +1071,6 @@
             <a href="${basePrefix}report/?category=broken_link&asset=${encodeURIComponent(item.id)}&url=${encodeURIComponent(item.url)}">${t.reportIssue} →</a>
           </div>
         </div>
-
-        ${partnerMiniHtml}
 
         ${siteConfig?.features?.showAiTools ? `
         <div class="ai-mini-panel">
@@ -1108,43 +1128,10 @@
     box.classList.remove('hidden');
 
     if (!siteConfig?.features?.showAiTools) {
-      const isZh = lang === 'zh';
-      const showPartners = Boolean(siteConfig?.features?.showPartnerRecommendations);
-      const picks = showPartners ? pickPartnerRecommendations({
-        section: typeFilter !== 'all' ? typeFilter : '',
-        catKey: catFilter !== 'all' ? catFilter : ''
-      }, 3) : [];
-      const superhiveAddonsUrl = affiliates?.partners?.superhiveAddonsUrl || 'https://superhivemarket.com/categories/addons?ref=3924';
-      const cgboostUrl = affiliates?.partners?.cgboostCoursesUrl || 'https://academy.cgboost.com/courses?affcode=206256_usrobk3z';
-      const disc = isZh ? (affiliates?.partnerDisclosureZh || '') : (affiliates?.partnerDisclosureEn || '');
-
       box.innerHTML = `
-        <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${q ? t.emptyTitle(q) : (isZh ? '目前篩選條件下沒有符合的資產' : 'No assets match your current filters')}</h2>
-        <p style="margin:0 0 14px;color:#9e9e9e">${isZh ? '試試改用更簡短的中英文關鍵字，或點下方按鈕重置篩選條件瀏覽全部免費 CC0 資產。' : 'Try a shorter keyword or reset your filters to browse the full zero-login CC0 catalog.'}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <button id="btnResetEmpty" type="button" class="pill-cta">${t.clearAll}</button>
-          ${showPartners ? `
-          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="${superhiveAddonsUrl}" target="_blank" rel="noopener sponsored" data-aff-partner="superhive" data-aff-id="superhive-addons-browse" data-aff-slot="empty_search">${isZh ? '逛 Superhive 付費外掛庫 ↗' : 'Browse Superhive Add-ons ↗'}</a>
-          <a class="util-btn" style="display:inline-flex;align-items:center;padding:0 14px;height:36px" href="${cgboostUrl}" target="_blank" rel="noopener sponsored" data-aff-partner="cgboost" data-aff-id="cgboost-courses-browse" data-aff-slot="empty_search">${isZh ? '看 CG Boost Blender 課程 ↗' : 'Explore CG Boost Courses ↗'}</a>` : ''}
-        </div>
-        ${picks.length ? `
-        <div class="partner-grid" style="margin-top:16px">
-          ${picks.map((rec) => {
-            const badgeCls = rec.isCreatorProduct ? 'creator' : (rec.partner === 'cgboost' ? 'cgboost' : '');
-            return `
-            <a class="partner-card" href="${rec.url}" target="_blank" rel="noopener sponsored" data-aff-partner="${rec.partner}" data-aff-id="${rec.id}" data-aff-slot="empty_search">
-              <div>
-                <div class="partner-mini-top" style="margin-bottom:6px">
-                  <strong style="font-size:13.5px;color:#f3f3f3">${rec.name}</strong>
-                  <span class="partner-badge ${badgeCls}">${isZh ? rec.tagZh : rec.tagEn}</span>
-                </div>
-                <div class="partner-mini-pitch">${isZh ? rec.pitchZh : rec.pitchEn}</div>
-              </div>
-              <div class="partner-card-cta">${isZh ? rec.ctaZh : rec.ctaEn}</div>
-            </a>`;
-          }).join('')}
-        </div>
-        ${disc ? `<div class="partner-disclosure" style="margin-top:10px">${disc}</div>` : ''}` : ''}
+        <h2 style="margin:0 0 6px;font-size:18px;color:#fff">${q ? t.emptyTitle(q) : (lang === 'zh' ? '目前篩選條件下沒有符合的資產' : 'No assets match your current filters')}</h2>
+        <p style="margin:0 0 14px;color:#9e9e9e">${lang === 'zh' ? '試試改用更簡短的中英文關鍵字，或點下方按鈕重置篩選條件瀏覽全部資產。' : 'Try a shorter keyword or reset your filters to browse the full zero-login CC0 catalog.'}</p>
+        <button id="btnResetEmpty" type="button" class="pill-cta">${t.clearAll}</button>
       `;
       $('btnResetEmpty')?.addEventListener('click', () => {
         typeFilter = 'all'; catFilter = 'all'; subCatFilter = 'all'; sourceFilter = 'all';

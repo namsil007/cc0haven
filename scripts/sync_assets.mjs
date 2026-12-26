@@ -6,6 +6,7 @@ import { fetchThreeDScansItems } from './sources/threedscans.mjs';
 import { fetchBlenderBoomItems } from './sources/blenderboom.mjs';
 import { fetchAmbientCGItems } from './sources/ambientcg.mjs';
 import { fetchCGBookcaseItems } from './sources/cgbookcase.mjs';
+import { fetchTextureCanItems } from './sources/texturecan.mjs';
 import { fetchCC03DItems } from './sources/cc03d.mjs';
 import { TAXONOMY_SECTIONS, LEGACY_CAT_ALIASES, classifyAsset } from './taxonomy.mjs';
 
@@ -21,6 +22,7 @@ const TDS_ITEMS_CACHE_PATH = path.join(ROOT, 'data/threedscans_items_cache.json'
 const BB_ITEMS_CACHE_PATH = path.join(ROOT, 'data/blenderboom_items_cache.json');
 const ACG_ITEMS_CACHE_PATH = path.join(ROOT, 'data/ambientcg_items_cache.json');
 const CGB_ITEMS_CACHE_PATH = path.join(ROOT, 'data/cgbookcase_items_cache.json');
+const TC_ITEMS_CACHE_PATH = path.join(ROOT, 'data/texturecan_items_cache.json');
 const CC03D_ITEMS_CACHE_PATH = path.join(ROOT, 'data/cc03d_items_cache.json');
 const CATALOG_PATH = path.join(ROOT, 'data/catalog.json');
 
@@ -151,7 +153,7 @@ async function main() {
   const cache = await readJsonSafe(CACHE_PATH, {});
 
   // Run modular API sources independently (errors in one source won't break others)
-  const [phItems, acgItems, cgbItems, tdsItems, bbItems, cc03dItems] = await Promise.all([
+  const [phItems, acgItems, cgbItems, tcItems, tdsItems, bbItems, cc03dItems] = await Promise.all([
     fetchPolyHavenItems(site?.sources?.polyhaven, { headers: REQUEST_HEADERS }),
     fetchAmbientCGItems(site?.sources?.ambientcg, {
       headers: REQUEST_HEADERS,
@@ -160,6 +162,10 @@ async function main() {
     fetchCGBookcaseItems(site?.sources?.cgbookcase, {
       headers: REQUEST_HEADERS,
       itemsCachePath: CGB_ITEMS_CACHE_PATH
+    }),
+    fetchTextureCanItems(site?.sources?.texturecan, {
+      headers: REQUEST_HEADERS,
+      itemsCachePath: TC_ITEMS_CACHE_PATH
     }),
     fetchThreeDScansItems(site?.sources?.threedscans, {
       headers: REQUEST_HEADERS,
@@ -176,7 +182,7 @@ async function main() {
     })
   ]);
 
-  const fetchedItems = [...phItems, ...acgItems, ...cgbItems, ...tdsItems, ...bbItems, ...cc03dItems];
+  const fetchedItems = [...phItems, ...acgItems, ...cgbItems, ...tcItems, ...tdsItems, ...bbItems, ...cc03dItems];
 
   // Optional LLM delta translation for uncached items
   const uncached = fetchedItems.filter((item) => !cache[item.id]);

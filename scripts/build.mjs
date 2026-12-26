@@ -402,6 +402,13 @@ const SOURCE_PROFILES = {
     descEn: '580+ original scanned PBR textures (up to 8K) by Dorian Zgraggen, free to download with zero login under CC0.',
     descZh: '由創作者 Dorian Zgraggen 掃描製作的 580+ 套原創 PBR 材質（最高 8K），免登入直載、100% CC0 可商用。'
   },
+  'TextureCan': {
+    homeUrl: 'https://www.texturecan.com/',
+    supportUrl: '',
+    licenseLabel: 'CC0 1.0',
+    descEn: '650+ original procedural & scanned PBR textures (1K–4K + SBSAR) and CC0 3D models with zero-login direct ZIP downloads.',
+    descZh: '超過 650 套原創 CC0 PBR 材質（提供 1K–4K 貼圖與 SBSAR）及免費 3D 模型，全站免登入直載可商用。'
+  },
   'CC0 3D': {
     homeUrl: 'https://cc03d.com/',
     supportUrl: 'https://cc03d.com/donate/',
@@ -929,38 +936,12 @@ function aiToolsMainHtml(affiliates, lang) {
   </main>`;
 }
 
-function staticCardGridHtml(items, basePrefix, lang) {
-  const isEn = lang === 'en';
-  return `
-    <div class="static-grid">
-      ${items.map((rel) => {
-        const fallbackSrc = getItemFallbackPath(rel);
-        const thumbSrc = rel.thumbnailUrl || fallbackSrc;
-        const badgeClass = rel.strictCC0 ? 'tile-dot-safe' : 'tile-dot-warn';
-        const badgeZh = rel.strictCC0 ? 'CC0' : (rel.licenseTier === 'custom-cc0' ? '商用OK' : '需篩選');
-        const badgeEn = rel.strictCC0 ? 'CC0' : (rel.licenseTier === 'custom-cc0' ? 'Comm OK' : 'Check');
-        return `
-        <a class="static-card" href="${basePrefix}asset/${esc(rel.id)}/">
-          <div class="static-card-img">
-            <img src="${esc(thumbSrc)}" alt="${esc(rel.nameEn)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'" />
-            <span class="${badgeClass}" style="position:absolute;top:8px;left:8px" data-zh="${badgeZh}" data-en="${badgeEn}">${isEn ? badgeEn : badgeZh}</span>
-          </div>
-          <div class="static-card-body">
-            <div class="static-card-title" data-zh="${esc(rel.nameZh)}" data-en="${esc(rel.nameEn)}">${esc(isEn ? rel.nameEn : rel.nameZh)}</div>
-            <div class="static-card-meta mono">${esc(rel.source)} · ${rel.polycount ? `${rel.polycount.toLocaleString()} tris` : esc(rel.maxRes || 'CC0')}</div>
-          </div>
-        </a>`;
-      }).join('')}
-    </div>`;
-}
-
-function pickPartnerRecommendations(affiliates, ctx, limit = 3) {
+function pickPartnerRecommendations(affiliates, ctx, limit = 2) {
   const list = affiliates?.recommendations || [];
   if (!list.length) return [];
   const scored = list.map((rec) => {
     const m = rec.match || {};
     let score = 0;
-    if (ctx.guideSlug && Array.isArray(m.guides) && m.guides.includes(ctx.guideSlug)) score += 50;
     if (ctx.catKey && Array.isArray(m.cats) && m.cats.includes(ctx.catKey)) score += 32;
     if (ctx.source && Array.isArray(m.sources) && m.sources.includes(ctx.source)) score += 28;
     if (ctx.section && Array.isArray(m.sections) && m.sections.includes(ctx.section)) score += 14;
@@ -980,7 +961,7 @@ function pickPartnerRecommendations(affiliates, ctx, limit = 3) {
     const firstPartner = picked[0]?.partner;
     const altPartner = firstPartner === 'cgboost' ? 'superhive' : 'cgboost';
     const bestAlt = scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner && x.score > 0)
-      || (limit >= 3 ? scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner) : null);
+      || scored.find((x) => !used.has(x.rec.id) && x.rec.partner === altPartner);
     for (const x of scored) {
       if (picked.length >= (bestAlt ? limit - 1 : limit)) break;
       take(x);
@@ -994,48 +975,6 @@ function pickPartnerRecommendations(affiliates, ctx, limit = 3) {
   return picked;
 }
 
-function partnerSectionHtml(affiliates, ctx, lang, slot, opts = {}) {
-  const picks = opts.ids
-    ? opts.ids.map((id) => (affiliates?.recommendations || []).find((r) => r.id === id)).filter(Boolean)
-    : pickPartnerRecommendations(affiliates, ctx, opts.limit || 3);
-  if (!picks.length) return '';
-  const isEn = lang === 'en';
-  const titleZh = opts.titleZh || '推薦搭配的 Blender 外掛與實戰課程';
-  const titleEn = opts.titleEn || 'Recommended Blender Add-ons & Courses';
-  const subZh = opts.subZh || '依據你正在瀏覽的資產類型自動挑選，幫你更快把免費 CC0 素材整合進 Blender 與遊戲引擎。';
-  const subEn = opts.subEn || 'Matched to what you are browsing to help you assemble and render free CC0 assets faster in Blender & game engines.';
-  const discZh = affiliates?.partnerDisclosureZh || '';
-  const discEn = affiliates?.partnerDisclosureEn || '';
-
-  return `
-    <section class="partner-section">
-      <div class="partner-section-head">
-        <div>
-          <h2 class="partner-section-title" data-zh="${esc(titleZh)}" data-en="${esc(titleEn)}">${esc(isEn ? titleEn : titleZh)}</h2>
-          <p class="partner-section-sub" data-zh="${esc(subZh)}" data-en="${esc(subEn)}">${esc(isEn ? subEn : subZh)}</p>
-        </div>
-        <span class="mono" style="font-size:10px;color:#6c6c6c;letter-spacing:0.06em">PARTNER PICKS</span>
-      </div>
-      <div class="partner-grid">
-        ${picks.map((rec) => {
-          const badgeCls = rec.isCreatorProduct ? 'creator' : (rec.partner === 'cgboost' ? 'cgboost' : '');
-          return `
-          <a class="partner-card" href="${esc(rec.url)}" target="_blank" rel="noopener sponsored" data-aff-partner="${esc(rec.partner)}" data-aff-id="${esc(rec.id)}" data-aff-slot="${esc(slot)}">
-            <div>
-              <div class="partner-mini-top" style="margin-bottom:6px">
-                <strong style="font-size:13.5px;color:#f3f3f3">${esc(rec.name)}</strong>
-                <span class="partner-badge ${badgeCls}" data-zh="${esc(rec.tagZh)}" data-en="${esc(rec.tagEn)}">${esc(isEn ? rec.tagEn : rec.tagZh)}</span>
-              </div>
-              <div class="partner-mini-pitch" data-zh="${esc(rec.pitchZh)}" data-en="${esc(rec.pitchEn)}">${esc(isEn ? rec.pitchEn : rec.pitchZh)}</div>
-            </div>
-            <div class="partner-card-cta" data-zh="${esc(rec.ctaZh)}" data-en="${esc(rec.ctaEn)}">${esc(isEn ? rec.ctaEn : rec.ctaZh)}</div>
-          </a>`;
-        }).join('')}
-      </div>
-      ${discEn || discZh ? `<div class="partner-disclosure" style="margin-top:11px" data-zh="${esc(discZh)}" data-en="${esc(discEn)}">${esc(isEn ? discEn : discZh)}</div>` : ''}
-    </section>`;
-}
-
 function parseCategoryContext(queryStr) {
   const sp = new URLSearchParams(String(queryStr || ''));
   return {
@@ -1045,7 +984,68 @@ function parseCategoryContext(queryStr) {
   };
 }
 
-function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 'en', showAiTools = false, showPartners = true) {
+function staticPartnerCardHtml(rec, basePrefix, lang, slot) {
+  const isEn = lang === 'en';
+  const fallbackSrc = `${basePrefix}images/col_blender.jpg`;
+  const imgSrc = rec.imageUrl || fallbackSrc;
+  const pillCls = rec.isCreatorProduct ? 'creator' : (rec.partner === 'cgboost' ? 'cgboost' : '');
+  const badgeZh = rec.badgeZh || '推薦 · AD';
+  const badgeEn = rec.badgeEn || 'PARTNER · AD';
+  const shortZh = rec.shortZh || '';
+  const shortEn = rec.shortEn || '';
+  return `
+        <a class="static-card partner-static-card" href="${esc(rec.url)}" target="_blank" rel="noopener sponsored" data-aff-partner="${esc(rec.partner)}" data-aff-id="${esc(rec.id)}" data-aff-slot="${esc(slot)}">
+          <div class="static-card-img">
+            <img src="${esc(imgSrc)}" alt="${esc(rec.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'" />
+            <span class="static-card-ad-pill ${pillCls}" data-zh="${esc(badgeZh)}" data-en="${esc(badgeEn)}">${esc(isEn ? badgeEn : badgeZh)}</span>
+          </div>
+          <div class="static-card-body">
+            <div class="static-card-title">${esc(rec.name)} ↗</div>
+            <div class="static-card-meta" data-zh="${esc(shortZh)}" data-en="${esc(shortEn)}">${esc(isEn ? shortEn : shortZh)}</div>
+          </div>
+        </a>`;
+}
+
+function staticCardGridHtml(items, basePrefix, lang, partnerTiles = [], partnerSlot = 'category_tile') {
+  const isEn = lang === 'en';
+  const partnerMap = new Map();
+  if (Array.isArray(partnerTiles) && partnerTiles.length > 0 && items.length >= 3) {
+    const slots = items.length >= 6 ? [5, 13] : [items.length - 1];
+    slots.forEach((slotIdx, i) => {
+      if (partnerTiles[i] && items.length > slotIdx) {
+        partnerMap.set(slotIdx, partnerTiles[i]);
+      }
+    });
+  }
+  const cards = [];
+  items.forEach((rel, idx) => {
+    if (partnerMap.has(idx)) {
+      cards.push(staticPartnerCardHtml(partnerMap.get(idx), basePrefix, lang, partnerSlot));
+    }
+    const fallbackSrc = getItemFallbackPath(rel);
+    const thumbSrc = rel.thumbnailUrl || fallbackSrc;
+    const badgeClass = rel.strictCC0 ? 'tile-dot-safe' : 'tile-dot-warn';
+    const badgeZh = rel.strictCC0 ? 'CC0' : (rel.licenseTier === 'custom-cc0' ? '商用OK' : '需篩選');
+    const badgeEn = rel.strictCC0 ? 'CC0' : (rel.licenseTier === 'custom-cc0' ? 'Comm OK' : 'Check');
+    cards.push(`
+        <a class="static-card" href="${basePrefix}asset/${esc(rel.id)}/">
+          <div class="static-card-img">
+            <img src="${esc(thumbSrc)}" alt="${esc(rel.nameEn)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'" />
+            <span class="${badgeClass}" style="position:absolute;top:8px;left:8px" data-zh="${badgeZh}" data-en="${badgeEn}">${isEn ? badgeEn : badgeZh}</span>
+          </div>
+          <div class="static-card-body">
+            <div class="static-card-title" data-zh="${esc(rel.nameZh)}" data-en="${esc(rel.nameEn)}">${esc(isEn ? rel.nameEn : rel.nameZh)}</div>
+            <div class="static-card-meta mono">${esc(rel.source)} · ${rel.polycount ? `${rel.polycount.toLocaleString()} tris` : esc(rel.maxRes || 'CC0')}</div>
+          </div>
+        </a>`);
+  });
+  return `
+    <div class="static-grid">
+      ${cards.join('')}
+    </div>`;
+}
+
+function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 'en', showAiTools = false) {
   const isEn = lang === 'en';
   const featured = (affiliates.tools || []).filter((t) => t.featured).slice(0, 3);
   const safe = Boolean(item.strictCC0);
@@ -1136,12 +1136,6 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
       </div>
     </div>
 
-    ${showPartners ? partnerSectionHtml(affiliates, {
-      section: item.section || item.type || '',
-      catKey: item.catKey || '',
-      source: item.source || ''
-    }, lang, 'detail', { limit: 3 }) : ''}
-
     ${showAiTools ? `
     <section class="dark-panel" style="margin-top:20px">
       <h2 style="margin:0 0 6px;font-size:16px" data-zh="需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成" data-en="Need a custom variant of &quot;${esc(item.nameEn)}&quot;? Generate in 30s with AI">${isEn ? `Need a custom variant of "${esc(item.nameEn)}"? Generate in 30s with AI` : `需要「${esc(item.nameEn)}」的客製變體？用 AI 30 秒生成`}</h2>
@@ -1174,11 +1168,13 @@ function assetDetailMainHtml(item, relatedItems, affiliates, basePrefix, lang = 
   </main>`;
 }
 
-function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang, showAiTools = false, affiliates = null, showPartners = true) {
+function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang, showAiTools = false, affiliates = null, showPartnerTiles = true) {
   const isEn = lang === 'en';
   const topSlice = matchedItems.slice(0, 36);
   const cc0Count = matchedItems.filter((x) => x.strictCC0).length;
-  const catCtx = parseCategoryContext(cat.query);
+  const partnerTiles = showPartnerTiles && affiliates
+    ? pickPartnerRecommendations(affiliates, parseCategoryContext(cat.query), 2)
+    : [];
 
   return `
   <header class="search-header">
@@ -1208,10 +1204,8 @@ function categoryLandingMainHtml(cat, matchedItems, basePrefix, lang, showAiTool
       <div class="gallery-head">
         <h2 class="gallery-title" data-zh="精選收錄（顯示前 ${topSlice.length} / ${matchedItems.length} 筆）" data-en="Featured Assets (Showing ${topSlice.length} of ${matchedItems.length})">${isEn ? `Featured Assets (Showing ${topSlice.length} of ${matchedItems.length})` : `精選收錄（顯示前 ${topSlice.length} / ${matchedItems.length} 筆）`}</h2>
       </div>
-      ${staticCardGridHtml(topSlice, basePrefix, lang)}
+      ${staticCardGridHtml(topSlice, basePrefix, lang, partnerTiles, `category_${cat.slug}`)}
     </section>
-
-    ${showPartners && affiliates ? partnerSectionHtml(affiliates, catCtx, lang, `category_${cat.slug}`, { limit: 3 }) : ''}
   </main>`;
 }
 
@@ -1234,7 +1228,7 @@ function summarizeSources(catalog) {
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-function aboutMainHtml(catalog, basePrefix, lang, affiliates = null, showPartners = true) {
+function aboutMainHtml(catalog, basePrefix, lang) {
   const isEn = lang === 'en';
   const sourceStats = summarizeSources(catalog);
   const totalCount = catalog.totalCount || (catalog.items || []).length;
@@ -1311,14 +1305,6 @@ function aboutMainHtml(catalog, basePrefix, lang, affiliates = null, showPartner
       </div>
     </section>
 
-    ${showPartners && affiliates ? partnerSectionHtml(affiliates, { guideSlug: 'about' }, lang, 'about', {
-      ids: ['alpha-cut'],
-      titleZh: '支持本站：站長自製的 Blender 外掛',
-      titleEn: 'Support CC0Haven: Maintainer’s Blender Add-on',
-      subZh: 'CC0Haven 永久免費免登入；如果你剛好需要 Blender 內一鍵去背、製作透明貼花或自動 Rotoscope，也歡迎看看站長在 Superhive 上架的工具。',
-      subEn: 'CC0Haven is free forever with zero login. If you need one-click background removal, transparent decals, or auto-rotoscoping inside Blender, check out the maintainer’s add-on on Superhive.'
-    }) : ''}
-
     <section class="dark-panel" style="margin-top:26px">
       <h2 style="margin:0 0 8px;font-size:16px" data-zh="創作者勘誤與下架請求" data-en="Creator Corrections &amp; Removal Requests">${isEn ? 'Creator Corrections &amp; Removal Requests' : '創作者勘誤與下架請求'}</h2>
       <p style="margin:0 0 12px;font-size:13px;color:#b0b0b0;line-height:1.6" data-zh="如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。" data-en="If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our zero-login report form and we will update or remove it promptly.">${isEn ? 'If you are a creator or site owner and spot an inaccurate title, license note, or thumbnail — or prefer that your site not be indexed on CC0Haven — please reach out via our zero-login report form and we will update or remove it promptly.' : '如果你是上述任一網站或資產的創作者／管理者，發現任何標題、授權標註、縮圖連結有誤，或希望將你的網站自本站索引中移除，請隨時聯繫我們，我們會立即處理。'}</p>
@@ -1356,7 +1342,7 @@ const PBR_GUIDE_FAQS = [
   }
 ];
 
-function pbrGuideMainHtml(catalog, basePrefix, lang, affiliates = null, showPartners = true) {
+function pbrGuideMainHtml(catalog, basePrefix, lang) {
   const isEn = lang === 'en';
   const allItems = catalog.items || [];
   const sourceStats = new Map(summarizeSources(catalog).map((s) => [s.name, s]));
@@ -1440,14 +1426,6 @@ function pbrGuideMainHtml(catalog, basePrefix, lang, affiliates = null, showPart
       ${staticCardGridHtml(featuredItems, basePrefix, lang)}
     </section>
 
-    ${showPartners && affiliates ? partnerSectionHtml(affiliates, { guideSlug: 'pbr-guide' }, lang, 'guide_pbr', {
-      ids: ['alpha-cut', 'sanctus-library', 'cgboost-environments'],
-      titleZh: '搭配免費 PBR 材質的 Blender 實戰外掛與課程',
-      titleEn: 'Recommended Blender Add-ons & Course for PBR Workflows',
-      subZh: '將免費 8K CC0 材質與貼圖快速整合到 Blender 場景的精選外掛與系統課程。',
-      subEn: 'Hand-picked Blender add-ons and training to get more out of free 8K CC0 textures and scans.'
-    }) : ''}
-
     <section style="margin-top:28px">
       <h2 class="gallery-title" style="margin-bottom:12px" data-zh="常見問題（FAQ）" data-en="Frequently Asked Questions">${isEn ? 'Frequently Asked Questions' : '常見問題（FAQ）'}</h2>
       <div class="faq-list">
@@ -1488,7 +1466,7 @@ const GAME_JAM_FAQS = [
   }
 ];
 
-function gameJamGuideMainHtml(catalog, basePrefix, lang, affiliates = null, showPartners = true) {
+function gameJamGuideMainHtml(catalog, basePrefix, lang) {
   const isEn = lang === 'en';
   const allItems = catalog.items || [];
   const preferredSources = new Set(['Kenney', 'Quaternius', 'KayKit', '3DModelsCC0', 'The Base Mesh']);
@@ -1541,14 +1519,6 @@ function gameJamGuideMainHtml(catalog, basePrefix, lang, affiliates = null, show
       </div>
       ${staticCardGridHtml(featuredItems, basePrefix, lang)}
     </section>
-
-    ${showPartners && affiliates ? partnerSectionHtml(affiliates, { guideSlug: 'game-jam-guide' }, lang, 'guide_gamejam', {
-      ids: ['auto-rig-pro', 'uvpackmaster', 'cgboost-courses'],
-      titleZh: '加速獨立遊戲開發的 Blender 外掛與課程',
-      titleEn: 'Blender Add-ons & Courses to Ship Game Assets Faster',
-      subZh: '把免費 CC0 角色與低面數套件快速綁骨、優化 UV 並匯出至 Unity／Godot／Unreal。',
-      subEn: 'Rig free characters, optimize UV space, and level up your Blender game-asset pipeline.'
-    }) : ''}
 
     <section style="margin-top:28px">
       <h2 class="gallery-title" style="margin-bottom:12px" data-zh="常見問題（FAQ）" data-en="Frequently Asked Questions">${isEn ? 'Frequently Asked Questions' : '常見問題（FAQ）'}</h2>
@@ -1813,7 +1783,7 @@ async function main() {
   };
 
   const showAiTools = Boolean(site?.features?.showAiTools);
-  const showPartners = Boolean(site?.features?.showPartnerRecommendations);
+  const showPartnerTiles = Boolean(site?.features?.showPartnerTiles);
   const sourceCount = (catalog.sources || []).length || 16;
 
   await writeFileEnsured(path.join(DIST, 'index.html'), layoutHtml({
@@ -1869,7 +1839,7 @@ async function main() {
     canonicalPath: '/about/',
     site,
     isCatalog: false,
-    mainContent: aboutMainHtml(catalog, '../', defaultLang, affiliates, showPartners),
+    mainContent: aboutMainHtml(catalog, '../', defaultLang),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -1968,7 +1938,7 @@ async function main() {
     site,
     isCatalog: false,
     ogImage: `${cleanBase}/images/col_nature.jpg`,
-    mainContent: pbrGuideMainHtml(catalog, '../../', defaultLang, affiliates, showPartners),
+    mainContent: pbrGuideMainHtml(catalog, '../../', defaultLang),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -2011,7 +1981,7 @@ async function main() {
     site,
     isCatalog: false,
     ogImage: `${cleanBase}/images/col_gamekits.jpg`,
-    mainContent: gameJamGuideMainHtml(catalog, '../../', defaultLang, affiliates, showPartners),
+    mainContent: gameJamGuideMainHtml(catalog, '../../', defaultLang),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -2065,7 +2035,7 @@ async function main() {
       canonicalPath: relPath,
       site,
       isCatalog: false,
-      mainContent: categoryLandingMainHtml(cat, matched, '../../', defaultLang, showAiTools, affiliates, showPartners),
+      mainContent: categoryLandingMainHtml(cat, matched, '../../', defaultLang, showAiTools, affiliates, showPartnerTiles),
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -2123,7 +2093,7 @@ async function main() {
       canonicalPath: relPath,
       site,
       isCatalog: false,
-      mainContent: assetDetailMainHtml(item, related, affiliates, '../../', defaultLang, showAiTools, showPartners),
+      mainContent: assetDetailMainHtml(item, related, affiliates, '../../', defaultLang, showAiTools),
       jsonLd: [modelJsonLd, breadcrumbJsonLd(cleanBase, crumbTrail)],
       ogImage: ogImg
     }));

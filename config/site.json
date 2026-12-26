@@ -6,7 +6,7 @@
   "defaultLang": "en",
   "features": {
     "showAiTools": false,
-    "showPartnerRecommendations": true
+    "showPartnerTiles": true
   },
   "sources": {
     "polyhaven": {
@@ -23,6 +23,11 @@
     },
     "cgbookcase": {
       "enabled": true
+    },
+    "texturecan": {
+      "enabled": true,
+      "textures": true,
+      "models": true
     },
     "threedscans": {
       "enabled": true,

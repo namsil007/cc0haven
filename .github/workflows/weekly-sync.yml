@@ -69,6 +69,7 @@ jobs:
             data/blenderboom_items_cache.json \
             data/ambientcg_items_cache.json \
             data/cgbookcase_items_cache.json \
+            data/texturecan_items_cache.json \
             data/cc03d_items_cache.json \
             2>/dev/null || true
           if git diff --cached --quiet; then
